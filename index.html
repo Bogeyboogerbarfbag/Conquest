@@ -508,8 +508,6 @@ body { background: var(--night); color: var(--ink); font-family: var(--font-body
 
 /* ── Apex (hybrid) type ─────────────────────────────────────────── */
 .cs-pip--either { background: linear-gradient(135deg, var(--pl) 0%, var(--pc) 48%, var(--pc2) 52%, var(--pl2) 100%); box-shadow: inset 0 0 0 .35em rgba(255, 216, 102, .85); }
-.cs-mixtag { display: inline-flex; gap: .4em; margin-right: .9em; align-self: center; }
-.cs-mixtag .cs-pip { width: 5.4em; height: 5.4em; }
 .cs-card[data-f="XP"] { --apex-glow: 0 0 0 .4em rgba(255, 216, 102, .25); }
 
 /* ── ui.css ── */
@@ -1262,6 +1260,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 .tr-warn { color: var(--hostile); font-size: .92rem; }
 @media (max-width: 900px) { .tr-table { grid-template-columns: 1fr; } .tr-mid { order: 3; } }
 .tr-done-c .pk-new { transform: scale(1) rotate(-6deg); }
+.co-empty { display: grid; justify-items: center; gap: 14px; text-align: center; } .co-empty p { margin: 0; font-size: 1.05rem; }
 
 /* ── ui-net.css ── */
 /* CALLSIGN — multiplayer lobby */
@@ -1919,54 +1918,55 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'Not a pound for air-to-ground, they said. Then they built the one that does both.',
       art: 'Realistic F-15E Strike Eagle twin-tail two-seat strike fighter in dark gunship grey, banking hard above a sea of golden-hour clouds; conformal fuel tanks loaded with laser-guided bombs, wing pylons with air-to-air missiles, targeting pod under the intake; vapor streaming off the wings.' },
-    // ── APEX: rare hybrid type (two branches at once; weak to itself; no Supply of its own) ──
-    { id: 'hellion', no: 84, name: 'Hellion', cls: 'Hypersonic Strike Drone', faction: 'XP', mix: ['AIR', 'SPC'], rarity: 'R', hp: 110, retreat: 1,
+    // ── APEX: rare type. Each unit belongs to 1–3 branches (mix; usually 2); each attack names the branches its cost needs
+    //    (attack.mix: 1 Supply of each). The more branches an attack needs, the harder it hits. Weak to itself; no Supply of its own. ──
+    { id: 'hellion', no: 84, name: 'Firebrand', cls: 'Hypersonic Strike Drone', faction: 'XP', mix: ['AIR', 'SPC'], rarity: 'R', hp: 110, retreat: 1,
       spec: 'UNCREWED · SCRAMJET · MACH 8 · SUBORBITAL',
       attacks: [
-        { name: 'Mach 8 Pass', cost: 2, dmg: 40, target: 'any', text: 'This attack does 40 damage to 1 of your opponent’s units.' },
-        { name: 'Glide Strike', cost: 3, dmg: 90, text: 'Discard 1 Supply from this unit.', fx: [{ t: 'discardSelf', n: 1 }] },
+        { name: 'Mach 8 Pass', cost: 2, dmg: 40, mix: ['AIR'], target: 'any', text: 'This attack does 40 damage to 1 of your opponent’s units.' },
+        { name: 'Glide Strike', cost: 3, dmg: 90, mix: ['AIR', 'SPC'], text: 'Discard 1 Supply from this unit.', fx: [{ t: 'discardSelf', n: 1 }] },
       ],
       flavor: 'It leaves the atmosphere to get there faster.',
       art: 'Black wedge-shaped hypersonic drone skimming the edge of space, leading edges glowing orange with plasma, curved Earth horizon below.' },
-    { id: 'hellstorm', no: 85, name: 'Hellstorm', cls: 'Hypersonic Swarm Carrier', faction: 'XP', mix: ['AIR', 'SPC'], rarity: 'R', hp: 150, retreat: 2, stage: 'advanced', from: 'hellion',
+    { id: 'hellstorm', no: 85, name: 'Inferno', cls: 'Hypersonic Swarm Carrier', faction: 'XP', mix: ['AIR', 'SPC', 'CYB'], rarity: 'R', hp: 150, retreat: 2, stage: 'advanced', from: 'hellion',
       spec: 'UNCREWED · 6 GLIDE VEHICLES · MACH 10',
       attacks: [
-        { name: 'Swarm Release', cost: 2, dmg: 40, text: 'This attack also does 20 damage to each of your opponent’s Reserve units.', fx: [{ t: 'splash', n: 20 }] },
-        { name: 'Hypersonic Salvo', cost: 4, dmg: 150, text: 'Discard 2 Supply from this unit.', fx: [{ t: 'discardSelf', n: 2 }] },
+        { name: 'Swarm Release', cost: 2, dmg: 40, mix: ['SPC'], text: 'This attack also does 20 damage to each of your opponent’s Reserve units.', fx: [{ t: 'splash', n: 20 }] },
+        { name: 'Hypersonic Salvo', cost: 4, dmg: 180, mix: ['AIR', 'SPC', 'CYB'], text: 'Discard 2 Supply from this unit.', fx: [{ t: 'discardSelf', n: 2 }] },
       ],
       flavor: 'One launch. Six arrivals. No warning.',
       art: 'Larger armored hypersonic carrier releasing glowing glide vehicles over the curved Earth, plasma trails.' },
     { id: 'thunderclap', no: 86, name: 'Thunderclap', cls: 'Railgun Destroyer', faction: 'XP', mix: ['NAV', 'ARM'], rarity: 'R', hp: 140, retreat: 3,
       spec: 'CREW 140 · 32 MJ RAILGUN · MACH 7 ROUNDS',
       attacks: [
-        { name: 'Hypervelocity Round', cost: 2, dmg: 50 },
-        { name: 'Mach 7 Slug', cost: 4, dmg: 160, text: 'This unit also does 30 damage to itself.', fx: [{ t: 'recoil', n: 30 }] },
+        { name: 'Hypervelocity Round', cost: 2, dmg: 50, mix: ['NAV'] },
+        { name: 'Mach 7 Slug', cost: 4, dmg: 160, mix: ['NAV', 'ARM'], text: 'This unit also does 30 damage to itself.', fx: [{ t: 'recoil', n: 30 }] },
       ],
       flavor: 'No warhead. It doesn’t need one.',
       art: 'Angular stealth destroyer firing a deck railgun at night: blinding muzzle plasma, sparks and lightning arcs over a dark sea.' },
-    { id: 'atlas', no: 87, name: 'Atlas', cls: 'Powered Exoskeleton Squad', faction: 'XP', mix: ['INF', 'CYB'], rarity: 'R', hp: 110, retreat: 1,
+    { id: 'atlas', no: 87, name: 'Goliath', cls: 'Powered Exoskeleton Squad', faction: 'XP', mix: ['INF', 'CYB'], rarity: 'R', hp: 110, retreat: 1,
       spec: 'SQUAD 4 · POWERED FRAME · NEURAL LINK',
       ability: { name: 'Exo Plating', k: 'armor', n: 10, text: 'This unit takes 10 less damage from attacks.' },
       attacks: [
-        { name: 'Smart Rifle', cost: 1, dmg: 30 },
-        { name: 'Linked Assault', cost: 3, dmg: 80, text: 'If the defending unit has any damage on it, this attack does 30 more damage.', fx: [{ t: 'bonusIfDamaged', n: 30 }] },
+        { name: 'Smart Rifle', cost: 1, dmg: 30, mix: ['INF'] },
+        { name: 'Linked Assault', cost: 3, dmg: 80, mix: ['INF', 'CYB'], text: 'If the defending unit has any damage on it, this attack does 30 more damage.', fx: [{ t: 'bonusIfDamaged', n: 30 }] },
       ],
       flavor: 'Four soldiers. One shared sight picture.',
       art: 'Soldiers in armored powered exoskeletons with glowing visor HUDs advancing through a ruined city at dusk.' },
     { id: 'aurora', no: 88, name: 'Aurora', cls: 'High-Energy Laser Tank', faction: 'XP', mix: ['ARM', 'CYB'], rarity: 'E', hp: 170, retreat: 3,
       spec: 'CREW 3 · 300 kW LASER · AI FIRE CONTROL',
       attacks: [
-        { name: 'Dazzle', cost: 1, dmg: 20, text: 'During your opponent’s next turn, the defending unit’s attacks cost 1 more Supply.', fx: [{ t: 'jam' }] },
-        { name: 'Kilowatt Burn', cost: 4, dmg: 160, text: 'Discard 1 Supply from this unit.', fx: [{ t: 'discardSelf', n: 1 }] },
+        { name: 'Dazzle', cost: 1, dmg: 20, mix: ['CYB'], text: 'During your opponent’s next turn, the defending unit’s attacks cost 1 more Supply.', fx: [{ t: 'jam' }] },
+        { name: 'Kilowatt Burn', cost: 4, dmg: 160, mix: ['ARM', 'CYB'], text: 'Discard 1 Supply from this unit.', fx: [{ t: 'discardSelf', n: 1 }] },
       ],
       flavor: 'The magazine is the power plant. It never runs dry.',
       art: 'Heavy tracked vehicle with a turret-mounted laser director firing a searing beam into the night sky, cyan circuitry glow.' },
-    { id: 'ragnarok', no: 89, name: 'Ragnarök', cls: 'Orbital Arsenal Ship', faction: 'XP', mix: ['NAV', 'SPC'], rarity: 'L', hp: 240, retreat: 4,
+    { id: 'ragnarok', no: 89, name: 'Armageddon', cls: 'Orbital Arsenal Ship', faction: 'XP', mix: ['NAV', 'SPC', 'CYB'], rarity: 'L', hp: 240, retreat: 4,
       spec: '500 VLS CELLS · SATELLITE-GUIDED · NUCLEAR',
       ability: { name: 'Area Defense', k: 'guardReserve', text: 'Prevent all damage done to your Reserve units by your opponent’s attacks.' },
       attacks: [
-        { name: 'Orbital Targeting', cost: 2, dmg: 60, target: 'any', text: 'This attack does 60 damage to 1 of your opponent’s units.' },
-        { name: 'Full Arsenal', cost: 5, dmg: 210, text: 'Discard 3 Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 30 }] },
+        { name: 'Orbital Targeting', cost: 2, dmg: 60, mix: ['SPC'], target: 'any', text: 'This attack does 60 damage to 1 of your opponent’s units.' },
+        { name: 'Full Arsenal', cost: 5, dmg: 240, mix: ['NAV', 'SPC', 'CYB'], text: 'Discard 3 Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 30 }] },
       ],
       flavor: 'The sea launches. The sky guides. The world ends.',
       art: 'FULL ART: huge stealth arsenal ship ripple-firing dozens of missiles skyward at night, satellite targeting beams from orbit above.' },
@@ -14292,17 +14292,18 @@ try {
   const typesOfId = (id) => card(id).mix || [card(id).faction];
   const typesOf = (u) => typesOfId(u.id);
   const ownCount = (u) => { const ts = typesOf(u); return u.sup.filter((t) => ts.includes(t)).length; };
-  /** Hybrid units with 2+ typed Supply in a cost need at least 1 of each of their two branches. */
-  const mixMissing = (u, c) => (c.mix && c.typed >= 2 ? c.mix.filter((t) => !u.sup.includes(t)) : []);
+  /** Apex attacks name 1–3 branches (attack.mix, else the card's): they need at least 1 Supply of each named branch. */
+  const mixMissing = (u, c) => (c.mix && c.typed >= c.mix.length ? c.mix.filter((t) => !u.sup.includes(t)) : []);
 
   /** Full cost of an attack for this unit right now: { total, typed, type }. */
   function attackCost(S, u, idx) {
     const a = card(u.id).attacks[idx];
-    let total = a.cost, typed = typedOf(a.cost);
+    const mix = a.mix || card(u.id).mix || null;
+    let total = a.cost, typed = mix ? Math.min(a.cost, Math.max(typedOf(a.cost), mix.length)) : typedOf(a.cost);
     if (now(u.status.jam, S)) total += 1;
     const sd = S.sides[u.owner];
     if (hasAbility(u, 'overclock') && sd.active && sd.active.uid === u.uid && total > 0) { if (total > typed) total -= 1; else { total -= 1; typed -= 1; } }
-    return { total: Math.max(0, total), typed: Math.max(0, Math.min(typed, total)), type: card(u.id).faction, mix: card(u.id).mix || null };
+    return { total: Math.max(0, total), typed: Math.max(0, Math.min(typed, total)), type: card(u.id).faction, mix, own: typesOf(u) };
   }
   const canPay = (u, c) => u.sup.length >= c.total && ownCount(u) >= c.typed && mixMissing(u, c).length === 0;
   function canAct(S, side) { return S.phase === 'main' && S.current === side && !S.winner && S.promote.length === 0; }
@@ -14311,14 +14312,14 @@ try {
     if (!u) return { ok: false, reason: 'No Active unit' };
     const a = card(u.id).attacks && card(u.id).attacks[idx];
     if (!a) return { ok: false, reason: 'No such attack' };
-    const c = attackCost(S, u, idx), base = { cost: c.total, typed: c.typed, type: c.type, mix: c.mix };
+    const c = attackCost(S, u, idx), base = { cost: c.total, typed: c.typed, type: c.type, mix: c.mix, own: c.own };
     if (!canAct(S, side)) return { ok: false, reason: 'Not your turn', ...base };
     if (sd.attacked) return { ok: false, reason: 'Already attacked', ...base };
     if (now(u.status.suppressed, S)) return { ok: false, reason: 'Suppressed this turn', ...base };
     if (S.turn === 1 && S.current === S.first) return { ok: false, reason: 'No attacks on the opening turn', ...base };
     if (!canPay(u, c)) {
       const need = Math.max(0, c.typed - ownCount(u)), miss = mixMissing(u, c), nm = (t) => D.FACTIONS[t].name;
-      const what = c.mix ? c.mix.map(nm).join('/') : nm(c.type);
+      const what = c.mix ? c.own.map(nm).join('/') : nm(c.type);
       const reason = miss.length ? `Needs ${miss.map((t) => '1 ' + nm(t)).join(' and ')} Supply` : need ? `Needs ${need} more ${what} Supply` : `Needs ${c.total} Supply`;
       return { ok: false, reason, ...base };
     }
@@ -15024,17 +15025,22 @@ try {
   const pips = (n, cls = '') => Array.from({ length: n }, () => `<span class="cs-pip cs-pip--any${cls}">${ico('SUPPLY')}</span>`).join('');
   const typedPip = (f, cls = '') => { const F = FACTIONS[f] || FACTIONS.TAC; return `<span class="cs-pip cs-pip--typed${cls}" style="--pc:${F.color};--pl:${F.light}" title="${esc(F.name)} Supply">${ico(f)}</span>`; };
   /** Attack cost: ceil(cost/2) Supply of the unit's own branch, the rest of any type. */
-  /** Hybrid units (f = [a, b]): 1 typed Supply = either branch; 2+ = one of each, any extra typed pip = either branch. */
-  function eitherPip(mix, cls = '') {
-    const A = FACTIONS[mix[0]], B = FACTIONS[mix[1]];
-    return `<span class="cs-pip cs-pip--typed cs-pip--either${cls}" style="--pc:${A.color};--pl:${A.light};--pc2:${B.color};--pl2:${B.light}" title="${esc(A.name)} or ${esc(B.name)} Supply">${ico('XP')}</span>`;
+  /** Apex: an "either" pip = any of the unit's own branches. */
+  function eitherPip(own, cls = '') {
+    if (own.length < 2) return typedPip(own[0], cls);
+    const A = FACTIONS[own[0]], B = FACTIONS[own[1]];
+    return `<span class="cs-pip cs-pip--typed cs-pip--either${cls}" style="--pc:${A.color};--pl:${A.light};--pc2:${B.color};--pl2:${B.light}" title="${own.map((t) => esc(FACTIONS[t].name)).join(' or ')} Supply">${ico('XP')}</span>`;
   }
+  /** Attack cost pips. f = branch key, or for Apex { need: [branches this attack names], own: [the unit's branches] }:
+      1 pip per named branch, then (half the cost, rounded up) any own branch, the rest any type. */
   function costPips(cost, f, cls = '') {
+    if (f && typeof f === 'object') {
+      const t = Math.min(cost, Math.max(Math.ceil(cost / 2), f.need.length));
+      return Array.from({ length: t }, (_, k) => (k < f.need.length ? typedPip(f.need[k], cls) : eitherPip(f.own, cls))).join('') + pips(cost - t, cls);
+    }
     const t = Math.ceil(cost / 2);
-    if (Array.isArray(f)) return Array.from({ length: t }, (_, k) => (t >= 2 && k < 2 ? typedPip(f[k], cls) : eitherPip(f, cls))).join('') + pips(cost - t, cls);
     return Array.from({ length: t }, () => typedPip(f, cls)).join('') + pips(cost - t, cls);
   }
-  const mixHtml = (card) => (card.mix ? `<span class="cs-mixtag" title="Apex: ${esc(FACTIONS[card.mix[0]].name)} + ${esc(FACTIONS[card.mix[1]].name)}">${card.mix.map((t) => typedPip(t, ' cs-pip--sm')).join('')}</span>` : '');
   function richText(t) {
     return esc(t).replace(/(\d+) Supply/g, '$1 <span class="cs-pip cs-pip--inline">' + ico('SUPPLY') + '</span>Supply');
   }
@@ -15051,7 +15057,7 @@ try {
     const right = card.kind === 'tactic'
       ? `<span class="cs-emblem cs-emblem--tac">${ico('TAC')}</span>`
       : card.kind === 'supply' ? `<span class="cs-emblem">${ico(card.faction)}</span>`
-      : `${card.rarity !== 'L' ? mixHtml(card) : ''}<span class="cs-hp"><small>HP</small><b>${card.hp}</b></span><span class="cs-emblem">${ico(card.faction)}</span>`;
+      : `<span class="cs-hp"><small>HP</small><b>${card.hp}</b></span><span class="cs-emblem">${ico(card.faction)}</span>`;
     return `<header class="cs-head"><span class="cs-rank${card.stage === 'advanced' ? ' cs-rank--adv' : ''}"><span>${rank}</span></span><span class="cs-nameblock"><span class="cs-name">${esc(card.name)}</span>${logo}</span>${right}</header>`;
   }
   function abilityHtml(ab) {
@@ -15081,7 +15087,7 @@ try {
     const R = RARITY[card.rarity] || RARITY.C;
     const maxCost = Math.max(2, ...(card.attacks || []).map((a) => a.cost));
     const costCol = `${maxCost * 5.5}em`;
-    const main = (card.ability ? abilityHtml(card.ability) : '') + (card.attacks || []).map((a) => attackHtml(a, costCol, card.mix || card.faction)).join('');
+    const main = (card.ability ? abilityHtml(card.ability) : '') + (card.attacks || []).map((a) => attackHtml(a, costCol, card.mix ? { need: a.mix || card.mix, own: card.mix } : card.faction)).join('');
     if (R.fullArt) {
       return `<div class="cs-fa-art"><img alt="" draggable="false" src="${artUri(card.id, 'full')}"></div><div class="cs-fa-shade"></div>` +
         `<div class="cs-layout">${headerHtml(card, F)}<div class="cs-fa-sub"><span>${caption(card)}</span></div>${card.stage === 'advanced' ? `<div class="cs-fa-from">${fromHtml(card)}</div>` : ''}<div class="cs-fa-gap"></div>` +
@@ -15502,7 +15508,7 @@ try {
     const facts = c.kind === 'tactic'
       ? `<p class="insp-k">Tactic</p><p>${esc(c.text)}</p>`
       : `<p class="insp-k">${esc(F.name)} · ${esc(D.RARITY[c.rarity].name)}</p>
-         ${c.mix ? `<p><b>${esc(F.name)} type</b> (rare): a hybrid of <b>${esc(D.FACTIONS[c.mix[0]].name)}</b> and <b>${esc(D.FACTIONS[c.mix[1]].name)}</b>. It uses both kinds of Supply: attacks that need 2+ typed Supply need at least 1 of each. Apex units are weak only to other Apex units (+20).</p>` : c.kind !== 'supply' ? `<p>Weak to <b>${esc(D.FACTIONS[F.weakTo].name)}</b> (+20). Strong against <b>${esc(D.FACTIONS[F.beats].name)}</b>.</p>` : ''}
+         ${c.mix ? `<p><b>${esc(F.name)} type</b> (rare): it fights with <b>${c.mix.map((t) => esc(D.FACTIONS[t].name)).join('</b> and <b>')}</b> Supply. Each attack shows the branches it needs — at least 1 Supply of each. Attacks that need more branches hit harder. Apex units are weak only to other Apex units (+20).</p>` : c.kind !== 'supply' ? `<p>Weak to <b>${esc(D.FACTIONS[F.weakTo].name)}</b> (+20). Strong against <b>${esc(D.FACTIONS[F.beats].name)}</b>.</p>` : ''}
          ${c.stage === 'advanced' && D.byId[c.from] ? `<p><b>Advanced:</b> play it on your <b>${esc(D.byId[c.from].name)}</b> in play. It keeps its damage, Supply and Gear.</p>` : c.kind !== 'supply' ? '<p><b>Basic unit:</b> deploy it from your hand.</p>' : ''}
          ${c.rarity === 'E' || c.rarity === 'L' ? '<p><b>Elite rule:</b> worth 2 Objectives when destroyed.</p>' : ''}`;
     const panel = h('div', { class: 'insp' }, h('div', { class: 'insp-card' }, cardEl), h('div', { class: 'insp-info', html: `<h2 class="insp-name">${esc(c.name)}</h2><p class="insp-cls">${esc(c.cls)}</p>${facts}<p class="insp-flavor">${esc(c.flavor || '')}</p><button class="btn btn-ghost insp-close" type="button">Close</button>` }));
@@ -15850,13 +15856,16 @@ try {
         const all = u ? u.sup.length : 99, cnt = (ts) => (u ? u.sup.filter((t) => ts.includes(t)).length : 99);
         let out = '';
         if (c.mix) {
-          // hybrid: first two typed pips are one of each branch, any further typed pip is either branch
-          const left = { [c.mix[0]]: cnt([c.mix[0]]), [c.mix[1]]: cnt([c.mix[1]]) };
-          const slots = c.typed >= 2 ? [c.mix[0], c.mix[1]].concat(Array(c.typed - 2).fill(null)) : Array(c.typed).fill(null);
+          // Apex: one pip per branch the attack names, then pips any of the unit's own branches can fill
+          const own = c.own || c.mix, left = {}; own.forEach((t) => { left[t] = cnt([t]); }); c.mix.forEach((t) => { if (!(t in left)) left[t] = cnt([t]); });
+          const slots = c.typed >= c.mix.length ? c.mix.concat(Array(c.typed - c.mix.length).fill(null)) : Array(c.typed).fill(null);
+          const named = slots.filter(Boolean);
+          const okNamed = named.map((t) => { const ok = left[t] > 0; if (ok) left[t] -= 1; return ok; });
+          let ni = 0;
           for (const t of slots) {
             let ok;
-            if (t) { ok = left[t] > 0; if (ok) left[t] -= 1; } else { const k = left[c.mix[0]] > 0 ? c.mix[0] : c.mix[1]; ok = left[k] > 0; if (ok) left[k] -= 1; }
-            const A = D.FACTIONS[t || c.mix[0]], B = D.FACTIONS[t || c.mix[1]];
+            if (t) ok = okNamed[ni++]; else { const k = own.find((x) => left[x] > 0); ok = !!k; if (ok) left[k] -= 1; }
+            const A = D.FACTIONS[t || own[0]], B = D.FACTIONS[t || own[1] || own[0]];
             out += `<i class="pip pip-typed ${t ? '' : 'pip-either'} ${ok ? '' : 'pip-empty'}" style="--pc:${A.color};--pl:${A.light};--pc2:${B.color}">${icon(t || 'XP', 'pip-ico')}</i>`;
           }
         } else {
@@ -15905,7 +15914,7 @@ try {
           if (foe && a.target !== 'any') { const r = E.damageCalc(S, 'p', u, i, foe); prev = r.blocked ? 'Blocked' : `${r.n}${r.weak ? ' ▲' : ''}`; }
           else if (a.target === 'any') prev = 'Pick target';
           const b = h('button', { class: `order ${st.ok && myTurn ? 'ok' : ''}`, type: 'button', disabled: !(st.ok && myTurn), title: st.ok ? '' : st.reason });
-          b.innerHTML = `<span class="ord-cost">${costPips({ total: st.cost, typed: st.typed, type: st.type, mix: st.mix }, u)}</span>
+          b.innerHTML = `<span class="ord-cost">${costPips({ total: st.cost, typed: st.typed, type: st.type, mix: st.mix, own: st.own }, u)}</span>
             <span class="ord-name">${esc(a.name)}</span><span class="ord-dmg">${a.dmg}</span><span class="ord-prev">${st.ok ? esc(prev) : esc(st.reason)}</span>`;
           b.addEventListener('click', () => onAttack(i));
           host.append(b);
@@ -16550,7 +16559,7 @@ try {
       const side = h('aside', { class: 'db-deck dk-panel' }, h('div', { class: 'dk-rh' }, h('p', { class: 'k' }, 'Your deck'), h('span', { class: 'dk-total db-mix' })), probs, rows);
       body.append(h('div', { class: 'db-cols' }, pool, side));
 
-      let fb = 'ALL', ownedOnly = true;
+      let fb = 'ALL';
       const narrow = innerWidth < 640;
       const size = narrow ? Math.floor((innerWidth - 32 - 24 - 10) / 3) : 132;
       grid.style.setProperty('--cs', size + 'px');
@@ -16582,12 +16591,11 @@ try {
         g1.append(mkChip('All', fb === 'ALL', () => { fb = 'ALL'; drawPool(); }));
         [...BR, 'TAC'].forEach((k) => g1.append(mkChip(D.FACTIONS[k].name, fb === k, () => { fb = k; drawPool(); }, k, D.FACTIONS[k].light)));
         g1.append(mkChip('Supply', fb === 'SUP', () => { fb = 'SUP'; drawPool(); }, 'SUPPLY', '#ffcf6b'));
-        const g2 = h('div', { class: 'co-fg' }, mkChip('Owned only', ownedOnly, () => { ownedOnly = !ownedOnly; drawPool(); }));
-        filt.append(g1, g2);
+        filt.append(g1);
         grid.innerHTML = ''; cells.clear();
         const match = (c) => (fb === 'ALL' ? true : fb === 'SUP' ? c.kind === 'supply' : fb === 'TAC' ? c.kind === 'tactic' : c.faction === fb && !c.kind);
-        const cards = D.CARDS.filter((c) => match(c) && (!ownedOnly || owned(c.id) > 0)).sort((a, b) => (a.kind === 'supply') - (b.kind === 'supply') || a.no - b.no);
-        if (!cards.length) grid.append(h('p', { class: 'co-empty' }, ownedOnly ? 'You don’t own any cards like this yet. Open Supply Crates or trade with a friend.' : 'No cards match.'));
+        const cards = D.CARDS.filter((c) => match(c) && owned(c.id) > 0).sort((a, b) => (a.kind === 'supply') - (b.kind === 'supply') || a.no - b.no);
+        if (!cards.length) grid.append(h('p', { class: 'co-empty' }, 'You don’t own any cards like this yet. Open Supply Crates or trade with a friend.'));
         for (const c of cards) {
           const cell = h('div', { class: 'db-cell' });
           const face = h('button', { class: 'db-face', type: 'button', 'aria-label': `Add ${c.name}` }, CardView.render(c, { size, interactive: false }));
@@ -16923,7 +16931,7 @@ try {
       const size = narrow ? Math.floor((innerWidth - 32 - 14) / 2) : innerWidth < 1100 ? 170 : 172;
       const prog = h('div', { class: 'co-prog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': own, 'aria-label': 'Collection progress' },
         h('div', { class: 'co-bar' }, h('i', { style: { width: (own / total) * 100 + '%' } })),
-        h('p', {}, h('b', {}, `${own} / ${total}`), ` cards collected · ${total - own} to find · ${S.opened || 0} packs opened`));
+        h('p', {}, h('b', {}, `${own} / ${total}`), ` different cards collected · ${total - own} still to find · ${S.opened || 0} packs opened`));
       const mkChip = (label, on, fn, ico, col) => {
         const b = h('button', { class: 'co-chip' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on), style: col ? { '--c': col } : null });
         b.innerHTML = (ico ? U.icon(ico) : '') + `<span>${esc(label)}</span>`;
@@ -16942,19 +16950,15 @@ try {
         ['C', 'U', 'R', 'E', 'L'].forEach((k) => g2.append(mkChip(D.RARITY[k].name, fr === k, () => { fr = k; draw(); }, null, RCOL[k])));
         filt.append(g1, g2);
         grid.innerHTML = '';
-        const list = D.CARDS.filter((c) => (fb === 'ALL' || c.faction === fb) && (fr === 'ALL' || c.rarity === fr)).sort((a, b) => a.no - b.no);
-        if (!list.length) grid.append(h('p', { class: 'co-empty' }, 'No cards match these filters.'));
+        // only the cards this player actually owns
+        const list = D.CARDS.filter((c) => (S.collection[c.id] || 0) > 0 && (fb === 'ALL' || c.faction === fb) && (fr === 'ALL' || c.rarity === fr)).sort((a, b) => a.no - b.no);
+        if (!list.length) {
+          grid.append(h('div', { class: 'co-empty' }, h('p', {}, own === 0 ? 'Your collection is empty. Open Supply Crates to get your first cards.' : 'You don’t have any cards like this yet.'),
+            S.packs > 0 ? h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { click(); U.go('pack'); } }, `Open a pack (${S.packs})`) : h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { click(); U.go('decks'); } }, 'Battle to earn packs')));
+        }
         list.forEach((c) => {
-          const n = S.collection[c.id] || 0;
-          if (n > 0) {
-            const b = h('button', { class: 'co-cell owned', type: 'button', 'aria-label': `${c.name}, owned ×${n}. Inspect`, onclick: () => U.inspect(c) }, CardView.render(c, { size, interactive: true, count: n }));
-            grid.append(b);
-          } else {
-            // not collected yet: still show the full picture so players can see what they're hunting for
-            const b = h('button', { class: 'co-cell locked', type: 'button', 'aria-label': `${c.name}, not collected yet. Inspect`, onclick: () => U.inspect(c) }, CardView.render(c, { size, interactive: true }),
-              h('div', { class: 'co-lock', html: `${SVG.lock}<span>Not collected</span>` }));
-            grid.append(b);
-          }
+          const n = S.collection[c.id];
+          grid.append(h('button', { class: 'co-cell owned', type: 'button', 'aria-label': `${c.name}, owned ×${n}. Inspect`, onclick: () => U.inspect(c) }, CardView.render(c, { size, interactive: true, count: n })));
         });
       };
       draw();
@@ -17119,7 +17123,7 @@ try {
       <section class="mn-wheelp mn-panel"><p class="k">The weakness wheel</p><h2>Know what beats what</h2>${wheelSVG()}
         <ul class="mn-beats">${beats.map(([a, b]) => `<li>${U.factionChip(a)}<i>beats</i>${U.factionChip(b)}</li>`).join('')}</ul>
         <p class="mn-note">Hitting a unit that is weak to your branch deals <b>+20</b> damage.</p>
-        <p class="mn-note">${U.factionChip('XP')} <b>Apex</b> is the rare type: the most advanced weapons, each a hybrid of two branches (like Air + Space). They use both kinds of Supply — an attack that needs 2 or more branch Supply needs at least 1 of each. Apex units sit outside the wheel: they are weak only to other Apex units. They are about 3× harder to pull from packs than other cards of the same rarity.</p></section>
+        <p class="mn-note">${U.factionChip('XP')} <b>Apex</b> is the rare type: the most advanced weapons, each one fights with Supply from 1 to 3 branches (usually 2, like Air + Space). Every attack shows the branches its cost needs — at least 1 Supply of each — and attacks that need more branches hit harder. Apex units sit outside the wheel: they are weak only to other Apex units. They are about 3× harder to pull from packs than other cards of the same rarity.</p></section>
       <section class="mn-cardp mn-panel"><p class="k">Reading a card</p><h2>Anatomy</h2><div class="mn-cardwrap"><div class="mn-cardslot"></div>
         <ul class="mn-legend"><li><i>1</i><b>Name &amp; class</b><span>Who they are</span></li><li><i>2</i><b>HP</b><span>Damage before destruction</span></li><li><i>3</i><b>Branch</b><span>Its place on the wheel</span></li><li><i>4</i><b>Attacks</b><span>Supply cost, damage, effects</span></li><li><i>5</i><b>Weakness &amp; retreat</b><span>+20 taken; Supply to retreat</span></li><li><i>6</i><b>Rarity</b><span>Chevrons to stars. Stars (Elite) = 2 Objectives</span></li></ul></div></section>`;
       body.append(wrap);
