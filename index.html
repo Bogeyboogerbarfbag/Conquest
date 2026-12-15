@@ -506,6 +506,12 @@ body { background: var(--night); color: var(--ink); font-family: var(--font-body
 .cs-suprule { box-shadow: inset 0 0 0 .16em rgba(255, 255, 255, .7), 0 .25em .5em rgba(0, 0, 0, .35) !important; }
 .cs-suprule span { color: #fff !important; }
 
+/* ── Apex (hybrid) type ─────────────────────────────────────────── */
+.cs-pip--either { background: linear-gradient(135deg, var(--pl) 0%, var(--pc) 48%, var(--pc2) 52%, var(--pl2) 100%); box-shadow: inset 0 0 0 .35em rgba(255, 216, 102, .85); }
+.cs-mixtag { display: inline-flex; gap: .4em; margin-right: .9em; align-self: center; }
+.cs-mixtag .cs-pip { width: 5.4em; height: 5.4em; }
+.cs-card[data-f="XP"] { --apex-glow: 0 0 0 .4em rgba(255, 216, 102, .25); }
+
 /* ── ui.css ── */
 /* CALLSIGN UI core — backdrop, screens, buttons, panels, modal, inspect, toasts. Tokens in tokens.css. */
 #app { position: relative; z-index: 1; height: 100%; }
@@ -613,6 +619,9 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 }
 /* meta screens scroll when content is taller than the viewport; the battle board stays fixed */
 .screen:not(.screen-battle) { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.cf-box { width: min(420px, calc(100vw - 32px)); padding: 22px 22px 18px; border-radius: 14px; background: linear-gradient(180deg, #17212b, #0e151c); border: 1px solid rgba(150, 205, 225, .25); box-shadow: 0 24px 60px rgba(0, 0, 0, .55); color: #e8f1f6; }
+.cf-box p { margin: 0 0 18px; line-height: 1.45; }
+.cf-row { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
 /* ── ui-battle.css ── */
 /* CALLSIGN — battle board. Layout: enemy HUD / field (enemy reserve, enemy active, frontline, your active + orders, your reserve) / command bar with hand. */
@@ -903,6 +912,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 .bt-narrow .hud-obj { gap: 3px; }
 .bt-narrow .obj { width: 22px; height: 22px; }
 .bt-narrow .obj-ico { width: 13px; height: 13px; }
+.pip-either { background: linear-gradient(135deg, var(--pc) 0 49%, var(--pc2) 51% 100%); box-shadow: inset 0 0 0 2px #ffd866; }
 
 /* ── ui-meta.css ── */
 /* CALLSIGN meta screens */
@@ -964,7 +974,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 .hq-b-t { margin: .3em 0 .1em; font: 900 clamp(3.4rem, 8vw, 6.4rem)/.9 var(--font-display); letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 4px 24px rgba(0, 0, 0, .7); }
 .hq-b-s { max-width: 34ch; margin-bottom: 1.2rem; color: var(--ink-2); font-size: 1.02rem; line-height: 1.4; }
 .hq-b-go { pointer-events: none; font-size: 1.1rem; }
-.hq-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hq-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hq-tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 16px; text-align: left; color: var(--ink); cursor: pointer; background: linear-gradient(180deg, rgba(25, 37, 48, .8), rgba(14, 22, 29, .85)); border: 1px solid var(--line); transition: transform .2s var(--ease-out), border-color .2s, background .2s; min-width: 0; }
 .hq-tile:hover { transform: translateY(-3px); border-color: rgba(95, 211, 230, .5); background: linear-gradient(180deg, rgba(34, 50, 64, .9), rgba(16, 26, 34, .9)); }
 .hq-ti { flex: none; display: grid; place-items: center; width: 46px; height: 46px; color: var(--hud); background: rgba(95, 211, 230, .09); box-shadow: inset 0 0 0 1px rgba(95, 211, 230, .3); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
@@ -997,7 +1007,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 @media (min-width: 640px) and (max-width: 980px) { .hq-row { grid-template-columns: repeat(2, 1fr); } .hq-tile { flex-direction: column; align-items: flex-start; } .hq-right { grid-template-columns: 1fr 1fr; } .hq-feat { grid-row: span 2; } }
 
 /* ═══ DECKS ═══ */
-.dk-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1360px; margin: 6px auto 16px; }
+.dk-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1360px; margin: 6px auto 16px; }
 .dk-box { position: relative; display: flex; gap: 18px; align-items: center; padding: 20px 18px; text-align: left; color: var(--ink); cursor: pointer; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--f1) 22%, #0e151c), #0e151c 60%, color-mix(in srgb, var(--f2) 14%, #0e151c)); transition: transform .25s var(--ease-out), border-color .25s, box-shadow .25s, opacity .25s; opacity: .78; }
 .dk-box:hover { opacity: 1; transform: translateY(-3px); }
 .dk-box.on { opacity: 1; border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), 0 14px 44px rgba(255, 178, 30, .16); }
@@ -1171,6 +1181,88 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
   .pk-card { animation: none !important; }
 }
 
+/* ── ui-decks.css ── */
+/* Deck selection additions + deck builder (prefix db-). */
+.dk-sec { max-width: 1360px; margin: 4px auto 6px; }
+.dk-mine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dk-new { justify-content: center; border-style: dashed; min-height: 120px; }
+.dk-new .dk-plus { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; font: 300 2.4rem/1 var(--font-head); color: var(--signal); border: 2px solid var(--signal); }
+.dk-new b { display: block; font: 900 1.5rem/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; }
+.dk-new em { display: block; margin-top: .45em; font-style: normal; color: var(--ink-2); font-size: .9rem; line-height: 1.3; }
+.dk-bad { color: var(--hostile); }
+.dk-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.dk-probs, .db-probs { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--hostile); background: rgba(255, 74, 61, .08); font-size: .9rem; color: var(--ink-2); }
+.dk-probs b, .db-probs b { display: block; color: var(--hostile); font: 800 .95rem/1.2 var(--font-head); letter-spacing: .06em; text-transform: uppercase; }
+.dk-probs ul, .db-probs ul { margin: 6px 0 0; padding-left: 1.1em; }
+.db-probs.ok { border-color: #6fe0a8; background: rgba(111, 224, 168, .08); } .db-probs b.ok { color: #6fe0a8; }
+
+.db-body { display: grid; gap: 14px; max-width: 1440px; margin: 0 auto; min-width: 0; }
+.db-body > *, .db-head > *, .db-cols > *, .tr-body > *, .tr-stage > *, .tr-table > * { min-width: 0; }
+.db-deck .dk-rh, .tr-side .dk-rh { flex-wrap: wrap; gap: 4px 10px; }
+.db-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 18px; align-items: end; }
+.db-name { box-sizing: border-box; width: 100%; padding: .45em .6em; font: 800 1.5rem/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 0; }
+.db-name:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); }
+.db-countrow { display: flex; align-items: baseline; gap: 4px; font: 700 1rem/1 var(--font-mono); color: var(--ink-3); }
+.db-count { font: 900 2.2rem/1 var(--font-head); color: var(--signal); } .db-count.ok { color: #6fe0a8; } .db-count.over { color: var(--hostile); }
+.db-meter { height: 6px; margin-top: 8px; background: rgba(255, 255, 255, .08); overflow: hidden; } .db-meter i { display: block; height: 100%; width: 0; background: var(--signal); transition: width .25s var(--ease-out); } .db-meter.ok i { background: #6fe0a8; }
+.db-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.db-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 16px; align-items: start; }
+.db-pool { padding: 14px 14px 18px; min-width: 0; }
+.db-filters { margin-bottom: 12px; }
+.db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cs), 1fr)); gap: 16px 10px; justify-items: center; }
+.db-cell { display: grid; gap: 6px; justify-items: center; transition: opacity .2s; }
+.db-cell.none { opacity: .45; } .db-cell.none .db-face { filter: grayscale(.7); }
+.db-face { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; transition: transform .15s var(--ease-out); position: relative; }
+.db-face:hover { transform: translateY(-3px); } .db-face:active { transform: scale(.97); }
+.db-cell.in .db-face { box-shadow: 0 0 0 2px var(--signal), 0 8px 22px rgba(255, 178, 30, .25); }
+.db-cell.maxed .db-face::after { content: 'MAX'; position: absolute; top: 6px; left: 6px; padding: 3px 6px; font: 800 .62rem/1 var(--font-mono); letter-spacing: .1em; color: #1b1203; background: var(--signal); }
+.db-bar { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; }
+.db-badge { font: 600 .7rem/1.1 var(--font-mono); color: var(--ink-3); text-align: center; } .db-badge b { color: var(--ink); font-size: .9rem; } .db-badge em { display: block; font-style: normal; font-size: .6rem; letter-spacing: .08em; }
+.db-mini, .db-step { flex: none; width: 28px; height: 28px; display: grid; place-items: center; font: 800 1rem/1 var(--font-head); color: var(--ink); background: rgba(255, 255, 255, .06); border: 1px solid var(--line); cursor: pointer; }
+.db-mini:hover, .db-step:hover { border-color: var(--signal); color: var(--signal); }
+.db-info { font-family: Georgia, serif; font-style: italic; }
+.db-deck { position: sticky; top: 0; max-height: calc(100vh - 120px); overflow: auto; padding: 14px 14px 18px; }
+.db-list { grid-template-columns: 1fr; }
+.db-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 6px; align-items: center; }
+.db-row .dk-row { grid-template-columns: 2em 26px minmax(0, 1fr) auto; gap: 8px; padding: 6px 4px; }
+.db-empty { padding: 18px 4px; color: var(--ink-3); font-size: .92rem; }
+@media (max-width: 1100px) { .dk-mine { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .db-head { grid-template-columns: 1fr 1fr; } .db-acts { grid-column: 1 / -1; justify-content: stretch; } .db-acts .btn { flex: 1; }
+  .db-cols { grid-template-columns: 1fr; } .db-deck { position: static; max-height: none; order: -1; }
+}
+@media (max-width: 640px) { .db-head { grid-template-columns: 1fr; gap: 10px; } .db-name { font-size: 1.15rem; } .db-grid { gap: 12px 6px; } .db-pool { padding: 10px 8px 14px; } }
+
+/* ── trade screen (prefix tr-) ── */
+.tr-body { display: grid; gap: 14px; max-width: 1360px; margin: 0 auto; min-width: 0; }
+.tr-stage { display: grid; gap: 14px; }
+.tr-wait { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
+.tr-table { display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.tr-side { min-height: 180px; }
+.tr-list { grid-template-columns: 1fr; }
+.tr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.tr-row .dk-row { grid-template-columns: 2em 26px minmax(0, 1fr); padding: 6px 4px; }
+.tr-have { font: 600 .66rem/1 var(--font-mono); color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; }
+.tr-newtag { font: 800 .66rem/1 var(--font-mono); color: #1b1203; background: #6fe0a8; padding: 3px 6px; letter-spacing: .1em; }
+.tr-ok { margin: 10px 0 0; font: 800 .8rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #6fe0a8; }
+.tr-mid { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; text-align: center; }
+.tr-swap { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 4px; border-radius: 50%; color: var(--signal); border: 2px solid var(--signal); background: rgba(255, 178, 30, .08); }
+.tr-swap svg { width: 34px; height: 34px; }
+.tr-accept { font-size: 1.15rem; padding: .95em; }
+.tr-msg { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.35; }
+.tr-asks { padding: 12px 16px; } .tr-askrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tr-pick { padding: 14px 14px 18px; } .tr-tabs { margin-bottom: 12px; }
+.db-cell.asked .db-face { box-shadow: 0 0 0 2px #6fe0a8, 0 8px 22px rgba(111, 224, 168, .25); }
+.tr-end { justify-content: flex-end; }
+.tr-done { width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 40px); overflow: auto; padding: 22px; text-align: center; background: linear-gradient(180deg, #17212b, #0e151c); border: 1px solid rgba(255, 178, 30, .4); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); color: var(--ink); }
+.tr-done h2 { font: 900 2rem/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; margin: 6px 0 14px; color: var(--signal); }
+.tr-done-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 12px; }
+.tr-done-c { position: relative; }
+.tr-done .ol-row { justify-content: center; }
+.tr-warn { color: var(--hostile); font-size: .92rem; }
+@media (max-width: 900px) { .tr-table { grid-template-columns: 1fr; } .tr-mid { order: 3; } }
+.tr-done-c .pk-new { transform: scale(1) rotate(-6deg); }
+
 /* ── ui-net.css ── */
 /* CALLSIGN — multiplayer lobby */
 .online .ol-wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; padding-block: 8px 40px;
@@ -1209,7 +1301,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 .ol-input.ol-codebox { width: 100%; min-height: 4.6em; resize: vertical; font: 500 .72rem/1.35 var(--font-mono); letter-spacing: 0; text-transform: none; word-break: break-all; box-sizing: border-box; }
 </style>
 <div id="app"></div>
-<script>window.ART_RASTER = {"bulldog":["window"],"halo":["window"],"hammer":["window"],"ironside":["window"],"mastiff":["window"],"strikeeagle":["window"],"uplink":["full","window"],"wolverine":["window"],"aegis":["window"],"airstrike":["window"],"argus":["window"],"armorkit":["window"],"badger":["window"],"banshee":["window"],"barracuda":["window"],"basilisk":["window"],"breacher":["window"],"cipher":["window"],"colossus":["window"],"comet":["window"],"corsair":["window"],"cyberatk":["window"],"desertstorm":["window"],"emp":["window"],"fieldmedic":["window"],"ghost":["window"],"gnat":["window"],"gunslinger":["window"],"highground":["window"],"hive":["window"],"hornet":["window"],"hunter":["window"],"intel":["window"],"juggernaut":["full","window"],"kraken":["window"],"lattice":["window"],"leviathan":["window"],"locust":["window"],"longshot":["window"],"marauder":["window"],"mobility":["window"],"nexus":["full","window"],"openocean":["window"],"orbital":["window"],"orders":["window"],"osprey":["window"],"overseer":["window"],"phantom":["window"],"rainmaker":["window"],"reaper":["window"],"reinforce":["window"],"revenant":["window"],"rhino":["window"],"riptide":["window"],"rook":["window"],"salvage":["window"],"sawtooth":["window"],"shade":["window"],"smoke":["window"],"spectre":["window"],"sup-AIR":["window"],"sup-ARM":["window"],"sup-CYB":["window"],"sup-INF":["window"],"sup-NAV":["window"],"sup-SOF":["window"],"sup-SPC":["window"],"supply":["window"],"supplydrop":["window"],"talon":["window"],"targetpod":["window"],"thumper":["window"],"trident":["window"],"tungsten":["full","window"],"urbanruins":["window"],"valkyrie":["full","window"],"vanguard":["window"],"viper":["window"],"warden":["window"],"warthog":["window"],"watcher":["window"],"watchtower":["window"],"wraith":["window"],"zenith":["window"]}; window.ART_EXT = 'jpg'; window.ART_VER = '8a3faef0';
+<script>window.ART_RASTER = {"bulldog":["window"],"halo":["window"],"hammer":["window"],"ironside":["window"],"mastiff":["window"],"strikeeagle":["window"],"uplink":["full","window"],"wolverine":["window"],"aegis":["window"],"airstrike":["window"],"argus":["window"],"armorkit":["window"],"atlas":["window"],"aurora":["window"],"badger":["window"],"banshee":["window"],"barracuda":["window"],"basilisk":["window"],"breacher":["window"],"cipher":["window"],"colossus":["window"],"comet":["window"],"corsair":["window"],"cyberatk":["window"],"desertstorm":["window"],"emp":["window"],"fieldmedic":["window"],"ghost":["window"],"gnat":["window"],"gunslinger":["window"],"hellion":["window"],"hellstorm":["window"],"highground":["window"],"hive":["window"],"hornet":["window"],"hunter":["window"],"intel":["window"],"juggernaut":["full","window"],"kraken":["window"],"lattice":["window"],"leviathan":["window"],"locust":["window"],"longshot":["window"],"marauder":["window"],"mobility":["window"],"nexus":["full","window"],"openocean":["window"],"orbital":["window"],"orders":["window"],"osprey":["window"],"overseer":["window"],"phantom":["window"],"ragnarok":["full","window"],"rainmaker":["window"],"reaper":["window"],"reinforce":["window"],"revenant":["window"],"rhino":["window"],"riptide":["window"],"rook":["window"],"salvage":["window"],"sawtooth":["window"],"shade":["window"],"smoke":["window"],"spectre":["window"],"sup-AIR":["window"],"sup-ARM":["window"],"sup-CYB":["window"],"sup-INF":["window"],"sup-NAV":["window"],"sup-SOF":["window"],"sup-SPC":["window"],"supply":["window"],"supplydrop":["window"],"talon":["window"],"targetpod":["window"],"thumper":["window"],"thunderclap":["window"],"trident":["window"],"tungsten":["full","window"],"urbanruins":["window"],"valkyrie":["full","window"],"vanguard":["window"],"viper":["window"],"warden":["window"],"warthog":["window"],"watcher":["window"],"watchtower":["window"],"wraith":["window"],"zenith":["window"]}; window.ART_EXT = 'jpg'; window.ART_VER = '56a1ca07';
 /* ── data.js ── */
 /* CALLSIGN — card data. Single source of truth for factions, cards, decks.
    Loaded first; everything else reads window.CALLSIGN. */
@@ -1222,6 +1314,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
     SOF: { key: 'SOF', name: 'Spec Ops', color: '#a81e30', light: '#ff6b74', dark: '#190509', ink: '#ffe9eb', weakTo: 'SPC', beats: 'NAV' },
     CYB: { key: 'CYB', name: 'Cyber',    color: '#7337d6', light: '#cfa8ff', dark: '#220b4a', ink: '#f3eaff', weakTo: 'INF', beats: 'SPC' },
     SPC: { key: 'SPC', name: 'Space',    color: '#34406e', light: '#c3ceff', dark: '#0a0e1f', ink: '#eef1ff', weakTo: 'CYB', beats: 'SOF' },
+    XP:  { key: 'XP',  name: 'Apex',     color: '#a07a16', light: '#ffd866', dark: '#2a1e04', ink: '#fff8e1', weakTo: 'XP', beats: 'XP', rare: true, noSupply: true },
     TAC: { key: 'TAC', name: 'Tactic',   color: '#8a8f98', light: '#e3e6ea', dark: '#2a2d33', ink: '#ffffff', weakTo: null, beats: null },
   };
 
@@ -1238,6 +1331,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
     SUPPLY: 'M9.6 3.2h4.8l.9 2.4v14c0 .7-.5 1.2-1.2 1.2H9.9c-.7 0-1.2-.5-1.2-1.2v-14zm.7 4.2v1.2h3.4V7.4zm0 9.4v1.2h3.4v-1.2zM9.9 1.6h4.2l-.4 1.1h-3.4z',
     OBJECTIVE: 'M5.4 2.2h1.8v1.1l11.2 3.6c.6.2.6 1 0 1.2L7.2 11.7v10.1H5.4z',
     CHEVRON: 'M3 9.6L12 4l9 5.6v4L12 8l-9 5.6z',
+    XP: 'M12 1.6l9 5.2v10.4l-9 5.2-9-5.2V6.8zM13.4 4.6L7.6 13h3.6l-1.6 6.4L16.4 10.6h-3.7z',
     STAR: 'M12 2.4l2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8z',
   };
 
@@ -1825,6 +1919,57 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'Not a pound for air-to-ground, they said. Then they built the one that does both.',
       art: 'Realistic F-15E Strike Eagle twin-tail two-seat strike fighter in dark gunship grey, banking hard above a sea of golden-hour clouds; conformal fuel tanks loaded with laser-guided bombs, wing pylons with air-to-air missiles, targeting pod under the intake; vapor streaming off the wings.' },
+    // ── APEX: rare hybrid type (two branches at once; weak to itself; no Supply of its own) ──
+    { id: 'hellion', no: 84, name: 'Hellion', cls: 'Hypersonic Strike Drone', faction: 'XP', mix: ['AIR', 'SPC'], rarity: 'R', hp: 110, retreat: 1,
+      spec: 'UNCREWED · SCRAMJET · MACH 8 · SUBORBITAL',
+      attacks: [
+        { name: 'Mach 8 Pass', cost: 2, dmg: 40, target: 'any', text: 'This attack does 40 damage to 1 of your opponent’s units.' },
+        { name: 'Glide Strike', cost: 3, dmg: 90, text: 'Discard 1 Supply from this unit.', fx: [{ t: 'discardSelf', n: 1 }] },
+      ],
+      flavor: 'It leaves the atmosphere to get there faster.',
+      art: 'Black wedge-shaped hypersonic drone skimming the edge of space, leading edges glowing orange with plasma, curved Earth horizon below.' },
+    { id: 'hellstorm', no: 85, name: 'Hellstorm', cls: 'Hypersonic Swarm Carrier', faction: 'XP', mix: ['AIR', 'SPC'], rarity: 'R', hp: 150, retreat: 2, stage: 'advanced', from: 'hellion',
+      spec: 'UNCREWED · 6 GLIDE VEHICLES · MACH 10',
+      attacks: [
+        { name: 'Swarm Release', cost: 2, dmg: 40, text: 'This attack also does 20 damage to each of your opponent’s Reserve units.', fx: [{ t: 'splash', n: 20 }] },
+        { name: 'Hypersonic Salvo', cost: 4, dmg: 150, text: 'Discard 2 Supply from this unit.', fx: [{ t: 'discardSelf', n: 2 }] },
+      ],
+      flavor: 'One launch. Six arrivals. No warning.',
+      art: 'Larger armored hypersonic carrier releasing glowing glide vehicles over the curved Earth, plasma trails.' },
+    { id: 'thunderclap', no: 86, name: 'Thunderclap', cls: 'Railgun Destroyer', faction: 'XP', mix: ['NAV', 'ARM'], rarity: 'R', hp: 140, retreat: 3,
+      spec: 'CREW 140 · 32 MJ RAILGUN · MACH 7 ROUNDS',
+      attacks: [
+        { name: 'Hypervelocity Round', cost: 2, dmg: 50 },
+        { name: 'Mach 7 Slug', cost: 4, dmg: 160, text: 'This unit also does 30 damage to itself.', fx: [{ t: 'recoil', n: 30 }] },
+      ],
+      flavor: 'No warhead. It doesn’t need one.',
+      art: 'Angular stealth destroyer firing a deck railgun at night: blinding muzzle plasma, sparks and lightning arcs over a dark sea.' },
+    { id: 'atlas', no: 87, name: 'Atlas', cls: 'Powered Exoskeleton Squad', faction: 'XP', mix: ['INF', 'CYB'], rarity: 'R', hp: 110, retreat: 1,
+      spec: 'SQUAD 4 · POWERED FRAME · NEURAL LINK',
+      ability: { name: 'Exo Plating', k: 'armor', n: 10, text: 'This unit takes 10 less damage from attacks.' },
+      attacks: [
+        { name: 'Smart Rifle', cost: 1, dmg: 30 },
+        { name: 'Linked Assault', cost: 3, dmg: 80, text: 'If the defending unit has any damage on it, this attack does 30 more damage.', fx: [{ t: 'bonusIfDamaged', n: 30 }] },
+      ],
+      flavor: 'Four soldiers. One shared sight picture.',
+      art: 'Soldiers in armored powered exoskeletons with glowing visor HUDs advancing through a ruined city at dusk.' },
+    { id: 'aurora', no: 88, name: 'Aurora', cls: 'High-Energy Laser Tank', faction: 'XP', mix: ['ARM', 'CYB'], rarity: 'E', hp: 170, retreat: 3,
+      spec: 'CREW 3 · 300 kW LASER · AI FIRE CONTROL',
+      attacks: [
+        { name: 'Dazzle', cost: 1, dmg: 20, text: 'During your opponent’s next turn, the defending unit’s attacks cost 1 more Supply.', fx: [{ t: 'jam' }] },
+        { name: 'Kilowatt Burn', cost: 4, dmg: 160, text: 'Discard 1 Supply from this unit.', fx: [{ t: 'discardSelf', n: 1 }] },
+      ],
+      flavor: 'The magazine is the power plant. It never runs dry.',
+      art: 'Heavy tracked vehicle with a turret-mounted laser director firing a searing beam into the night sky, cyan circuitry glow.' },
+    { id: 'ragnarok', no: 89, name: 'Ragnarök', cls: 'Orbital Arsenal Ship', faction: 'XP', mix: ['NAV', 'SPC'], rarity: 'L', hp: 240, retreat: 4,
+      spec: '500 VLS CELLS · SATELLITE-GUIDED · NUCLEAR',
+      ability: { name: 'Area Defense', k: 'guardReserve', text: 'Prevent all damage done to your Reserve units by your opponent’s attacks.' },
+      attacks: [
+        { name: 'Orbital Targeting', cost: 2, dmg: 60, target: 'any', text: 'This attack does 60 damage to 1 of your opponent’s units.' },
+        { name: 'Full Arsenal', cost: 5, dmg: 210, text: 'Discard 3 Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 30 }] },
+      ],
+      flavor: 'The sea launches. The sky guides. The world ends.',
+      art: 'FULL ART: huge stealth arsenal ship ripple-firing dozens of missiles skyward at night, satellite targeting beams from orbit above.' },
   ];
 
   /* Physical Supply card (print-and-play): take one from your Supply pile each turn and tuck it under a unit. */
@@ -3247,6 +3392,502 @@ try {
 })();
 
 } catch (e) { console.error('module failed: art/air_l.js', e); }
+;
+/* ── art/apex.js ── */
+try {
+/* CONQUEST — Apex set (rare hybrid type): hellion · hellstorm · thunderclap · atlas · aurora · ragnarok (legendary full-art).
+   Gold/plasma accent (#ffd866 / #a07a16). Scene 600x840; window crop x20–580, y150–530; units face right like the Basics. */
+(function () {
+  const ART = window.ART;
+  if (!ART) return;
+  const K = ART.K;
+  const { n1, mix, shade, lin, rad, smooth, poly } = K;
+  const o2 = (v) => Math.round(v * 100) / 100;
+  const P = (p) => `${n1(p[0])} ${n1(p[1])}`;
+  const path = (d, fill, ex = '') => `<path d="${d}" fill="${fill}"${ex ? ' ' + ex : ''}/>`;
+  const stroke = (d, c, w, op = 1, ex = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o2(op)}" stroke-linecap="round" stroke-linejoin="round"${ex ? ' ' + ex : ''}/>`;
+  const line = (a, b, c, w, op = 1, ex = '') => stroke(`M${P(a)}L${P(b)}`, c, w, op, ex);
+  /** rotate+scale+translate a point list (local x forward) */
+  const T = (pts, x, y, s, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), si = Math.sin(a); return pts.map(([px, py]) => [x + (px * c - py * si) * s, y + (px * si + py * c) * s]); };
+  const tp = (p, x, y, s, deg) => T([p], x, y, s, deg)[0];
+  const zig = (r, a, b, n, amp) => { const pts = [a]; for (let i = 1; i < n; i++) { const t = i / n; pts.push([a[0] + (b[0] - a[0]) * t + r.range(-amp, amp), a[1] + (b[1] - a[1]) * t + r.range(-amp, amp)]); } pts.push(b); return 'M' + pts.map(P).join('L'); };
+  const glowF = (id, sd, k = 1.6) => K.fGlow(id, sd, k);
+
+  // ═════════════════════════════════════════════════════════════════
+  // shared: edge-of-space backdrop with the curved Earth below
+  // ═════════════════════════════════════════════════════════════════
+  function edgeOfSpace(ctx, { night = false } = {}) {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    let d = '', b = '';
+    d += lin(U('sky'), 0, 140, 0, 560, night ? [[0, '#010207'], [0.55, '#030a1e'], [0.85, '#0a1d44'], [1, '#12306a']] : [[0, '#01030b'], [0.45, '#050f2a'], [0.78, '#0f2c66'], [1, '#2a64b8']], { user: true });
+    b += `<rect width="600" height="840" fill="url(#${U('sky')})"/>`;
+    b += `<g>${K.stars(r, 170, { y1: 420 })}</g>`;
+    // Earth: a huge sphere whose limb crosses the lower window
+    const ER = 1500, ECX = 240, ECY = 470 + ER;
+    if (night) {
+      d += rad(U('earth'), ECX + 260, ECY - ER - 40, ER * 0.9, [[0, '#14284a'], [0.12, '#0b1a33'], [0.5, '#050d1c'], [1, '#02060d']], { user: true });
+    } else {
+      d += rad(U('earth'), ECX + 320, ECY - ER - 120, ER * 0.85, [[0, '#7fc2ff'], [0.06, '#3f8fdc'], [0.16, '#1f5fae'], [0.4, '#10386e'], [1, '#061a36']], { user: true });
+    }
+    b += `<circle cx="${ECX}" cy="${ECY}" r="${ER}" fill="url(#${U('earth')})"/>`;
+    if (!night) {
+      // cloud bands on the day side
+      d += `<clipPath id="${U('ec')}"><circle cx="${ECX}" cy="${ECY}" r="${ER}"/></clipPath>` + K.fClouds(U('cl'), { seed: 11, freq: '0.006 0.03', cover: 0.55, color: '#eaf4ff' });
+      b += `<g clip-path="url(#${U('ec')})" opacity="0.75"><rect x="0" y="440" width="600" height="200" filter="url(#${U('cl')})"/></g>`;
+    } else {
+      // city lights + a ribbon of aurora along the night side
+      d += `<clipPath id="${U('ec')}"><circle cx="${ECX}" cy="${ECY}" r="${ER}"/></clipPath>` + K.fBlur(U('cb'), 0.6, 40);
+      let lights = '';
+      for (let i = 0; i < 260; i++) {
+        const x = r.range(0, 600), y = r.range(480, 560), clump = Math.sin(x / 47) + Math.sin(x / 13 + 2) > 0.4;
+        if (!clump && r() < 0.75) continue;
+        lights += `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r.range(0.4, 1.3))}" fill="${r() < 0.7 ? '#ffcf73' : '#fff3d0'}" opacity="${o2(r.range(0.4, 0.95))}"/>`;
+      }
+      b += `<g clip-path="url(#${U('ec')})" filter="url(#${U('cb')})">${lights}</g>`;
+    }
+    // atmosphere: thin bright limb + soft blue haze above it
+    const limb = (rr, c, w, op, f = '') => `<circle cx="${ECX}" cy="${ECY}" r="${rr}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}"${f}/>`;
+    d += K.fBlur(U('atm'), 7, 30) + K.fBlur(U('atm2'), 2, 30);
+    b += limb(ER + 8, night ? '#2f6bd6' : '#58a8ff', 26, night ? 0.35 : 0.5, ` filter="url(#${U('atm')})"`);
+    b += limb(ER + 2, night ? '#7fb0ff' : '#bfe4ff', 4, night ? 0.6 : 0.9, ` filter="url(#${U('atm2')})"`);
+    b += limb(ER, '#ffffff', 1.2, night ? 0.4 : 0.85);
+    if (night) {
+      d += K.fBlur(U('aur'), 9, 40);
+      let a = '';
+      for (let i = 0; i < 6; i++) {
+        const x0 = 40 + i * 90 + r.range(-20, 20), top = 380 + r.range(-30, 20);
+        a += path(`M${x0} 478Q${x0 + 30} ${top} ${x0 + 70} ${top + 10}L${x0 + 92} 478Z`, i % 2 ? '#43f3a6' : '#2fd6c0', `opacity="${o2(r.range(0.14, 0.3))}"`);
+      }
+      b += `<g filter="url(#${U('aur')})">${a}</g>`;
+    }
+    return { defs: d, body: b };
+  }
+
+  // ═════════════════════════════════════════════════════════════════
+  // hypersonic wedge (hellion; armored carrier form for hellstorm)
+  // ═════════════════════════════════════════════════════════════════
+  function wedge(ctx, { x, y, s, deg, heavy = false }) {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    let d = '', b = '';
+    // plan form (nose at +x), viewed from slightly above: upper fuselage facet + darker under/side facet
+    const L = heavy ? 1.18 : 1;
+    const OUT = [[170 * L, 0], [40, -34], [-80, -78], [-118, -84], [-104, -40], [-126, -30], [-126, 30], [-104, 40], [-118, 84], [-80, 78], [40, 34]];
+    const TOP = [[170 * L, 0], [40, -24], [-90, -40], [-120, -22], [-120, 22], [-90, 40], [40, 24]];
+    const SPINE = [[170 * L, 0], [-20, -10], [-124, -10], [-124, 10], [-20, 10]];
+    const tf = (pts) => T(pts, x, y, s, deg);
+    d += lin(U('hull'), x - 120 * s, y - 80 * s, x + 80 * s, y + 80 * s, heavy ? [[0, '#3a3a42'], [0.45, '#17171d'], [1, '#050507']] : [[0, '#4a4f5c'], [0.45, '#1b1d24'], [1, '#07080b']], { user: true });
+    d += lin(U('top'), x - 60 * s, y - 60 * s, x + 40 * s, y + 40 * s, heavy ? [[0, '#6a6c74'], [0.5, '#2a2b31'], [1, '#121216']] : [[0, '#8a93a6'], [0.5, '#353a46'], [1, '#14161c']], { user: true });
+    d += glowF(U('pg'), 6, 2) + glowF(U('pg2'), 2.2, 1.8) + K.fBlur(U('wake'), 4, 60) + K.fBlur(U('soft'), 14, 80);
+    // scramjet exhaust + shock trail
+    const tail = tp([-126, 0], x, y, s, deg), far = tp([-760, 0], x, y, s, deg);
+    d += lin(U('ex'), tail[0], tail[1], far[0], far[1], [[0, '#ffffff', 0.95], [0.06, '#9fe8ff', 0.8], [0.35, '#4a8cff', 0.35], [1, '#2a4cff', 0]], { user: true });
+    b += `<g filter="url(#${U('wake')})">${path(poly(tf([[-126, -18], [-760, -70], [-760, 70], [-126, 18]])), `url(#${U('ex')})`)}</g>`;
+    b += line(tail, tp([-420, 0], x, y, s, deg), '#e9fbff', 3 * s, 0.85, `filter="url(#${U('pg2')})"`);
+    // plasma sheath around the nose and leading edges (hot gold → orange)
+    const nose = tp([170 * L, 0], x, y, s, deg);
+    d += rad(U('sheath'), nose[0], nose[1], 120 * s, [[0, '#fff6c8', 0.95], [0.25, '#ffb43a', 0.6], [0.6, '#ff5a14', 0.18], [1, '#ff3a00', 0]], { user: true });
+    b += `<circle cx="${n1(nose[0])}" cy="${n1(nose[1])}" r="${n1(120 * s)}" fill="url(#${U('sheath')})"/>`;
+    // faint bow-shock lines peeling off the nose
+    for (const sd of [-1, 1]) b += stroke(smooth(T([[175 * L, 0], [80, sd * 60], [-40, sd * 110], [-160, sd * 150]], x, y, s, deg), false, 0.5), '#ffe3b0', 1.1, 0.28);
+    // body
+    b += path(poly(tf(OUT)), `url(#${U('hull')})`);
+    b += path(poly(tf(TOP)), `url(#${U('top')})`);
+    b += path(poly(tf(SPINE)), heavy ? '#202026' : '#2a2e38', 'opacity="0.9"');
+    // panel lines / RAM tiles
+    const pl = (a, c) => line(tp(a, x, y, s, deg), tp(c, x, y, s, deg), '#000000', 0.9 * s, 0.55);
+    b += pl([40, -24], [40, 24]) + pl([-20, -32], [-20, 32]) + pl([-70, -38], [-70, 38]) + pl([100 * L, -8], [100 * L, 8]);
+    if (heavy) {
+      // bolted armor plates, dorsal bay doors and a gold stripe
+      for (let i = 0; i < 5; i++) { const xx = 20 - i * 26; b += path(poly(tf([[xx, -46 + i * 2], [xx - 20, -50 + i * 2], [xx - 20, -38 + i * 2], [xx, -34 + i * 2]])), '#2e2f36', 'opacity="0.95"') + path(poly(tf([[xx, 46 - i * 2], [xx - 20, 50 - i * 2], [xx - 20, 38 - i * 2], [xx, 34 - i * 2]])), '#0d0d11'); }
+      b += path(poly(tf([[60, -6], [-100, -6], [-100, 6], [60, 6]])), '#0b0b0e') + line(tp([60, -6], x, y, s, deg), tp([-100, -6], x, y, s, deg), '#ffd866', 1.4 * s, 0.9);
+      b += path(poly(tf([[-118, -84], [-150, -96], [-140, -70], [-104, -62]])), '#1d1d22') + path(poly(tf([[-118, 84], [-150, 96], [-140, 70], [-104, 62]])), '#09090b');
+    }
+    // canted fins
+    b += path(poly(tf([[-96, -40], [-132, -64], [-128, -44], [-110, -36]])), '#5d6474') + path(poly(tf([[-96, 40], [-132, 64], [-128, 44], [-110, 36]])), '#0e1015');
+    // sensor window + gold Apex chevrons
+    b += path(poly(tf([[110 * L, -4], [80 * L, -6], [80 * L, 6], [110 * L, 4]])), '#ffd866', 'opacity="0.85"');
+    b += path(poly(tf([[0, -26], [-14, -30], [-6, -22]])), '#ffd866', 'opacity="0.9"') + path(poly(tf([[0, 26], [-14, 30], [-6, 22]])), '#c7a23a', 'opacity="0.8"');
+    // glowing leading edges (the plasma) — sharp core + bloom
+    const le1 = 'M' + [OUT[0], OUT[1], OUT[2]].map((p) => P(tp(p, x, y, s, deg))).join('L');
+    const le2 = 'M' + [OUT[0], OUT[10], OUT[9]].map((p) => P(tp(p, x, y, s, deg))).join('L');
+    b += stroke(le1, '#ff7a1a', 7 * s, 0.75, `filter="url(#${U('pg')})"`) + stroke(le2, '#ff5a14', 6 * s, 0.6, `filter="url(#${U('pg')})"`);
+    b += stroke(le1, '#ffe7a0', 2.2 * s, 1) + stroke(le2, '#ffc46a', 1.6 * s, 0.9);
+    b += `<circle cx="${n1(nose[0])}" cy="${n1(nose[1])}" r="${n1(6 * s)}" fill="#fffbe8" filter="url(#${U('pg2')})"/>`;
+    // ablation sparks streaming back
+    let sp = '';
+    for (let i = 0; i < 12; i++) { const t = r.range(-60, 160), side = r() < 0.5 ? -1 : 1, p0 = tp([t * L, side * (34 - t * 0.2 + r.range(-4, 4))], x, y, s, deg), p1 = tp([t * L - r.range(40, 140), side * r.range(30, 90)], x, y, s, deg); sp += line(p0, p1, r() < 0.5 ? '#ffd27a' : '#ff8a3a', r.range(0.4, 1), r.range(0.25, 0.6)); }
+    b += sp;
+    return { defs: d, body: b };
+  }
+
+  ART.register('hellion', (ctx) => {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    const bg = edgeOfSpace(ctx);
+    let d = bg.defs, b = bg.body;
+    // speed streaks
+    for (let i = 0; i < 22; i++) { const yy = r.range(170, 470), xx = r.range(0, 560); b += line([xx, yy], [xx - r.range(60, 160), yy + r.range(10, 30)], '#bfe2ff', r.range(0.5, 1.2), r.range(0.1, 0.35)); }
+    const w = wedge(ctx, { x: 300, y: 330, s: 0.98, deg: -14 });
+    d += w.defs; b += w.body;
+    b += K.grade('#ffcf6b', 0.08, 'overlay');
+    { const q = K.vignette(ctx, 0.5, 320, 330); d += q.defs; b += q.el; }
+    { const q = K.grain(ctx, 0.05); d += q.defs; b += q.el; }
+    return { defs: d, body: b };
+  });
+
+  ART.register('hellstorm', (ctx) => {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    const bg = edgeOfSpace(ctx, { night: true });
+    let d = bg.defs, b = bg.body;
+    d += glowF(U('gv'), 4, 2) + K.fBlur(U('trl'), 2.5, 80);
+    // released glide vehicles diving toward the night side, each in its own plasma trail
+    const gv = [[300, 418, 0.26, 24], [390, 440, 0.22, 30], [220, 400, 0.22, 20], [470, 462, 0.2, 34], [160, 446, 0.18, 30], [540, 486, 0.17, 38]];
+    let back = '';
+    for (const [gx, gy, gs, ga] of gv) {
+      const tail = tp([-60, 0], gx, gy, gs, ga), far = tp([-520, 0], gx, gy, gs, ga);
+      back += `<g filter="url(#${U('trl')})">` + path(poly([tp([-40, -12], gx, gy, gs, ga), far, tp([-40, 12], gx, gy, gs, ga)]), '#ff9a3a', 'opacity="0.35"') + '</g>';
+      back += line(tail, tp([-600, 0], gx, gy, gs, ga), '#ffe2a8', 1.4, 0.7, `filter="url(#${U('gv')})"`);
+      back += path(poly(T([[110, 0], [-40, -18], [-60, -20], [-50, 0], [-60, 20], [-40, 18]], gx, gy, gs, ga)), '#0b0b10');
+      back += stroke('M' + T([[-40, -18], [110, 0], [-40, 18]], gx, gy, gs, ga).map(P).join('L'), '#ffb64a', 1.6, 0.95, `filter="url(#${U('gv')})"`);
+      const n0 = tp([110, 0], gx, gy, gs, ga);
+      back += `<circle cx="${n1(n0[0])}" cy="${n1(n0[1])}" r="5" fill="#fff4cf" filter="url(#${U('gv')})"/>`;
+    }
+    b += back;
+    // the carrier: same heading as Hellion, bigger, armored, bay doors open
+    const w = wedge(ctx, { x: 310, y: 300, s: 1.1, deg: -14, heavy: true });
+    d += w.defs; b += w.body;
+    b += K.grade('#ffcf6b', 0.1, 'overlay');
+    { const q = K.vignette(ctx, 0.55, 320, 330); d += q.defs; b += q.el; }
+    { const q = K.grain(ctx, 0.05); d += q.defs; b += q.el; }
+    return { defs: d, body: b };
+  });
+
+  // ═════════════════════════════════════════════════════════════════
+  // THUNDERCLAP — stealth destroyer firing a deck railgun at night
+  // ═════════════════════════════════════════════════════════════════
+  ART.register('thunderclap', (ctx) => {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    let d = '', b = '';
+    const WL = 446;                 // waterline
+    const MZ = [492, 286];          // muzzle
+    d += lin(U('sky'), 0, 140, 0, WL, [[0, '#04060c'], [0.5, '#0b1220'], [0.85, '#1a2236'], [1, '#2a2b3a']], { user: true });
+    b += `<rect width="600" height="${WL + 4}" fill="url(#${U('sky')})"/>`;
+    // storm clouds lit from below by the flash
+    d += K.fClouds(U('cl'), { seed: 23, freq: '0.007 0.016', cover: 0.62, color: '#3a4258' });
+    b += `<rect x="0" y="140" width="600" height="260" filter="url(#${U('cl')})" opacity="0.9"/>`;
+    d += rad(U('flashsky'), MZ[0], MZ[1], 420, [[0, '#d8ecff', 0.75], [0.15, '#8fc4ff', 0.4], [0.45, '#3a5fae', 0.15], [1, '#000000', 0]], { user: true });
+    b += `<rect width="600" height="${WL}" fill="url(#${U('flashsky')})" style="mix-blend-mode:screen"/>`;
+    // distant coastline
+    b += path(`M0 ${WL - 8}L60 ${WL - 16}L130 ${WL - 11}L210 ${WL - 19}L260 ${WL - 9}L600 ${WL - 6}L600 ${WL}L0 ${WL}Z`, '#0b0f18');
+    // sea
+    d += lin(U('sea'), 0, WL, 0, 560, [[0, '#0d1a2a'], [0.4, '#081320'], [1, '#03080f']], { user: true });
+    b += `<rect y="${WL}" width="600" height="400" fill="url(#${U('sea')})"/>`;
+    // reflection column of the flash + wave crests
+    let wv = '';
+    for (let i = 0; i < 46; i++) {
+      const y = WL + 4 + Math.pow(i / 46, 1.6) * 130, wlen = 10 + i * 1.5;
+      for (let x = r.range(-20, 0); x < 600; x += wlen * r.range(1.6, 3.2)) {
+        const near = Math.max(0, 1 - Math.abs(x - MZ[0] + 40) / (120 + i * 5));
+        const c = near > 0.15 ? mix('#5f7fae', '#e9f4ff', near) : '#2a3f5c';
+        wv += line([x, y], [x + wlen, y + r.range(-0.6, 0.6)], c, 0.8 + i * 0.05, near > 0.15 ? 0.5 + near * 0.5 : 0.35);
+      }
+    }
+    b += wv;
+    // ── destroyer, side view facing right (tumblehome hull, wave-piercing bow)
+    b += '<g transform="translate(-40 -50) scale(1.12)">';
+    d += lin(U('hull'), 0, 380, 0, WL + 6, [[0, '#4b5260'], [0.5, '#2a2f38'], [1, '#151820']], { user: true });
+    d += lin(U('house'), 0, 300, 0, 400, [[0, '#59606f'], [1, '#262a33']], { user: true });
+    const HULL = [[58, 404], [470, 404], [512, 446], [76, 446], [62, 430]];
+    b += path(poly(HULL), `url(#${U('hull')})`);
+    b += path(poly([[60, 404], [470, 404], [480, 414], [64, 414]]), '#6b7383');     // sloped deck edge catching the light
+    b += line([76, 437], [500, 437], '#0b0d12', 3, 0.8);                             // boot topping
+    // angular deckhouse (sloped faces)
+    const HOUSE = [[150, 404], [178, 330], [312, 330], [346, 404]];
+    b += path(poly(HOUSE), `url(#${U('house')})`);
+    b += path(poly([[178, 330], [312, 330], [306, 344], [184, 344]]), '#7a8294');
+    b += path(poly([[300, 352], [326, 352], [334, 372], [300, 372]]), '#0d1016');      // bridge windows
+    for (let i = 0; i < 4; i++) b += line([196 + i * 26, 360], [196 + i * 26, 398], '#1b1f27', 1.2, 0.8);
+    b += path(poly([[226, 330], [236, 296], [256, 296], [264, 330]]), '#4a5160');    // integrated mast
+    b += path(poly([[90, 404], [100, 382], [140, 382], [146, 404]]), '#3d4350');      // aft hangar
+    // VLS hatches on the foredeck
+    for (let i = 0; i < 7; i++) b += path(poly([[356 + i * 10, 404], [364 + i * 10, 404], [364 + i * 10, 401], [356 + i * 10, 401]]), '#1a1d24');
+    // railgun turret + barrel (aimed up-right at the muzzle)
+    const base = [420, 392];
+    b += path(poly([[396, 404], [404, 380], [444, 380], [452, 404]]), '#4e5564') + path(poly([[404, 380], [444, 380], [440, 386], [408, 386]]), '#848c9e');
+    const ang = Math.atan2(MZ[1] - base[1], MZ[0] - base[0]), nx = -Math.sin(ang), ny = Math.cos(ang);
+    const bw = 7;
+    b += path(poly([[base[0] + nx * bw, base[1] + ny * bw], [MZ[0] + nx * 4, MZ[1] + ny * 4], [MZ[0] - nx * 4, MZ[1] - ny * 4], [base[0] - nx * bw, base[1] - ny * bw]]), '#2b303a');
+    b += line([base[0] - nx * 3, base[1] - ny * 3], [MZ[0] - nx * 2, MZ[1] - ny * 2], '#9aa6bd', 1.4, 0.9);
+    // rails glowing with current
+    d += glowF(U('arc'), 3, 2.2) + glowF(U('big'), 18, 2.2) + K.fBlur(U('bl'), 30, 80);
+    b += line(base, MZ, '#7fd2ff', 2, 0.7, `filter="url(#${U('arc')})"`);
+    // projectile streak leaving the frame
+    const far = [MZ[0] + Math.cos(ang) * 260, MZ[1] + Math.sin(ang) * 260];
+    b += line(MZ, far, '#ffe9b0', 5, 0.9, `filter="url(#${U('arc')})"`) + line(MZ, far, '#ffffff', 1.6, 1);
+    // muzzle plasma: bloom + core + petals + lightning arcs
+    b += `<circle cx="${MZ[0]}" cy="${MZ[1]}" r="90" fill="#9fd4ff" opacity="0.5" filter="url(#${U('bl')})"/>`;
+    const bl = K.blast(ctx, r, { x: MZ[0], y: MZ[1], size: 46, core: '#ffffff', mid: '#bfe6ff', outer: '#5fa8ff', petals: 9, name: 'mz' });
+    d += bl.defs; b += bl.el;
+    let arcs = '';
+    for (let i = 0; i < 9; i++) { const a = r.range(0, Math.PI * 2), L = r.range(30, 90); arcs += stroke(zig(r, MZ, [MZ[0] + Math.cos(a) * L, MZ[1] + Math.sin(a) * L], 6, 7), i % 3 ? '#cfeaff' : '#ffd866', r.range(1, 2.2), 0.95); }
+    for (let i = 0; i < 4; i++) { const t0 = r.range(0.15, 0.85), p0 = [base[0] + (MZ[0] - base[0]) * t0, base[1] + (MZ[1] - base[1]) * t0]; arcs += stroke(zig(r, p0, [p0[0] + r.range(-30, 30), p0[1] - r.range(10, 40)], 4, 5), '#bfe6ff', 1.2, 0.9); }
+    b += `<g filter="url(#${U('arc')})">${arcs}</g>`;
+    b += K.particles(r, 40, { x0: MZ[0] - 60, y0: MZ[1] - 50, x1: MZ[0] + 60, y1: MZ[1] + 60, fill: '#ffe2a0', rMin: 0.6, rMax: 1.8, streak: 8 });
+    // rim light on the ship from the flash
+    b += line([178, 330], [312, 330], '#cfe6ff', 1.6, 0.8) + line([470, 404], [512, 446], '#cfe6ff', 1.4, 0.7) + line([312, 330], [346, 404], '#bcd8ff', 1.2, 0.5);
+    b += '</g>';
+    // bow wave
+    b += path(`M520 448Q540 436 562 446Q580 452 600 448L600 458L516 458Z`, '#bcd2ea', 'opacity="0.6"') + path(`M30 450Q60 444 120 452L30 456Z`, '#9fb8d6', 'opacity="0.35"');
+    b += K.grade('#ffd866', 0.06, 'overlay');
+    { const q = K.vignette(ctx, 0.6, 360, 330); d += q.defs; b += q.el; }
+    { const q = K.grain(ctx, 0.05); d += q.defs; b += q.el; }
+    return { defs: d, body: b };
+  });
+
+  // ═════════════════════════════════════════════════════════════════
+  // ATLAS — powered-exoskeleton squad advancing through a ruined city at dusk
+  // ═════════════════════════════════════════════════════════════════
+  /** One exo-suited soldier facing right, feet at (x,y). Local units: ~190 tall. */
+  function exo(ctx, U, x, y, s, { step = 1, rim = '#ffb86b', visor = '#5ff4ff', dark = false } = {}) {
+    const tf = (pts) => poly(pts.map(([px, py]) => [x + px * s, y + py * s]));
+    const q = (px, py) => [x + px * s, y + py * s];
+    const A = dark ? '#0d1014' : `url(#${U('arm')})`, A2 = dark ? '#090b0e' : `url(#${U('arm2')})`;
+    let g = '';
+    // back leg (shadowed)
+    g += path(tf([[-8, -96], [8, -94], [-4, -50], [-20, -8], [-26, -2], [-36, 0], [-34, -6], [-24, -14], [-16, -52]]), A2);
+    g += path(tf([[-30, -4], [-10, -4], [-8, 2], [-36, 2]]), '#07090b');
+    // front leg: thigh, armoured knee, shin, boot
+    const k = step;
+    g += path(tf([[-4, -98], [14, -98], [24 * k + 6, -56], [10 * k + 6, -52]]), A);
+    g += path(tf([[10 * k + 6, -56], [26 * k + 6, -58], [22 * k + 4, -10], [10 * k + 2, -8]]), A);
+    g += path(tf([[8 * k, -10], [30 * k + 2, -10], [40 * k + 2, -2], [40 * k + 2, 2], [6 * k, 2]]), '#0a0c0f');
+    g += `<circle cx="${n1(q(18 * k + 6, -56)[0])}" cy="${n1(q(18 * k + 6, -56)[1])}" r="${n1(7 * s)}" fill="#2b3038" stroke="#5d6672" stroke-width="${n1(1.2 * s)}"/>`;
+    // exo struts + actuators along the legs
+    g += line(q(16, -96), q(24 * k + 6, -58), '#6f7a88', 2 * s, 0.9) + line(q(22 * k + 6, -54), q(20 * k + 4, -12), '#6f7a88', 2 * s, 0.9);
+    // power pack on the back
+    g += path(tf([[-38, -160], [-16, -164], [-14, -104], [-34, -100]]), A2);
+    g += path(tf([[-34, -150], [-22, -152], [-22, -146], [-34, -144]]), visor, 'opacity="0.85"');
+    g += path(tf([[-34, -132], [-22, -134], [-22, -128], [-34, -126]]), visor, 'opacity="0.6"');
+    // hips + torso + chest plate
+    g += path(tf([[-14, -104], [18, -106], [20, -92], [-12, -88]]), '#15191e');
+    g += path(tf([[-20, -158], [18, -162], [26, -140], [22, -104], [-14, -102], [-22, -130]]), A);
+    g += path(tf([[-6, -152], [16, -154], [22, -138], [18, -118], [-2, -116]]), A2, 'opacity="0.9"');
+    g += line(q(-4, -134), q(20, -136), '#000', 1 * s, 0.5) + line(q(-2, -122), q(18, -124), '#000', 1 * s, 0.5);
+    // helmet + glowing visor slit
+    g += path(tf([[-10, -168], [-8, -186], [6, -194], [20, -188], [24, -174], [20, -162], [-6, -160]]), A);
+    g += path(tf([[6, -180], [24, -178], [24, -172], [8, -172]]), visor, `filter="url(#${U('vg')})"`);
+    g += path(tf([[8, -178], [23, -177], [23, -175], [9, -175]]), '#e9ffff');
+    // shoulder pauldron (front)
+    g += path(tf([[-6, -164], [14, -168], [24, -158], [22, -144], [0, -142], [-10, -152]]), A);
+    // arms + rifle held at the ready
+    g += path(tf([[6, -150], [18, -150], [26, -122], [16, -118]]), A2);
+    g += path(tf([[16, -124], [26, -126], [46, -130], [44, -120], [24, -116]]), A);
+    g += path(tf([[2, -128], [86, -140], [88, -134], [6, -120]]), '#0b0d10');
+    g += path(tf([[30, -138], [52, -141], [52, -134], [30, -131]]), '#1b1f25');
+    g += path(tf([[40, -126], [46, -127], [44, -112], [38, -112]]), '#0b0d10');
+    g += path(tf([[60, -140], [66, -141], [66, -137], [60, -136]]), visor, 'opacity="0.8"');      // optic
+    // rim light from the low sun behind-left
+    if (!dark) {
+      g += stroke('M' + [q(-20, -158), q(-8, -186), q(6, -194)].map(P).join('L'), rim, 1.8 * s, 0.9);
+      g += stroke('M' + [q(-38, -160), q(-16, -164)].map(P).join('L'), rim, 1.4 * s, 0.8);
+      g += stroke('M' + [q(-6, -164), q(14, -168)].map(P).join('L'), rim, 1.4 * s, 0.85);
+      g += stroke('M' + [q(-8, -96), q(-16, -52), q(-24, -14)].map(P).join('L'), rim, 1.2 * s, 0.6);
+    }
+    return g;
+  }
+  ART.register('atlas', (ctx) => {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    let d = '', b = '';
+    d += lin(U('sky'), 0, 150, 0, 520, [[0, '#2a1838'], [0.35, '#6a2f3e'], [0.62, '#d5663a'], [0.8, '#ffb35a'], [1, '#ffd99a']], { user: true });
+    b += `<rect width="600" height="840" fill="url(#${U('sky')})"/>`;
+    const sun = K.sun(ctx, 150, 392, 34, { core: '#fff3d0', glow: '#ff9a3a', halo: 3.6, name: 'sun' });
+    d += sun.defs; b += sun.el;
+    // ruined skyline in three depths
+    const ruin = (y0, hMin, hMax, col, seed, wins) => {
+      const rr = K.rng(seed); let o = '', x = -10;
+      while (x < 610) {
+        const w = rr.range(30, 70), hh = rr.range(hMin, hMax), top = y0 - hh, broken = rr() < 0.6;
+        const pts = [[x, y0 + 4], [x, top + (broken ? rr.range(0, 20) : 0)]];
+        if (broken) { for (let k = 1; k < 4; k++) pts.push([x + (w * k) / 4, top + rr.range(-6, 34)]); } else pts.push([x + w * 0.5, top]);
+        pts.push([x + w, top + (broken ? rr.range(10, 40) : 0)], [x + w, y0 + 4]);
+        o += path(poly(pts), col);
+        if (wins) for (let yy = top + 14; yy < y0 - 10; yy += 16) for (let xx = x + 6; xx < x + w - 8; xx += 12) if (rr() < 0.55) o += `<rect x="${n1(xx)}" y="${n1(yy)}" width="5" height="8" fill="${rr() < 0.08 ? '#ffb35a' : '#000'}" opacity="${rr() < 0.08 ? 0.9 : 0.35}"/>`;
+        // exposed girders
+        if (broken && rr() < 0.5) o += line([x + w * 0.3, top + 10], [x + w * 0.3 + rr.range(-10, 10), top - rr.range(10, 26)], col, 2);
+        x += w + rr.range(-4, 10);
+      }
+      return o;
+    };
+    d += K.fBlur(U('haze'), 1.2, 20);
+    b += `<g filter="url(#${U('haze')})">${ruin(430, 120, 220, '#7a3e46', 5, false)}</g>`;
+    b += path('M0 420H600V440H0Z', '#c96a45', 'opacity="0.35"');
+    b += ruin(456, 90, 210, '#3a2230', 9, true);
+    // smoke columns
+    for (const [sx, sy] of [[470, 430], [80, 440]]) { const sm = K.smoke(ctx, r, { x: sx, y: sy, w: 120, h: 260, color: '#3a2a30', light: '#a0604a', name: 'sm' + sx, opacity: 0.6 }); d += sm.defs; b += sm.el; }
+    // street + rubble
+    d += lin(U('gr'), 0, 450, 0, 540, [[0, '#4a2c2a'], [1, '#140d0e']], { user: true });
+    b += path('M0 452L600 446L600 840L0 840Z', `url(#${U('gr')})`);
+    for (let i = 0; i < 40; i++) { const x = r.range(0, 600), y = r.range(470, 535), w = r.range(6, 26); b += path(poly([[x, y], [x + w * 0.3, y - w * 0.4], [x + w, y - w * 0.2], [x + w * 1.1, y]]), r() < 0.5 ? '#24171a' : '#3a2524'); }
+    // armour gradients + visor glow
+    d += lin(U('arm'), 0, 0, 1, 1, [[0, '#5a6470'], [0.45, '#2a3038'], [1, '#12151a']]);
+    d += lin(U('arm2'), 0, 0, 1, 1, [[0, '#2c323a'], [1, '#0c0e11']]);
+    d += glowF(U('vg'), 2.4, 2);
+    // squad: back to front
+    b += exo(ctx, U, 96, 470, 0.62, { step: 0.6, dark: true });
+    b += exo(ctx, U, 470, 478, 0.78, { step: 1.1 });
+    b += exo(ctx, U, 196, 496, 0.98, { step: 0.8 });
+    b += exo(ctx, U, 350, 548, 1.46, { step: 1 });
+    // drifting embers + dust
+    b += K.particles(r, 60, { x0: 0, y0: 180, x1: 600, y1: 520, fill: '#ffb35a', rMin: 0.5, rMax: 1.6, oMin: 0.3, oMax: 0.9 });
+    b += K.grade('#ffcf6b', 0.12, 'soft-light');
+    { const q = K.vignette(ctx, 0.55, 320, 360); d += q.defs; b += q.el; }
+    { const q = K.grain(ctx, 0.06); d += q.defs; b += q.el; }
+    return { defs: d, body: b };
+  });
+
+  // ═════════════════════════════════════════════════════════════════
+  // AURORA — high-energy laser tank burning a drone out of the night sky
+  // ═════════════════════════════════════════════════════════════════
+  ART.register('aurora', (ctx) => {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    let d = '', b = '';
+    d += lin(U('sky'), 0, 150, 0, 470, [[0, '#02040c'], [0.5, '#081530'], [0.85, '#14325a'], [1, '#2a5c7a']], { user: true });
+    b += `<rect width="600" height="840" fill="url(#${U('sky')})"/>`;
+    b += K.stars(r, 140, { y1: 420 });
+    // distant ridges
+    b += path(smooth([[-20, 430], [60, 404], [140, 420], [230, 392], [330, 414], [420, 398], [520, 418], [620, 404], [620, 470], [-20, 470]], true, 0.4), '#0b1a2a');
+    b += path(smooth([[-20, 452], [90, 438], [200, 448], [310, 436], [430, 450], [620, 440], [620, 480], [-20, 480]], true, 0.4), '#081320');
+    d += lin(U('gr'), 0, 450, 0, 540, [[0, '#101a22'], [1, '#05080b']], { user: true });
+    b += path('M0 458L600 450L600 840L0 840Z', `url(#${U('gr')})`);
+    // ── tank (side view, facing right)
+    const LX = [388, 300], DR = [520, 196];   // laser aperture, drone
+    d += lin(U('hull'), 0, 380, 0, 500, [[0, '#5a6658'], [0.5, '#2e3830'], [1, '#141a16']], { user: true });
+    d += lin(U('tur'), 0, 300, 0, 380, [[0, '#6a7868'], [1, '#2a332c']], { user: true });
+    // tracks
+    b += path(smooth([[70, 470], [80, 446], [440, 446], [470, 470], [446, 500], [96, 500]], true, 0.25), '#0c0f0d');
+    for (let i = 0; i < 7; i++) { const cx = 110 + i * 50; b += `<circle cx="${cx}" cy="476" r="19" fill="#1c221e" stroke="#3a443c" stroke-width="2"/><circle cx="${cx}" cy="476" r="6" fill="#4a554c"/>`; }
+    b += `<circle cx="452" cy="466" r="13" fill="#1c221e" stroke="#3a443c" stroke-width="2"/><circle cx="84" cy="464" r="13" fill="#1c221e" stroke="#3a443c" stroke-width="2"/>`;
+    for (let x = 80; x < 460; x += 10) b += line([x, 447], [x + 4, 447], '#2a302c', 3, 1);
+    // hull with side skirts + glacis
+    b += path(poly([[60, 432], [96, 396], [420, 392], [486, 418], [480, 444], [70, 450]]), `url(#${U('hull')})`);
+    b += path(poly([[86, 428], [460, 424], [462, 446], [84, 450]]), '#232b25');
+    for (let i = 0; i < 6; i++) b += line([110 + i * 60, 428], [110 + i * 60, 448], '#141a16', 1.5, 0.8);
+    b += line([96, 396], [420, 392], '#a8b8a2', 1.4, 0.6);
+    // turret + laser director (big armoured housing with a glowing aperture)
+    b += path(poly([[176, 392], [196, 344], [330, 338], [372, 356], [372, 392]]), `url(#${U('tur')})`);
+    b += line([196, 344], [330, 338], '#b8c8b2', 1.4, 0.7);
+    const ang = Math.atan2(DR[1] - LX[1], DR[0] - LX[0]), ca = Math.cos(ang), sa = Math.sin(ang);
+    const rot = `rotate(${n1(ang * 180 / Math.PI)} ${LX[0]} ${LX[1]})`;
+    b += `<g transform="${rot}">` +
+      `<rect x="${LX[0] - 110}" y="${LX[1] - 30}" width="104" height="60" rx="10" fill="url(#${U('tur')})"/>` +
+      `<rect x="${LX[0] - 108}" y="${LX[1] - 30}" width="100" height="10" rx="4" fill="#8a9a86" opacity="0.6"/>` +
+      `<rect x="${LX[0] - 12}" y="${LX[1] - 34}" width="18" height="68" rx="6" fill="#1a201c"/>` +
+      `<ellipse cx="${LX[0] + 6}" cy="${LX[1]}" rx="7" ry="26" fill="#bff8ff"/>` +
+      `<rect x="${LX[0] - 90}" y="${LX[1] + 8}" width="60" height="4" fill="#4ef0ff" opacity="0.8"/>` +
+      `<rect x="${LX[0] - 90}" y="${LX[1] + 16}" width="40" height="3" fill="#ffd866" opacity="0.8"/></g>`;
+    // turret mount
+    b += path(poly([[250, 340], [290, 338], [300, 318], [262, 320]]), '#3a463c');
+    // sensors + antenna
+    b += line([200, 344], [190, 300], '#3a443c', 2) + `<circle cx="214" cy="334" r="7" fill="#20282a" stroke="#4ef0ff" stroke-width="1.5"/>`;
+    // cyan circuit glow along the hull (the power plant feeding the beam)
+    d += glowF(U('cg'), 2.2, 2) + glowF(U('bm'), 10, 2.4) + K.fBlur(U('bb'), 26, 80);
+    let circ = '';
+    for (let i = 0; i < 6; i++) { const y0 = 404 + i * 4, x0 = 120 + i * 30; circ += stroke(`M${x0} ${y0}H${x0 + 60 + i * 10}V${y0 + 8}H${x0 + 120}`, i % 2 ? '#4ef0ff' : '#ffd866', 1.1, 0.75); }
+    b += `<g filter="url(#${U('cg')})">${circ}</g>`;
+    // the beam: wide bloom + sharp white core
+    const A0 = [LX[0] + ca * 8, LX[1] + sa * 8];
+    b += line(A0, DR, '#5ff4ff', 30, 0.35, `filter="url(#${U('bb')})"`);
+    b += line(A0, DR, '#9ff8ff', 9, 0.8, `filter="url(#${U('bm')})"`);
+    b += line(A0, DR, '#ffffff', 3, 1);
+    // heat shimmer sparks along the beam
+    for (let i = 0; i < 24; i++) { const t = r(), p0 = [A0[0] + (DR[0] - A0[0]) * t, A0[1] + (DR[1] - A0[1]) * t]; b += `<circle cx="${n1(p0[0] + r.range(-6, 6))}" cy="${n1(p0[1] + r.range(-6, 6))}" r="${n1(r.range(0.5, 1.4))}" fill="#dffcff" opacity="${o2(r.range(0.4, 0.9))}"/>`; }
+    // aperture flare
+    b += `<circle cx="${n1(A0[0])}" cy="${n1(A0[1])}" r="34" fill="#7ff6ff" opacity="0.6" filter="url(#${U('bb')})"/>`;
+    // target drone breaking apart
+    const bl = K.blast(ctx, r, { x: DR[0], y: DR[1], size: 34, core: '#ffffff', mid: '#ffd866', outer: '#ff6a1a', petals: 10, name: 'hit' });
+    d += bl.defs; b += bl.el;
+    for (const [dx, dy, a] of [[-26, 10, -20], [22, -14, 30], [30, 16, 70]]) b += path(poly(T([[14, 0], [-10, -6], [-12, 6]], DR[0] + dx, DR[1] + dy, 1, a)), '#1a1a1e');
+    b += K.particles(r, 40, { x0: DR[0] - 60, y0: DR[1] - 50, x1: DR[0] + 60, y1: DR[1] + 70, fill: '#ffcf6b', rMin: 0.5, rMax: 1.8, streak: 10, angle: Math.PI / 2.3 });
+    // beam light spilling on the turret top
+    b += line([196, 344], [330, 338], '#bff8ff', 1.2, 0.5);
+    b += K.grade('#4ef0ff', 0.06, 'overlay');
+    { const q = K.vignette(ctx, 0.55, 330, 350); d += q.defs; b += q.el; }
+    { const q = K.grain(ctx, 0.05); d += q.defs; b += q.el; }
+    return { defs: d, body: b };
+  });
+
+  // ═════════════════════════════════════════════════════════════════
+  // RAGNARÖK — legendary full art: arsenal ship ripple-firing under an orbital targeting satellite
+  // ═════════════════════════════════════════════════════════════════
+  ART.register('ragnarok', (ctx) => {
+    const r = ctx.r, U = (n) => K.uid(ctx, n);
+    let d = '', b = '';
+    const WL = 346;
+    d += lin(U('sky'), 0, 0, 0, WL, [[0, '#010208'], [0.35, '#060c22'], [0.7, '#1a1a3a'], [0.9, '#5a2a3a'], [1, '#a0503a']], { user: true });
+    b += `<rect width="600" height="840" fill="url(#${U('sky')})"/>`;
+    b += K.stars(r, 200, { y1: 260 });
+    // satellite in orbit, top centre, with gold targeting beams down to the fleet
+    const SX = 300, SY = 136;
+    d += glowF(U('sg'), 3, 2) + glowF(U('tg'), 2, 2) + K.fBlur(U('mb'), 6, 60) + K.fBlur(U('big'), 30, 80);
+    b += `<circle cx="${SX}" cy="${SY}" r="60" fill="#ffd866" opacity="0.18" filter="url(#${U('big')})"/>`;
+    for (const [tx, op] of [[180, 0.5], [300, 0.7], [430, 0.5], [520, 0.35], [90, 0.3]]) b += line([SX, SY + 10], [tx, WL - 10], '#ffd866', 1.1, op * 0.55, `filter="url(#${U('tg')})"`);
+    // solar wings + bus
+    for (const sd of [-1, 1]) {
+      const x0 = SX + sd * 22, x1 = SX + sd * 120;
+      b += path(poly([[x0, SY - 12], [x1, SY - 18], [x1, SY + 10], [x0, SY + 6]]), '#1b2a5a');
+      for (let k = 1; k < 6; k++) { const xx = x0 + (x1 - x0) * (k / 6); b += line([xx, SY - 13 - k * 0.6 * (sd > 0 ? 1 : 1)], [xx, SY + 8], '#3a5aa8', 1, 0.8); }
+      b += line([x0, SY - 12], [x1, SY - 18], '#9ab8ff', 1, 0.7);
+    }
+    b += path(poly([[SX - 22, SY - 20], [SX + 22, SY - 20], [SX + 26, SY + 16], [SX - 26, SY + 16]]), '#c9a24a') + path(poly([[SX - 22, SY - 20], [SX + 22, SY - 20], [SX + 18, SY - 8], [SX - 18, SY - 8]]), '#ffe6a0');
+    b += `<circle cx="${SX}" cy="${SY + 20}" r="9" fill="#2a2010"/><circle cx="${SX}" cy="${SY + 21}" r="4" fill="#ffd866" filter="url(#${U('sg')})"/>`;
+    // missiles climbing on pillars of fire, arcing toward the upper right
+    const ship = { x0: 70, x1: 540 };
+    let trails = '', heads = '';
+    for (let i = 0; i < 16; i++) {
+      const lx = r.range(150, 470), age = r(), topY = WL - 56 - age * 150, bend = r.range(30, 150) * age;
+      const p0 = [lx, WL - 46], p1 = [lx + bend * 0.15, (WL - 46 + topY) / 2], p2 = [lx + bend, topY];
+      const dd = `M${P(p0)}Q${P(p1)} ${P(p2)}`;
+      trails += stroke(dd, '#c8b0a8', 6 + age * 10, 0.12 + (1 - age) * 0.12);
+      heads += stroke(dd, '#ffd9a0', 1.3, 0.55);
+      heads += `<circle cx="${n1(p2[0])}" cy="${n1(p2[1])}" r="${n1(3 + (1 - age) * 3)}" fill="#fff6d8" filter="url(#${U('sg')})"/>`;
+      heads += line(p2, [p2[0] - (p2[0] - p1[0]) * 0.12, p2[1] + 18], '#ffb84a', 3, 0.9, `filter="url(#${U('sg')})"`);
+    }
+    b += `<g filter="url(#${U('mb')})">${trails}</g>` + heads;
+    // launch flashes lighting the smoke at deck level
+    b += `<ellipse cx="300" cy="${WL - 50}" rx="230" ry="40" fill="#ff9a3a" opacity="0.45" filter="url(#${U('big')})"/>`;
+    const sm = K.smoke(ctx, r, { x: 310, y: WL - 36, w: 240, h: 40, puffs: 10, color: '#3a3036', light: '#ff9a5a', name: 'lsm', opacity: 0.55 });
+    d += sm.defs; b += sm.el;
+    // sea
+    d += lin(U('sea'), 0, WL, 0, 840, [[0, '#2a1a24'], [0.25, '#0e0f1e'], [1, '#03040a']], { user: true });
+    b += `<rect y="${WL}" width="600" height="340" fill="url(#${U('sea')})"/>`;
+    let wv = '';
+    for (let i = 0; i < 60; i++) {
+      const y = WL + 6 + Math.pow(i / 60, 1.5) * 330, wl = 8 + i * 1.6;
+      for (let x = r.range(-20, 0); x < 600; x += wl * r.range(1.8, 3.4)) { const near = Math.max(0, 1 - Math.abs(x - 300) / (160 + i * 4)); wv += line([x, y], [x + wl, y], near > 0.1 ? mix('#5a3a40', '#ffc47a', near) : '#1e2234', 0.8 + i * 0.05, near > 0.1 ? 0.4 + near * 0.5 : 0.4); }
+    }
+    b += wv;
+    // the arsenal ship: long, low, flat-decked stealth hull covered in launch cells
+    d += lin(U('hull'), 0, WL - 50, 0, WL + 8, [[0, '#3a3a46'], [0.5, '#1c1c24'], [1, '#0a0a10']], { user: true });
+    b += path(poly([[ship.x0, WL - 40], [ship.x1 - 30, WL - 40], [ship.x1 + 20, WL + 8], [ship.x0 + 14, WL + 8], [ship.x0 - 6, WL - 22]]), `url(#${U('hull')})`);
+    for (let x = ship.x0 + 40; x < ship.x1 - 20; x += 46) b += line([x, WL - 30], [x + 4, WL + 4], '#000', 1, 0.35);
+    b += path(poly([[ship.x0, WL - 40], [ship.x1 - 30, WL - 40], [ship.x1 - 24, WL - 34], [ship.x0 + 2, WL - 34]]), '#6a6a7a');
+    for (let x = ship.x0 + 30; x < ship.x1 - 50; x += 9) b += path(poly([[x, WL - 40], [x + 6, WL - 40], [x + 6, WL - 43], [x, WL - 43]]), r() < 0.25 ? '#ffb84a' : '#14141a', r() < 0.25 ? `filter="url(#${U('sg')})"` : '');
+    // low deckhouse aft + mast
+    b += path(poly([[96, WL - 40], [110, WL - 70], [170, WL - 72], [186, WL - 40]]), '#2a2a34') + path(poly([[110, WL - 70], [170, WL - 72], [166, WL - 64], [114, WL - 62]]), '#7a7a8a');
+    b += path(poly([[132, WL - 72], [138, WL - 98], [148, WL - 98], [152, WL - 72]]), '#22222a');
+    b += line([ship.x0, WL - 40], [ship.x1 - 30, WL - 40], '#ffc47a', 1.2, 0.7);     // rim light from the launches
+    b += line([ship.x0 + 14, WL - 8], [ship.x1 + 6, WL - 8], '#000', 3, 0.7);
+    b += path(`M${ship.x1 - 10} ${WL + 2}Q${ship.x1 + 20} ${WL - 8} ${ship.x1 + 50} ${WL + 3}L${ship.x1 + 50} ${WL + 8}L${ship.x1 - 10} ${WL + 8}Z`, '#d8c0b0', 'opacity="0.5"');
+    // fresh launches leaving the cells
+    for (let i = 0; i < 4; i++) { const x = r.range(220, 460); const bl = K.blast(ctx, r, { x, y: WL - 46, size: 16, name: 'lf' + i, glow: false }); d += bl.defs; b += bl.el; }
+    b += K.particles(r, 70, { x0: 140, y0: 160, x1: 520, y1: WL - 30, fill: '#ffcf8a', rMin: 0.4, rMax: 1.4, oMin: 0.3, oMax: 0.9 });
+    b += K.grade('#ffcf6b', 0.1, 'soft-light');
+    { const q = K.vignette(ctx, 0.5, 300, 300); d += q.defs; b += q.el; }
+    { const q = K.grain(ctx, 0.05); d += q.defs; b += q.el; }
+    return { defs: d, body: b };
+  });
+})();
+
+} catch (e) { console.error('module failed: art/apex.js', e); }
 ;
 /* ── art/armor_a.js ── */
 try {
@@ -13647,7 +14288,12 @@ try {
   const hasGear = (u, k) => !!(gearOf(u) && gearOf(u).k === k);
   const field = (S) => (S.battlefield ? card(S.battlefield.id).field : null);
   const now = (st, S) => st && st.turn === S.turn;
-  const ownCount = (u) => u.sup.filter((t) => t === card(u.id).faction).length;
+  /** Supply types a unit counts as its own: its branch, or both branches of a hybrid (mix) unit. */
+  const typesOfId = (id) => card(id).mix || [card(id).faction];
+  const typesOf = (u) => typesOfId(u.id);
+  const ownCount = (u) => { const ts = typesOf(u); return u.sup.filter((t) => ts.includes(t)).length; };
+  /** Hybrid units with 2+ typed Supply in a cost need at least 1 of each of their two branches. */
+  const mixMissing = (u, c) => (c.mix && c.typed >= 2 ? c.mix.filter((t) => !u.sup.includes(t)) : []);
 
   /** Full cost of an attack for this unit right now: { total, typed, type }. */
   function attackCost(S, u, idx) {
@@ -13656,21 +14302,26 @@ try {
     if (now(u.status.jam, S)) total += 1;
     const sd = S.sides[u.owner];
     if (hasAbility(u, 'overclock') && sd.active && sd.active.uid === u.uid && total > 0) { if (total > typed) total -= 1; else { total -= 1; typed -= 1; } }
-    return { total: Math.max(0, total), typed: Math.max(0, Math.min(typed, total)), type: card(u.id).faction };
+    return { total: Math.max(0, total), typed: Math.max(0, Math.min(typed, total)), type: card(u.id).faction, mix: card(u.id).mix || null };
   }
-  const canPay = (u, c) => u.sup.length >= c.total && ownCount(u) >= c.typed;
+  const canPay = (u, c) => u.sup.length >= c.total && ownCount(u) >= c.typed && mixMissing(u, c).length === 0;
   function canAct(S, side) { return S.phase === 'main' && S.current === side && !S.winner && S.promote.length === 0; }
   function attackStatus(S, side, idx) {
     const sd = S.sides[side], u = sd.active;
     if (!u) return { ok: false, reason: 'No Active unit' };
     const a = card(u.id).attacks && card(u.id).attacks[idx];
     if (!a) return { ok: false, reason: 'No such attack' };
-    const c = attackCost(S, u, idx), base = { cost: c.total, typed: c.typed, type: c.type };
+    const c = attackCost(S, u, idx), base = { cost: c.total, typed: c.typed, type: c.type, mix: c.mix };
     if (!canAct(S, side)) return { ok: false, reason: 'Not your turn', ...base };
     if (sd.attacked) return { ok: false, reason: 'Already attacked', ...base };
     if (now(u.status.suppressed, S)) return { ok: false, reason: 'Suppressed this turn', ...base };
     if (S.turn === 1 && S.current === S.first) return { ok: false, reason: 'No attacks on the opening turn', ...base };
-    if (!canPay(u, c)) { const need = Math.max(0, c.typed - ownCount(u)); return { ok: false, reason: need ? `Needs ${need} more ${D.FACTIONS[c.type].name} Supply` : `Needs ${c.total} Supply`, ...base }; }
+    if (!canPay(u, c)) {
+      const need = Math.max(0, c.typed - ownCount(u)), miss = mixMissing(u, c), nm = (t) => D.FACTIONS[t].name;
+      const what = c.mix ? c.mix.map(nm).join('/') : nm(c.type);
+      const reason = miss.length ? `Needs ${miss.map((t) => '1 ' + nm(t)).join(' and ')} Supply` : need ? `Needs ${need} more ${what} Supply` : `Needs ${c.total} Supply`;
+      return { ok: false, reason, ...base };
+    }
     return { ok: true, ...base };
   }
   function retreatCost(u) { return hasGear(u, 'freeRetreat') ? 0 : card(u.id).retreat; }
@@ -13698,7 +14349,7 @@ try {
     const sd = S.sides[side], h = sd.hand.find((x) => x.iid === iid);
     if (!h || !isSupplyCard(h.id) || !canAct(S, side)) return null;
     let t = unitsOf(sd);
-    if (sd.attached) t = sd.capUsed ? [] : t.filter((u) => hasAbility(u, 'capacitor') && card(u.id).faction === supplyType(h.id));
+    if (sd.attached) t = sd.capUsed ? [] : t.filter((u) => hasAbility(u, 'capacitor') && typesOf(u).includes(supplyType(h.id)));
     return t.length ? t.map((u) => u.uid) : null;
   }
   /** Advanced card in hand: null = can't play now; [uids] = Basic units it can advance. */
@@ -13762,11 +14413,11 @@ try {
     if (now(target.status.marked, S)) n += target.status.marked.n;
     if (isActive && unitsOf(me).some((x) => x.uid !== u.uid && hasAbility(x, 'commandAura'))) n += 10;
     if (isActive && hasGear(u, 'boost')) n += gearOf(u).n;
-    if (isActive && F && F.k === 'boostFaction' && F.f.includes(ac.faction)) n += F.n;
+    if (isActive && F && F.k === 'boostFaction' && F.f.some((f) => typesOfId(u.id).includes(f) || ac.faction === f)) n += F.n;
     if (isActive && D.FACTIONS[tc.faction].weakTo === ac.faction) { n += 20; weak = true; }
     if (hasAbility(target, 'armor')) n -= ability(target).n;
     if (hasGear(target, 'armor')) n -= gearOf(target).n;
-    if (F && F.k === 'guardFaction' && F.f.includes(tc.faction)) n -= F.n;
+    if (F && F.k === 'guardFaction' && F.f.some((f) => typesOfId(target.id).includes(f) || tc.faction === f)) n -= F.n;
     if (isActive && now(target.status.smoke, S)) n -= target.status.smoke.n;
     return { n: Math.max(0, n), weak };
   }
@@ -13777,7 +14428,7 @@ try {
     let n = base;
     if (hasAbility(target, 'armor')) n -= ability(target).n;
     if (hasGear(target, 'armor')) n -= gearOf(target).n;
-    if (F && F.k === 'guardFaction' && F.f.includes(card(target.id).faction)) n -= F.n;
+    if (F && F.k === 'guardFaction' && F.f.some((f) => typesOfId(target.id).includes(f))) n -= F.n;
     return { n: Math.max(0, n) };
   }
   function hit(S, ev, side, target, res, kind) {
@@ -13788,9 +14439,10 @@ try {
   /** Remove n Supply cards from a unit into its owner's discard pile. mode 'spare' keeps own-branch Supply as long as possible,
       'hurt' removes own-branch Supply first (what an opponent would pick). */
   function removeSupply(S, u, n, mode) {
-    const own = card(u.id).faction, sd = S.sides[u.owner], arr = u.sup.slice(), out = [];
+    const own = typesOf(u), sd = S.sides[u.owner], arr = u.sup.slice(), out = [];
     for (let k = 0; k < n && arr.length; k++) {
-      let i = mode === 'hurt' ? arr.lastIndexOf(own) : arr.findIndex((t) => t !== own);
+      let i = -1;
+      if (mode === 'hurt') { for (let j = arr.length - 1; j >= 0; j--) if (own.includes(arr[j])) { i = j; break; } } else i = arr.findIndex((t) => !own.includes(t));
       if (i < 0) i = arr.length - 1;
       out.push(arr.splice(i, 1)[0]);
     }
@@ -13934,14 +14586,16 @@ try {
     resolveKOs(S, ev, side);
     return ev;
   }
+  /** The own-branch Supply type a unit would most like next (for hybrids: the branch it has fewer of). */
+  function wantType(u) { const ts = typesOf(u); if (ts.length < 2) return ts[0]; const n = (t) => u.sup.filter((x) => x === t).length; return n(ts[1]) < n(ts[0]) ? ts[1] : ts[0]; }
   /** Supply types this side's units still need (own-branch shortfalls first, Active first). */
   function neededTypes(S, side) {
     const out = [];
     for (const u of unitsOf(S.sides[side])) {
       const c = card(u.id), maxCost = Math.max(...c.attacks.map((a) => a.cost)), need = Math.max(0, typedOf(maxCost) - ownCount(u));
-      for (let k = 0; k < need; k++) out.push(c.faction);
+      for (let k = 0; k < need; k++) out.push(wantType(u));
     }
-    for (const h of S.sides[side].hand) if (isUnitCard(h.id)) out.push(card(h.id).faction);
+    for (const h of S.sides[side].hand) if (isUnitCard(h.id)) out.push(typesOfId(h.id)[0]);
     return out;
   }
   function attack(S, side, idx, targetUid) {
@@ -14018,7 +14672,7 @@ try {
   function threatTo(S, side) {
     const me = S.sides[side], op = S.sides[other(side)];
     if (!op.active || !me.active) return 0;
-    const b = bestAttackNow(S, other(side), op.active, card(op.active.id).faction);
+    const b = bestAttackNow(S, other(side), op.active, wantType(op.active));
     if (!b) return 0;
     return damageCalc(S, other(side), op.active, b.i, me.active).n;
   }
@@ -14031,7 +14685,7 @@ try {
   }
   function aiPromotePick(S, side) {
     const sd = S.sides[side]; let best = null, bs = -1e9;
-    for (const u of sd.reserve) { const b = bestAttackNow(S, side, u, card(u.id).faction); const s = (b ? b.n * 1.6 : 0) + u.hp * 0.5 + u.supply * 12 - (isElite(u.id) && u.hp < 60 ? 50 : 0); if (s > bs) { bs = s; best = u; } }
+    for (const u of sd.reserve) { const b = bestAttackNow(S, side, u, wantType(u)); const s = (b ? b.n * 1.6 : 0) + u.hp * 0.5 + u.supply * 12 - (isElite(u.id) && u.hp < 60 ? 50 : 0); if (s > bs) { bs = s; best = u; } }
     return best && best.uid;
   }
   /** Value of attaching a Supply of type t to unit u (higher is better). */
@@ -14041,7 +14695,7 @@ try {
     let v = 0;
     if (b1 && (!b0 || b1.n > b0.n)) v += 40 + (b1.n - (b0 ? b0.n : 0)) * 0.6 + (isAct ? 25 : 0);
     const maxCost = Math.max(...c.attacks.map((a) => a.cost)), need = typedOf(maxCost) - ownCount(u);
-    if (t === c.faction && need > 0) v += 18; else if (u.sup.length < maxCost) v += 8; else v -= 10;
+    if (typesOf(u).includes(t) && need > 0) v += (t === wantType(u) ? 20 : 14); else if (u.sup.length < maxCost) v += 8; else v -= 10;
     if (isAct) v += 6; if (isElite(u.id)) v += 6;
     return v;
   }
@@ -14082,8 +14736,8 @@ try {
         continue;
       }
       if (sub === 'battlefield') {
-        const f = c.field, score = (s2) => unitsOf(S.sides[s2]).filter((u) => f.f.includes(card(u.id).faction)).length;
-        const cur = S.battlefield && card(S.battlefield.id).field, curScore = cur ? unitsOf(sd).filter((u) => cur.f.includes(card(u.id).faction)).length - unitsOf(op).filter((u) => cur.f.includes(card(u.id).faction)).length : 0;
+        const f = c.field, score = (s2) => unitsOf(S.sides[s2]).filter((u) => f.f.some((x) => typesOf(u).includes(x))).length;
+        const cur = S.battlefield && card(S.battlefield.id).field, curScore = cur ? unitsOf(sd).filter((u) => cur.f.some((x) => typesOf(u).includes(x))).length - unitsOf(op).filter((u) => cur.f.some((x) => typesOf(u).includes(x))).length : 0;
         if (score(side) - score(other(side)) > Math.max(0, curScore)) return { type: 'tactic', iid: h.iid };
         continue;
       }
@@ -14101,8 +14755,8 @@ try {
       }
       if (e.t === 'damageActive' && op.active) return { type: 'tactic', iid: h.iid };
       if (e.t === 'tutor' && (sd.hand.filter((x) => isBasicUnit(x.id)).length === 0 || sd.hand.length <= 4)) return { type: 'tactic', iid: h.iid };
-      if (e.t === 'jamActive' && op.active && !op.active.status.jam) { const nx = bestAttackNow(S, other(side), op.active, card(op.active.id).faction); if (nx && nx.n > 0) return { type: 'tactic', iid: h.iid }; }
-      if (e.t === 'emp' && op.active) { const nxt = bestAttackNow(S, other(side), op.active, card(op.active.id).faction); if (nxt) return { type: 'tactic', iid: h.iid }; }
+      if (e.t === 'jamActive' && op.active && !op.active.status.jam) { const nx = bestAttackNow(S, other(side), op.active, wantType(op.active)); if (nx && nx.n > 0) return { type: 'tactic', iid: h.iid }; }
+      if (e.t === 'emp' && op.active) { const nxt = bestAttackNow(S, other(side), op.active, wantType(op.active)); if (nxt) return { type: 'tactic', iid: h.iid }; }
       if (e.t === 'smoke' && sd.active && !sd.attacked) { const threat = threatTo(S, side); if (threat >= sd.active.hp && threat - e.n < sd.active.hp) return { type: 'tactic', iid: h.iid }; }
     }
     // 4. retreat if the Active is useless or doomed and a reserve can do better
@@ -14202,7 +14856,7 @@ try {
   function actorNow(S) { if (S.winner) return null; if (S.phase === 'setup') return 'both'; if (S.promote.length) return S.promote[0]; return S.current; }
 
   const Engine = { ready, withdraw, applyAction, actorNow, mirrorState, mirrorToken, tokenOf, createGame, setupPlace, setupReady, deploy, advance, attachSupply, retreat, playTactic, attack, endTurn, promote,
-    attackStatus, retreatStatus, canDeploy, supplyTargets, advanceTargets, advanceBlockedReason, tacticTargets, damageCalc, attackCost, typedOf, threatTo, unitsOf, findUnit, sideOfUnit, retreatCost,
+    attackStatus, canPay, typesOf, typesOfId, retreatStatus, canDeploy, supplyTargets, advanceTargets, advanceBlockedReason, tacticTargets, damageCalc, attackCost, typedOf, threatTo, unitsOf, findUnit, sideOfUnit, retreatCost,
     aiSetup, aiNext, aiStep, aiPromotePick, isElite, prizeOf, isUnitCard, isBasicUnit, isAdvancedCard, isSupplyCard, isTacticCard, kindOf, supplyType, other, expandList, OBJ_TO_WIN, RESERVE_MAX, HAND_MAX, TURN_CAP };
   root.Engine = Engine;
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -14370,7 +15024,17 @@ try {
   const pips = (n, cls = '') => Array.from({ length: n }, () => `<span class="cs-pip cs-pip--any${cls}">${ico('SUPPLY')}</span>`).join('');
   const typedPip = (f, cls = '') => { const F = FACTIONS[f] || FACTIONS.TAC; return `<span class="cs-pip cs-pip--typed${cls}" style="--pc:${F.color};--pl:${F.light}" title="${esc(F.name)} Supply">${ico(f)}</span>`; };
   /** Attack cost: ceil(cost/2) Supply of the unit's own branch, the rest of any type. */
-  function costPips(cost, f, cls = '') { const t = Math.ceil(cost / 2); return Array.from({ length: t }, () => typedPip(f, cls)).join('') + pips(cost - t, cls); }
+  /** Hybrid units (f = [a, b]): 1 typed Supply = either branch; 2+ = one of each, any extra typed pip = either branch. */
+  function eitherPip(mix, cls = '') {
+    const A = FACTIONS[mix[0]], B = FACTIONS[mix[1]];
+    return `<span class="cs-pip cs-pip--typed cs-pip--either${cls}" style="--pc:${A.color};--pl:${A.light};--pc2:${B.color};--pl2:${B.light}" title="${esc(A.name)} or ${esc(B.name)} Supply">${ico('XP')}</span>`;
+  }
+  function costPips(cost, f, cls = '') {
+    const t = Math.ceil(cost / 2);
+    if (Array.isArray(f)) return Array.from({ length: t }, (_, k) => (t >= 2 && k < 2 ? typedPip(f[k], cls) : eitherPip(f, cls))).join('') + pips(cost - t, cls);
+    return Array.from({ length: t }, () => typedPip(f, cls)).join('') + pips(cost - t, cls);
+  }
+  const mixHtml = (card) => (card.mix ? `<span class="cs-mixtag" title="Apex: ${esc(FACTIONS[card.mix[0]].name)} + ${esc(FACTIONS[card.mix[1]].name)}">${card.mix.map((t) => typedPip(t, ' cs-pip--sm')).join('')}</span>` : '');
   function richText(t) {
     return esc(t).replace(/(\d+) Supply/g, '$1 <span class="cs-pip cs-pip--inline">' + ico('SUPPLY') + '</span>Supply');
   }
@@ -14387,7 +15051,7 @@ try {
     const right = card.kind === 'tactic'
       ? `<span class="cs-emblem cs-emblem--tac">${ico('TAC')}</span>`
       : card.kind === 'supply' ? `<span class="cs-emblem">${ico(card.faction)}</span>`
-      : `<span class="cs-hp"><small>HP</small><b>${card.hp}</b></span><span class="cs-emblem">${ico(card.faction)}</span>`;
+      : `${card.rarity !== 'L' ? mixHtml(card) : ''}<span class="cs-hp"><small>HP</small><b>${card.hp}</b></span><span class="cs-emblem">${ico(card.faction)}</span>`;
     return `<header class="cs-head"><span class="cs-rank${card.stage === 'advanced' ? ' cs-rank--adv' : ''}"><span>${rank}</span></span><span class="cs-nameblock"><span class="cs-name">${esc(card.name)}</span>${logo}</span>${right}</header>`;
   }
   function abilityHtml(ab) {
@@ -14417,7 +15081,7 @@ try {
     const R = RARITY[card.rarity] || RARITY.C;
     const maxCost = Math.max(2, ...(card.attacks || []).map((a) => a.cost));
     const costCol = `${maxCost * 5.5}em`;
-    const main = (card.ability ? abilityHtml(card.ability) : '') + (card.attacks || []).map((a) => attackHtml(a, costCol, card.faction)).join('');
+    const main = (card.ability ? abilityHtml(card.ability) : '') + (card.attacks || []).map((a) => attackHtml(a, costCol, card.mix || card.faction)).join('');
     if (R.fullArt) {
       return `<div class="cs-fa-art"><img alt="" draggable="false" src="${artUri(card.id, 'full')}"></div><div class="cs-fa-shade"></div>` +
         `<div class="cs-layout">${headerHtml(card, F)}<div class="cs-fa-sub"><span>${caption(card)}</span></div>${card.stage === 'advanced' ? `<div class="cs-fa-from">${fromHtml(card)}</div>` : ''}<div class="cs-fa-gap"></div>` +
@@ -14721,14 +15385,21 @@ try {
 
   // ── persistence (per-viewer convenience; game works without it) ──
   const KEY = 'callsign.save.v1';
-  const fresh = () => ({ collection: {}, seen: {}, packs: 3, record: { w: 0, l: 0, streak: 0 }, settings: { sound: true, music: true, fast: false }, lastDeck: 'steel', opened: 0 });
+  const fresh = () => ({ collection: {}, seen: {}, packs: 3, record: { w: 0, l: 0, streak: 0 }, settings: { sound: true, music: true, fast: false }, lastDeck: 'steel', opened: 0, decks: [], trades: [] });
   let save;
   try { save = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { save = fresh(); }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* storage blocked: keep in memory */ } }
 
   // ── packs ─────────────────────────────────────────────────────────
   const pool = (r) => D.CARDS.filter((c) => c.rarity === r && c.kind !== 'supply');
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  /** Pick from a pool; Apex (rare hybrid type) cards are 3× less likely than any other card of the same rarity. */
+  const APEX_WEIGHT = 1 / 3;
+  const pick = (arr) => {
+    const w = arr.map((c) => (D.FACTIONS[c.faction] && D.FACTIONS[c.faction].rare ? APEX_WEIGHT : 1)), tot = w.reduce((a, b) => a + b, 0);
+    let x = Math.random() * tot;
+    for (let i = 0; i < arr.length; i++) { x -= w[i]; if (x < 0) return arr[i]; }
+    return arr[arr.length - 1];
+  };
   /** Roll a 5-card pack: 3 × C/U, 1 × U+, 1 × rare slot (R 68%, E 22%, L 10%). Rare slot last. */
   function rollPack() {
     const cards = [];
@@ -14811,6 +15482,16 @@ try {
     requestAnimationFrame(() => m.classList.add('in'));
     return close;
   }
+  /** Small yes/no dialog. Resolves true when confirmed. */
+  function confirm(text, yes = 'OK', no = 'Cancel') {
+    return new Promise((res) => {
+      let done = false; const fin = (v) => { if (done) return; done = true; res(v); close(); };
+      const panel = h('div', { class: 'cf-box', role: 'alertdialog' }, h('p', {}, text),
+        h('div', { class: 'cf-row' }, h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => fin(false) }, no), h('button', { class: 'btn btn-primary', type: 'button', onclick: () => fin(true) }, yes)));
+      const close = modal(panel, { cls: 'modal-confirm', onClose: () => { if (!done) { done = true; res(false); } } });
+      requestAnimationFrame(() => { const b = panel.querySelector('.btn-primary'); b && b.focus(); });
+    });
+  }
   /** Big card view with live tilt + rules detail. */
   function inspect(cardOrId) {
     const c = typeof cardOrId === 'string' ? D.byId[cardOrId] : cardOrId;
@@ -14821,7 +15502,7 @@ try {
     const facts = c.kind === 'tactic'
       ? `<p class="insp-k">Tactic</p><p>${esc(c.text)}</p>`
       : `<p class="insp-k">${esc(F.name)} · ${esc(D.RARITY[c.rarity].name)}</p>
-         <p>Weak to <b>${esc(D.FACTIONS[F.weakTo].name)}</b> (+20). Strong against <b>${esc(D.FACTIONS[F.beats].name)}</b>.</p>
+         ${c.mix ? `<p><b>${esc(F.name)} type</b> (rare): a hybrid of <b>${esc(D.FACTIONS[c.mix[0]].name)}</b> and <b>${esc(D.FACTIONS[c.mix[1]].name)}</b>. It uses both kinds of Supply: attacks that need 2+ typed Supply need at least 1 of each. Apex units are weak only to other Apex units (+20).</p>` : c.kind !== 'supply' ? `<p>Weak to <b>${esc(D.FACTIONS[F.weakTo].name)}</b> (+20). Strong against <b>${esc(D.FACTIONS[F.beats].name)}</b>.</p>` : ''}
          ${c.stage === 'advanced' && D.byId[c.from] ? `<p><b>Advanced:</b> play it on your <b>${esc(D.byId[c.from].name)}</b> in play. It keeps its damage, Supply and Gear.</p>` : c.kind !== 'supply' ? '<p><b>Basic unit:</b> deploy it from your hand.</p>' : ''}
          ${c.rarity === 'E' || c.rarity === 'L' ? '<p><b>Elite rule:</b> worth 2 Objectives when destroyed.</p>' : ''}`;
     const panel = h('div', { class: 'insp' }, h('div', { class: 'insp-card' }, cardEl), h('div', { class: 'insp-info', html: `<h2 class="insp-name">${esc(c.name)}</h2><p class="insp-cls">${esc(c.cls)}</p>${facts}<p class="insp-flavor">${esc(c.flavor || '')}</p><button class="btn btn-ghost insp-close" type="button">Close</button>` }));
@@ -14864,8 +15545,66 @@ try {
     return bar;
   }
 
-  window.UI = { app, screens, registerScreen, go, h, html, icon, esc, wait, toast, modal, inspect, sfx, music, unlockAudio, brackets, factionChip, topbar,
-    get current() { return current; }, get save() { return save; }, persist, openPack, rollPack, reducedMotion, topoMap };
+  // ── decks: the starter decks + the player's own (save.decks) ─────
+  const DECK_SIZE = 50, MAX_COPIES = 4;
+  const byNo = {}; D.CARDS.forEach((c) => { byNo[c.no] = c; });
+  const isSupplyId = (id) => !!(D.byId[id] && D.byId[id].kind === 'supply');
+  const deckCount = (list) => Object.values(list || {}).reduce((a, n) => a + n, 0);
+  /** Shareable deck code: "L:" + card numbers (base 36) with counts, e.g. L:c*4.d*2.1p*8 */
+  const deckCode = (list) => 'L:' + Object.entries(list).filter(([id, n]) => n > 0 && D.byId[id]).map(([id, n]) => D.byId[id].no.toString(36) + (n > 1 ? '*' + n : '')).join('.');
+  function parseDeckCode(code) {
+    if (typeof code !== 'string' || !code.startsWith('L:') || code.length > 600) return null;
+    const list = {};
+    for (const part of code.slice(2).split('.')) {
+      if (!part) continue;
+      const m = /^([0-9a-z]{1,3})(?:\*(\d{1,2}))?$/.exec(part); if (!m) return null;
+      const c = byNo[parseInt(m[1], 36)]; if (!c) return null;
+      list[c.id] = (list[c.id] || 0) + (m[2] ? +m[2] : 1);
+    }
+    return list;
+  }
+  /** Branch mix of a deck (by unit cards; a hybrid counts half for each of its branches) and its cover card. */
+  function deckMeta(list) {
+    const score = {}; let cover = null;
+    const rk = { L: 5, E: 4, R: 3, U: 2, C: 1 };
+    for (const [id, n] of Object.entries(list)) {
+      const c = D.byId[id]; if (!c || c.kind) continue;
+      const ts = c.mix || [c.faction];
+      ts.forEach((t) => { score[t] = (score[t] || 0) + n / ts.length; });
+      if (!cover || rk[c.rarity] > rk[cover.rarity] || (rk[c.rarity] === rk[cover.rarity] && c.hp > cover.hp)) cover = c;
+    }
+    const factions = Object.entries(score).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 2);
+    while (factions.length < 2) factions.push(factions[0] || 'TAC');
+    return { factions, cover: cover ? cover.id : 'supply' };
+  }
+  /** Any deck by id: a starter deck id, one of the player's decks ("my-…"), or a shared deck code ("L:…"). */
+  function deckById(id) {
+    if (!id) return null;
+    const b = D.DECKS.find((d) => d.id === id); if (b) return b;
+    if (String(id).startsWith('L:')) { const list = parseDeckCode(id); return list ? { id, name: 'Custom deck', blurb: '', list, custom: true, ...deckMeta(list) } : null; }
+    const m = (save.decks || []).find((d) => d.id === id);
+    return m ? { id: m.id, name: m.name || 'My deck', blurb: '', list: m.list, custom: true, mine: true, ...deckMeta(m.list) } : null;
+  }
+  /** What to send another computer for this deck: starter id, or the deck code of a custom deck. */
+  const deckShareId = (id) => { const d = deckById(id); return !d ? null : d.custom ? deckCode(d.list) : d.id; };
+  /** Problems that stop a deck being played. owned: also check the player has the cards. */
+  function deckProblems(list, { owned = true } = {}) {
+    const out = [], n = deckCount(list);
+    if (n !== DECK_SIZE) out.push(`A deck needs exactly ${DECK_SIZE} cards (this one has ${n}).`);
+    if (!Object.keys(list).some((id) => { const c = D.byId[id]; return c && !c.kind && !c.stage && list[id] > 0; })) out.push('Add at least 1 Basic unit.');
+    for (const [id, k] of Object.entries(list)) {
+      const c = D.byId[id]; if (!c) { out.push('Unknown card in deck.'); continue; }
+      if (!isSupplyId(id) && k > MAX_COPIES) out.push(`Max ${MAX_COPIES} copies of ${c.name}.`);
+      if (owned && !isSupplyId(id) && k > (save.collection[id] || 0)) out.push(`You own ${save.collection[id] || 0} × ${c.name} (deck uses ${k}).`);
+    }
+    return out;
+  }
+  /** A deck received from another computer: sane enough to play (exists, ≤ 60 cards, has a Basic). */
+  const deckPlayable = (id) => { const d = deckById(id); if (!d) return false; const n = deckCount(d.list); return n >= 20 && n <= 60 && Object.keys(d.list).some((x) => { const c = D.byId[x]; return c && !c.kind && !c.stage; }); };
+  const decks = { SIZE: DECK_SIZE, MAX_COPIES, code: deckCode, parse: parseDeckCode, meta: deckMeta, byId: deckById, shareId: deckShareId, problems: deckProblems, playable: deckPlayable, count: deckCount, isSupply: isSupplyId };
+
+  window.UI = { app, screens, registerScreen, go, h, html, icon, esc, wait, toast, modal, confirm, inspect, sfx, music, unlockAudio, brackets, factionChip, topbar,
+    get current() { return current; }, get save() { return save; }, persist, openPack, rollPack, reducedMotion, topoMap, decks };
 
   // ── boot ──────────────────────────────────────────────────────────
   function boot() {
@@ -14901,14 +15640,15 @@ try {
     mount(root, params) {
       // ── game state ────────────────────────────────────────────────
       const MP = params.mp || null;            // { code, role: 'h'|'g', deck, oppDeck, seed, log? }
-      const deckDef = D.DECKS.find((d) => d.id === (MP ? MP.deck : (params.deck || U.save.lastDeck || 'steel'))) || D.DECKS[0];
-      const foeDef = D.DECKS.find((d) => d.id === (MP ? MP.oppDeck : params.foe)) || D.DECKS.filter((d) => d.id !== deckDef.id)[Math.floor(Math.random() * (D.DECKS.length - 1))];
+      const DK = U.decks;
+      const deckDef = DK.byId(MP ? MP.deck : (params.deck || U.save.lastDeck || 'steel')) || D.DECKS[0];
+      const foeDef = DK.byId(MP ? MP.oppDeck : params.foe) || D.DECKS.filter((d) => d.id !== deckDef.id)[Math.floor(Math.random() * (D.DECKS.length - 1))];
       let S;
       const myLog = [];                         // multiplayer: tokens I have played (my perspective)
       let remoteLog = [], remoteApplied = 0, link = null, oppName = 'Opponent', oppOnline = false;
       if (MP) {
-        const hostDeck = D.DECKS.find((d) => d.id === (MP.role === 'h' ? MP.deck : MP.oppDeck)).list;
-        const guestDeck = D.DECKS.find((d) => d.id === (MP.role === 'h' ? MP.oppDeck : MP.deck)).list;
+        const hostDeck = (MP.role === 'h' ? deckDef : foeDef).list;
+        const guestDeck = (MP.role === 'h' ? foeDef : deckDef).list;
         const canon = E.createGame({ pDeck: hostDeck, eDeck: guestDeck, seed: MP.seed });
         S = MP.role === 'h' ? canon : E.mirrorState(canon);
       } else if (params.resume && params.resume.S) S = JSON.parse(params.resume.S);
@@ -15107,9 +15847,22 @@ try {
       }
       /** Cost pips: `typed` pips of the unit's branch (filled when that Supply is attached) + generic pips. */
       function costPips(c, u) {
-        const F = D.FACTIONS[c.type] || D.FACTIONS.TAC, own = u ? u.sup.filter((t) => t === c.type).length : 99, all = u ? u.sup.length : 99;
+        const all = u ? u.sup.length : 99, cnt = (ts) => (u ? u.sup.filter((t) => ts.includes(t)).length : 99);
         let out = '';
-        for (let k = 0; k < c.typed; k++) out += `<i class="pip pip-typed ${k < own ? '' : 'pip-empty'}" style="--pc:${F.color};--pl:${F.light}">${icon(c.type, 'pip-ico')}</i>`;
+        if (c.mix) {
+          // hybrid: first two typed pips are one of each branch, any further typed pip is either branch
+          const left = { [c.mix[0]]: cnt([c.mix[0]]), [c.mix[1]]: cnt([c.mix[1]]) };
+          const slots = c.typed >= 2 ? [c.mix[0], c.mix[1]].concat(Array(c.typed - 2).fill(null)) : Array(c.typed).fill(null);
+          for (const t of slots) {
+            let ok;
+            if (t) { ok = left[t] > 0; if (ok) left[t] -= 1; } else { const k = left[c.mix[0]] > 0 ? c.mix[0] : c.mix[1]; ok = left[k] > 0; if (ok) left[k] -= 1; }
+            const A = D.FACTIONS[t || c.mix[0]], B = D.FACTIONS[t || c.mix[1]];
+            out += `<i class="pip pip-typed ${t ? '' : 'pip-either'} ${ok ? '' : 'pip-empty'}" style="--pc:${A.color};--pl:${A.light};--pc2:${B.color}">${icon(t || 'XP', 'pip-ico')}</i>`;
+          }
+        } else {
+          const F = D.FACTIONS[c.type] || D.FACTIONS.TAC, own = cnt([c.type]);
+          for (let k = 0; k < c.typed; k++) out += `<i class="pip pip-typed ${k < own ? '' : 'pip-empty'}" style="--pc:${F.color};--pl:${F.light}">${icon(c.type, 'pip-ico')}</i>`;
+        }
         for (let k = c.typed; k < c.total; k++) out += `<i class="pip ${k < all ? '' : 'pip-empty'}">${icon('SUPPLY', 'pip-ico')}</i>`;
         return out || '<i class="pip pip-free">0</i>';
       }
@@ -15152,7 +15905,7 @@ try {
           if (foe && a.target !== 'any') { const r = E.damageCalc(S, 'p', u, i, foe); prev = r.blocked ? 'Blocked' : `${r.n}${r.weak ? ' ▲' : ''}`; }
           else if (a.target === 'any') prev = 'Pick target';
           const b = h('button', { class: `order ${st.ok && myTurn ? 'ok' : ''}`, type: 'button', disabled: !(st.ok && myTurn), title: st.ok ? '' : st.reason });
-          b.innerHTML = `<span class="ord-cost">${costPips({ total: st.cost, typed: st.typed, type: st.type }, u)}</span>
+          b.innerHTML = `<span class="ord-cost">${costPips({ total: st.cost, typed: st.typed, type: st.type, mix: st.mix }, u)}</span>
             <span class="ord-name">${esc(a.name)}</span><span class="ord-dmg">${a.dmg}</span><span class="ord-prev">${st.ok ? esc(prev) : esc(st.reason)}</span>`;
           b.addEventListener('click', () => onAttack(i));
           host.append(b);
@@ -15171,7 +15924,7 @@ try {
         const c = cardOf(u.id), mine = S.sides.p.active;
         host.append(h('p', { class: 'intel-k', html: `Enemy ${esc(c.name)} · threats` }));
         c.attacks.forEach((a, i) => {
-          const cst = E.attackCost(S, u, i), ready = u.sup.length >= cst.total && u.sup.filter((t) => t === cst.type).length >= cst.typed;
+          const cst = E.attackCost(S, u, i), ready = E.canPay(u, cst);
           const r = mine && a.target !== 'any' ? E.damageCalc(S, 'e', u, i, mine) : null;
           host.append(h('div', { class: `intel-row ${ready ? 'armed' : ''}`, html: `<span class="ord-cost">${costPips(cst, u)}</span><span class="ord-name">${esc(a.name)}</span><span class="ord-dmg">${a.dmg}</span><span class="ord-prev">${ready ? (r ? `Ready · ${r.n} to you` : 'Ready') : `${u.sup.length}/${cst.total} Supply`}</span>` }));
         });
@@ -15264,9 +16017,9 @@ try {
         if (busy || !$('.supply').classList.contains('ready')) return;
         if (mode && mode.type === 'attach') return cancelMode();
         // the crate picks the Supply card that best fits your Active unit
-        const sd = S.sides.p, want = sd.active ? cardOf(sd.active.id).faction : null;
+        const sd = S.sides.p, want = sd.active ? E.typesOf(sd.active) : [];
         const cards = sd.hand.filter((x) => E.isSupplyCard(x.id));
-        const pick = cards.find((x) => E.supplyType(x.id) === want) || cards[0];
+        const pick = want.map((t) => cards.find((x) => E.supplyType(x.id) === t && !sd.active.sup.includes(t))).find(Boolean) || cards.find((x) => want.includes(E.supplyType(x.id))) || cards[0];
         if (!pick) return;
         U.sfx('select');
         setMode({ type: 'attach', iid: pick.iid, targets: E.supplyTargets(S, 'p', pick.iid) || [], hint: `${cardOf(pick.id).name}: choose a unit to supply · Esc to cancel` });
@@ -15698,7 +16451,7 @@ try {
       }
 
       // ── start ─────────────────────────────────────────────────────
-      U.save.lastDeck = deckDef.id; U.persist();
+      if (!String(deckDef.id).startsWith('L:')) { U.save.lastDeck = deckDef.id; U.persist(); }
       U.music('battle');
       if (params.demo) {
         // Local testing: play AI vs AI to a mid-game board, then hand control to the player.
@@ -15738,6 +16491,184 @@ try {
 
 } catch (e) { console.error('module failed: ui-battle.js', e); }
 ;
+/* ── ui-decks.js ── */
+try {
+/* CONQUEST — deck builder: make your own 50-card deck from the cards you own (+ any number of Supply cards).
+   Decks live in save.decks [{ id: 'my-…', name, list: { cardId: n } }] and are saved on every change. */
+(function () {
+  'use strict';
+  const U = window.UI, D = window.CALLSIGN;
+  if (!U || !D || !window.CardView) return;
+  const { h, esc } = U;
+  const RCOL = { C: '#9fb0bf', U: '#6fe0a8', R: '#5fd3e6', E: '#c58bff', L: '#ffd36b' };
+  const BR = ['INF', 'ARM', 'AIR', 'NAV', 'SOF', 'CYB', 'SPC', 'XP'];
+  const click = () => U.sfx('click');
+
+  U.registerScreen('deckedit', {
+    mount(el, params = {}) {
+      const S = U.save, DK = U.decks;
+      S.decks = S.decks || [];
+      let deck = params.id ? S.decks.find((d) => d.id === params.id) : null;
+      const owned = (id) => (DK.isSupply(id) ? Infinity : (S.collection[id] || 0));
+      const cap = (id) => (DK.isSupply(id) ? 99 : Math.min(DK.MAX_COPIES, owned(id)));
+      let list = deck ? { ...deck.list } : {};
+      let name = deck ? deck.name : `My deck ${S.decks.length + 1}`;
+      if (!deck && params.from) {
+        const src = DK.byId(params.from);
+        if (src) { name = src.name + ' (mine)'; for (const [id, n] of Object.entries(src.list)) { const k = Math.min(n, cap(id)); if (k > 0) list[id] = k; } }
+      }
+      const persistDeck = () => {
+        if (!deck) { if (!DK.count(list) && !params.from) return; deck = { id: 'my-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), name, list: {} }; S.decks.push(deck); }
+        deck.name = name; deck.list = Object.fromEntries(Object.entries(list).filter(([, n]) => n > 0));
+        S.lastDeck = deck.id; U.persist();
+      };
+      if (!deck && params.from) persistDeck();
+
+      el.classList.add('mt-screen', 'db');
+      const countEl = h('b', { class: 'db-count' });
+      el.append(U.topbar({ back: { label: 'Decks', to: 'decks' }, title: 'Deck Builder', right: '' }));
+      const body = h('div', { class: 'mt-body db-body' });
+      el.append(body);
+
+      // ── header: name, count, actions
+      const nameIn = h('input', { class: 'db-name', value: name, maxlength: '28', 'aria-label': 'Deck name', spellcheck: 'false' });
+      nameIn.addEventListener('input', () => { name = nameIn.value.trim() || 'My deck'; persistDeck(); });
+      const meter = h('div', { class: 'db-meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': DK.SIZE }, h('i'));
+      const fillBtn = h('button', { class: 'btn btn-ghost', type: 'button', title: 'Fill the empty slots with Supply matching your units' }, 'Auto-fill Supply');
+      const clearBtn = h('button', { class: 'btn btn-ghost', type: 'button' }, 'Clear');
+      const doneBtn = h('button', { class: 'btn btn-primary', type: 'button' }, 'Done');
+      body.append(h('header', { class: 'db-head' }, h('div', { class: 'db-namebox' }, h('p', { class: 'k' }, 'Deck name'), nameIn),
+        h('div', { class: 'db-countbox' }, h('p', { class: 'k' }, 'Cards'), h('div', { class: 'db-countrow' }, countEl, h('span', {}, ` / ${DK.SIZE}`)), meter),
+        h('div', { class: 'db-acts' }, fillBtn, clearBtn, doneBtn)));
+
+      // ── columns: card pool | deck list
+      const filt = h('div', { class: 'co-filters db-filters' });
+      const grid = h('div', { class: 'db-grid' });
+      const pool = h('section', { class: 'db-pool dk-panel' }, filt, grid);
+      const probs = h('div', { class: 'db-probs' });
+      const rows = h('ul', { class: 'dk-list db-list' });
+      const side = h('aside', { class: 'db-deck dk-panel' }, h('div', { class: 'dk-rh' }, h('p', { class: 'k' }, 'Your deck'), h('span', { class: 'dk-total db-mix' })), probs, rows);
+      body.append(h('div', { class: 'db-cols' }, pool, side));
+
+      let fb = 'ALL', ownedOnly = true;
+      const narrow = innerWidth < 640;
+      const size = narrow ? Math.floor((innerWidth - 32 - 24 - 10) / 3) : 132;
+      grid.style.setProperty('--cs', size + 'px');
+
+      const add = (id, d = 1) => {
+        const c = D.byId[id]; if (!c) return;
+        const cur = list[id] || 0, nx = Math.max(0, cur + d);
+        if (d > 0 && DK.count(list) >= DK.SIZE) { U.toast(`A deck holds ${DK.SIZE} cards. Take one out first.`, 'warn'); return; }
+        if (d > 0 && nx > cap(id)) {
+          U.toast(owned(id) <= cur ? (owned(id) ? `You own only ${owned(id)} × ${c.name}.` : `You don’t own ${c.name} yet. Open packs or trade for it.`) : `Max ${DK.MAX_COPIES} copies of a card.`, 'warn');
+          return;
+        }
+        if (nx === cur) return;
+        if (nx) list[id] = nx; else delete list[id];
+        U.sfx(d > 0 ? 'select' : 'click');
+        persistDeck(); drawDeck(); updateCells();
+      };
+
+      const mkChip = (label, on, fn, ico, col) => {
+        const b = h('button', { class: 'co-chip' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on), style: col ? { '--c': col } : null });
+        b.innerHTML = (ico ? U.icon(ico) : '') + `<span>${esc(label)}</span>`;
+        b.addEventListener('click', fn);
+        return b;
+      };
+      const cells = new Map();
+      const drawPool = () => {
+        filt.innerHTML = '';
+        const g1 = h('div', { class: 'co-fg', role: 'group', 'aria-label': 'Filter' });
+        g1.append(mkChip('All', fb === 'ALL', () => { fb = 'ALL'; drawPool(); }));
+        [...BR, 'TAC'].forEach((k) => g1.append(mkChip(D.FACTIONS[k].name, fb === k, () => { fb = k; drawPool(); }, k, D.FACTIONS[k].light)));
+        g1.append(mkChip('Supply', fb === 'SUP', () => { fb = 'SUP'; drawPool(); }, 'SUPPLY', '#ffcf6b'));
+        const g2 = h('div', { class: 'co-fg' }, mkChip('Owned only', ownedOnly, () => { ownedOnly = !ownedOnly; drawPool(); }));
+        filt.append(g1, g2);
+        grid.innerHTML = ''; cells.clear();
+        const match = (c) => (fb === 'ALL' ? true : fb === 'SUP' ? c.kind === 'supply' : fb === 'TAC' ? c.kind === 'tactic' : c.faction === fb && !c.kind);
+        const cards = D.CARDS.filter((c) => match(c) && (!ownedOnly || owned(c.id) > 0)).sort((a, b) => (a.kind === 'supply') - (b.kind === 'supply') || a.no - b.no);
+        if (!cards.length) grid.append(h('p', { class: 'co-empty' }, ownedOnly ? 'You don’t own any cards like this yet. Open Supply Crates or trade with a friend.' : 'No cards match.'));
+        for (const c of cards) {
+          const cell = h('div', { class: 'db-cell' });
+          const face = h('button', { class: 'db-face', type: 'button', 'aria-label': `Add ${c.name}` }, CardView.render(c, { size, interactive: false }));
+          face.addEventListener('click', () => add(c.id, 1));
+          face.addEventListener('contextmenu', (e) => { e.preventDefault(); add(c.id, -1); });
+          const minus = h('button', { class: 'db-mini', type: 'button', 'aria-label': `Remove ${c.name}` }, '−');
+          minus.addEventListener('click', () => add(c.id, -1));
+          const info = h('button', { class: 'db-mini db-info', type: 'button', 'aria-label': `Inspect ${c.name}`, title: 'Inspect' }, 'i');
+          info.addEventListener('click', () => U.inspect(c));
+          const badge = h('span', { class: 'db-badge' });
+          cell.append(face, h('div', { class: 'db-bar' }, minus, badge, info));
+          grid.append(cell); cells.set(c.id, { cell, badge });
+        }
+        updateCells();
+      };
+      const updateCells = () => {
+        for (const [id, { cell, badge }] of cells) {
+          const n = list[id] || 0, o = owned(id);
+          badge.innerHTML = DK.isSupply(id) ? `<b>${n}</b> in deck` : `<b>${n}</b> / ${Math.min(o, DK.MAX_COPIES)}${o > DK.MAX_COPIES ? '' : ''} <em>own ${o}</em>`;
+          cell.classList.toggle('in', n > 0);
+          cell.classList.toggle('maxed', !DK.isSupply(id) && n >= cap(id));
+          cell.classList.toggle('none', o === 0);
+        }
+      };
+      const grp = (c) => (c.kind === 'supply' ? 2 : c.kind === 'tactic' ? 1 : 0);
+      const ord = (c) => (c.stage && D.byId[c.from] ? D.byId[c.from].no + 0.5 : c.no);
+      const drawDeck = () => {
+        const n = DK.count(list);
+        countEl.textContent = n;
+        countEl.className = 'db-count' + (n === DK.SIZE ? ' ok' : n > DK.SIZE ? ' over' : '');
+        meter.firstChild.style.width = Math.min(100, (n / DK.SIZE) * 100) + '%';
+        meter.classList.toggle('ok', n === DK.SIZE);
+        meter.setAttribute('aria-valuenow', n);
+        const es = Object.entries(list).map(([id, k]) => ({ c: D.byId[id], n: k })).filter((r) => r.c).sort((a, b) => grp(a.c) - grp(b.c) || ord(a.c) - ord(b.c));
+        const cnt = (g) => es.filter((r) => grp(r.c) === g).reduce((s, r) => s + r.n, 0);
+        side.querySelector('.db-mix').textContent = `${cnt(0)} units · ${cnt(1)} tactics · ${cnt(2)} Supply`;
+        const p = DK.problems(list);
+        probs.innerHTML = p.length ? `<b>${n === 0 ? 'Empty deck' : 'Not ready yet'}</b><ul>${p.slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<b class="ok">Ready for battle</b>';
+        probs.className = 'db-probs' + (p.length ? '' : ' ok');
+        rows.innerHTML = '';
+        if (!es.length) rows.append(h('li', { class: 'db-empty' }, narrow ? 'Tap cards below to add them.' : 'Click cards on the left to add them. Right-click (or −) takes one out.'));
+        for (const { c, n: k } of es) {
+          const F = D.FACTIONS[c.faction];
+          const row = h('li', { class: 'db-row' },
+            h('button', { type: 'button', class: 'db-step', 'aria-label': `Remove one ${c.name}`, onclick: () => add(c.id, -1) }, '−'),
+            h('button', { type: 'button', class: 'dk-row r-' + c.rarity, style: { '--f': F.color, '--fl': F.light }, onclick: () => U.inspect(c), title: 'Inspect ' + c.name }),
+            h('button', { type: 'button', class: 'db-step', 'aria-label': `Add one ${c.name}`, onclick: () => add(c.id, 1) }, '+'));
+          row.children[1].innerHTML = `<span class="dk-n">${k}×</span><span class="dk-ic">${U.icon(c.faction)}</span><span class="dk-nm"><b>${esc(c.name)}</b><em>${c.stage ? 'Advanced · ' : ''}${esc(c.cls)}</em></span><span class="dk-rar" style="color:${RCOL[c.rarity]}">${c.kind === 'tactic' ? 'TAC' : c.kind === 'supply' ? 'SUPPLY' : c.hp + ' HP'}</span>`;
+          rows.append(row);
+        }
+      };
+      fillBtn.addEventListener('click', () => {
+        const left = DK.SIZE - DK.count(list);
+        if (left <= 0) { U.toast('Your deck is already full.', 'info'); return; }
+        // weight branches by the Supply your units ask for (hybrids ask for both of their branches)
+        const want = {};
+        for (const [id, n] of Object.entries(list)) { const c = D.byId[id]; if (!c || c.kind) continue; const ts = c.mix || [c.faction]; const big = Math.max(...c.attacks.map((a) => a.cost)); ts.forEach((t) => { want[t] = (want[t] || 0) + n * big / ts.length; }); }
+        const keys = Object.keys(want);
+        if (!keys.length) { U.toast('Add some units first, then auto-fill picks matching Supply.', 'info'); return; }
+        const tot = keys.reduce((a, k) => a + want[k], 0);
+        const share = keys.map((k) => ({ k, x: (want[k] / tot) * left })).map((o) => ({ ...o, n: Math.floor(o.x), r: o.x - Math.floor(o.x) }));
+        let rest = left - share.reduce((a, o) => a + o.n, 0);
+        share.sort((a, b) => b.r - a.r).forEach((o) => { if (rest > 0) { o.n++; rest--; } });
+        share.forEach((o) => { if (o.n) list['sup-' + o.k] = (list['sup-' + o.k] || 0) + o.n; });
+        click(); persistDeck(); drawDeck(); updateCells();
+        U.toast(`Added ${left} Supply.`, 'ok');
+      });
+      clearBtn.addEventListener('click', async () => {
+        if (!DK.count(list)) return;
+        if (!(await U.confirm('Take every card out of this deck?', 'Clear deck'))) return;
+        list = {}; persistDeck(); drawDeck(); updateCells();
+      });
+      doneBtn.addEventListener('click', () => { click(); persistDeck(); U.go('decks'); });
+      drawPool(); drawDeck();
+      U.music('menu');
+    },
+  });
+})();
+
+} catch (e) { console.error('module failed: ui-decks.js', e); }
+;
 /* ── ui-meta.js ── */
 try {
 /* CALLSIGN meta screens — title, hq, decks, result, collection, pack, manual. Styles in ui-meta.css (prefix mt-/tt-/hq-/dk-/rs-/co-/pk-/mn-). */
@@ -15756,12 +16687,14 @@ try {
   const art = (id, mode) => (window.ART ? ART.uri(id, mode) : '');
   const click = () => U.sfx('click');
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const deckOf = (id) => D.DECKS.find((d) => d.id === id) || D.DECKS[0];
+  const deckOf = (id) => U.decks.byId(id) || D.DECKS[0];
   const SVG = {
     pack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l1 3v15l-1 2H6l-1-2V5zM7 5v1.6h10V5zm0 12.4V19h10v-1.6z" fill="currentColor"/></svg>',
     cards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5L12.3 3l2 4.8-8.3 3.5zM8 13l11.5-2.7L21 20l-11.5 1.9z" fill="currentColor"/></svg>',
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 2v11.2c.3-.1.6-.2 1-.2h8V6a1 1 0 0 0-1-1zM6 18a1 1 0 0 0 1 1h9v-1H7a1 1 0 0 0-1 0z" fill="currentColor"/></svg>',
     lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>',
+    deck: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 2v13h9V4zM4 5h1.5v15.5H17V22H4.6a.6.6 0 0 1-.6-.6z" fill="currentColor"/></svg>',
+    trade: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l-4 4 4 4V8h12V6H7zm10 10v3H5v2h12v3l4-4z" fill="currentColor"/></svg>',
     swords: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7 .6 10 10-2.2 2.2L7.8 5.8zM21 3l-.6 7-10 10L8.2 17.8 18.2 7.8zM4.6 15.4l4 4-1.7 1.7-1-1L4 21.9 2.1 20l1.8-1.9-1-1z" fill="currentColor"/></svg>',
   };
   const shell = (el, cls, title, back = true, right = '') => {
@@ -15800,7 +16733,7 @@ try {
       el.append(radar, h('div', { class: 'tt-stage' }, fan,
         h('div', { class: 'tt-brand' }, word, h('p', { class: 'tt-tag' }, 'Modern Warfare Trading Card Game'),
           h('p', { class: 'tt-set' }, h('i'), h('span', {}, 'Set 1 · Operation Firstlight'), h('i'))), btn, hint),
-        h('p', { class: 'tt-foot' }, `OP1 · ${D.CARDS.length} CARDS · ${Object.keys(D.FACTIONS).filter((k) => k !== 'TAC' && k !== 'SUP').length} BRANCHES`));
+        h('p', { class: 'tt-foot' }, `OP1 · ${D.CARDS.length} CARDS · ${Object.keys(D.FACTIONS).filter((k) => k !== 'TAC' && k !== 'SUP' && k !== 'XP').length} BRANCHES · 1 APEX`));
       let gone = false;
       const deploy = (e) => { if (gone || (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift'))) return; gone = true; U.unlockAudio(); U.sfx('click'); U.go('hq'); };
       btn.addEventListener('click', (e) => { e.stopPropagation(); deploy(); });
@@ -15835,6 +16768,8 @@ try {
         h('div', { class: 'hq-row' },
           tile('hq-packs' + (packN ? ' has' : ''), 'pack', SVG.pack, 'Open Packs', packN ? `${packN} Supply Crate${packN > 1 ? 's' : ''} ready` : 'Win battles to earn more', packN),
           tile('', 'collection', SVG.cards, 'Collection', `${own} / ${D.CARDS.length} cards`, null),
+          tile('hq-decks', 'decks', SVG.deck, 'Decks', (S.decks || []).length ? `${S.decks.length} of your own · build more` : 'Build your own deck', null),
+          tile('hq-trade', 'trade', SVG.trade, 'Trade Cards', 'Swap cards with a friend', null),
           tile('', 'manual', SVG.book, 'Field Manual', 'Rules & weakness wheel', null),
           tile('hq-online', 'online', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM7.8 7.2l1.4 1.4a4 4 0 0 0 0 5.6l-1.4 1.4a6 6 0 0 1 0-8.4zm8.4 0a6 6 0 0 1 0 8.4l-1.4-1.4a4 4 0 0 0 0-5.6zM5 4.4l1.4 1.4a8 8 0 0 0 0 11.4L5 18.6a10 10 0 0 1 0-14.2zm14 0a10 10 0 0 1 0 14.2l-1.4-1.4a8 8 0 0 0 0-11.4z"/></svg>', 'Multiplayer', 'Two computers, one battle', null)));
       const feat = pick(LEG);
@@ -15862,34 +16797,55 @@ try {
   // ═══════════ DECKS ═══════════
   U.registerScreen('decks', {
     mount(el) {
-      const S = U.save;
+      const S = U.save, DK = U.decks;
       let sel = deckOf(S.lastDeck).id, foe = 'random';
       const body = shell(el, 'dk', 'Choose Your Deck');
       const boxes = h('div', { class: 'dk-boxes', role: 'radiogroup', 'aria-label': 'Your deck' });
+      const mine = h('div', { class: 'dk-boxes dk-mine', role: 'radiogroup', 'aria-label': 'Your own decks' });
       const roster = h('section', { class: 'dk-panel dk-roster' });
       const foes = h('div', { class: 'dk-foes', role: 'radiogroup', 'aria-label': 'Opponent' });
       const go = h('button', { class: 'btn btn-primary dk-go', type: 'button' }, 'Deploy');
       const narrow = innerWidth < 640;
       const csz = narrow ? 92 : 150;
+      const box = (d) => {
+        const b = h('button', { class: 'dk-box' + (d.id === sel ? ' on' : '') + (d.mine ? ' dk-custom' : ''), type: 'button', role: 'radio', 'aria-checked': String(d.id === sel), style: { '--f1': D.FACTIONS[d.factions[0]].color, '--f2': D.FACTIONS[d.factions[1]].color } });
+        const bad = d.mine && DK.problems(d.list).length;
+        b.append(h('div', { class: 'dk-cover' }, CardView.render(D.byId[d.cover], { size: csz, interactive: false })),
+          h('div', { class: 'dk-info', html: `<h2>${esc(d.name)}</h2><p>${d.mine ? (bad ? '<b class="dk-bad">Not ready</b> · ' : '') + `${DK.count(d.list)} cards · your deck` : esc(d.blurb)}</p><div class="dk-chips">${[...new Set(d.factions)].map(U.factionChip).join('')}</div>` }),
+          h('i', { class: 'dk-tick', html: 'SELECTED' }));
+        U.brackets(b);
+        b.addEventListener('click', () => { if (sel !== d.id) click(); sel = d.id; S.lastDeck = d.id; U.persist(); drawBoxes(); drawRoster(); });
+        return b;
+      };
       const drawBoxes = () => {
-        boxes.innerHTML = '';
-        D.DECKS.forEach((d) => {
-          const b = h('button', { class: 'dk-box' + (d.id === sel ? ' on' : ''), type: 'button', role: 'radio', 'aria-checked': String(d.id === sel), style: { '--f1': D.FACTIONS[d.factions[0]].color, '--f2': D.FACTIONS[d.factions[1]].color } });
-          b.append(h('div', { class: 'dk-cover' }, CardView.render(D.byId[d.cover], { size: csz, interactive: false })),
-            h('div', { class: 'dk-info', html: `<h2>${esc(d.name)}</h2><p>${esc(d.blurb)}</p><div class="dk-chips">${d.factions.map(U.factionChip).join('')}</div>` }),
-            h('i', { class: 'dk-tick', html: 'SELECTED' }));
-          U.brackets(b);
-          b.addEventListener('click', () => { if (sel !== d.id) click(); sel = d.id; S.lastDeck = d.id; U.persist(); drawBoxes(); drawRoster(); });
-          boxes.append(b);
-        });
+        boxes.innerHTML = ''; mine.innerHTML = '';
+        D.DECKS.forEach((d) => boxes.append(box(d)));
+        (S.decks || []).forEach((m) => { const d = DK.byId(m.id); if (d) mine.append(box(d)); });
+        const nb = h('button', { class: 'dk-box dk-new', type: 'button', onclick: () => { click(); U.go('deckedit', {}); } });
+        nb.innerHTML = `<span class="dk-plus">+</span><span><b>Build a deck</b><em>${(S.decks || []).length ? 'Start a new 50-card deck from your collection' : 'Make your own 50-card deck from the cards you collect'}</em></span>`;
+        mine.append(U.brackets(nb));
       };
       const drawRoster = () => {
         const d = deckOf(sel);
         const grp = (c) => (c.kind === 'supply' ? 2 : c.kind === 'tactic' ? 1 : 0);
         const ord = (c) => (c.stage && D.byId[c.from] ? D.byId[c.from].no + 0.5 : c.no);   // Advanced cards right after their Basic unit
-        const rows = Object.entries(d.list).map(([id, n]) => ({ c: D.byId[id], n })).sort((a, b) => grp(a.c) - grp(b.c) || ord(a.c) - ord(b.c));
+        const rows = Object.entries(d.list).filter(([id, n]) => n > 0 && D.byId[id]).map(([id, n]) => ({ c: D.byId[id], n })).sort((a, b) => grp(a.c) - grp(b.c) || ord(a.c) - ord(b.c));
         const total = rows.reduce((s, r) => s + r.n, 0), cnt = (g) => rows.filter((r) => grp(r.c) === g).reduce((s, r) => s + r.n, 0);
-        roster.innerHTML = `<div class="dk-rh"><p class="k">Deck list</p><span class="dk-total">${total} cards · ${cnt(0)} units · ${cnt(1)} tactics · ${cnt(2)} Supply</span></div>`;
+        roster.innerHTML = `<div class="dk-rh"><p class="k">${d.mine ? esc(d.name) : 'Deck list'}</p><span class="dk-total">${total} cards · ${cnt(0)} units · ${cnt(1)} tactics · ${cnt(2)} Supply</span></div>`;
+        const probs = d.mine ? DK.problems(d.list) : [];
+        go.disabled = probs.length > 0;
+        if (d.mine) {
+          roster.append(h('div', { class: 'dk-acts' },
+            h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { click(); U.go('deckedit', { id: d.id }); } }, 'Edit deck'),
+            h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { click(); const n = (S.decks || []).find((x) => x.id === d.id); const cp = { id: 'my-' + Date.now().toString(36), name: (n.name || 'My deck') + ' copy', list: { ...n.list } }; S.decks.push(cp); sel = cp.id; S.lastDeck = cp.id; U.persist(); drawBoxes(); drawRoster(); } }, 'Copy'),
+            h('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
+              if (!(await U.confirm(`Delete “${d.name}”? Your cards stay in your collection.`, 'Delete deck'))) return;
+              S.decks = (S.decks || []).filter((x) => x.id !== d.id); sel = D.DECKS[0].id; S.lastDeck = sel; U.persist(); drawBoxes(); drawRoster();
+            } }, 'Delete')));
+          if (probs.length) roster.append(h('div', { class: 'dk-probs', html: `<b>Can’t deploy yet</b><ul>${probs.slice(0, 4).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` }));
+        } else {
+          roster.append(h('div', { class: 'dk-acts' }, h('button', { class: 'btn btn-ghost', type: 'button', title: 'Start your own deck with this list (uses only cards you own)', onclick: () => { click(); U.go('deckedit', { from: d.id }); } }, 'Customize a copy')));
+        }
         const list = h('ul', { class: 'dk-list' });
         rows.forEach(({ c, n }) => {
           const F = D.FACTIONS[c.faction];
@@ -15907,9 +16863,10 @@ try {
           foes.append(b);
         });
       };
-      go.addEventListener('click', () => { U.sfx('click'); U.go('battle', { deck: sel, foe: foe === 'random' ? pick(D.DECKS).id : foe }); });
+      go.addEventListener('click', () => { if (go.disabled) return; U.sfx('click'); U.go('battle', { deck: sel, foe: foe === 'random' ? pick(D.DECKS).id : foe }); });
       drawBoxes(); drawRoster(); drawFoes();
-      body.append(boxes, h('div', { class: 'dk-lower' }, roster, h('aside', { class: 'dk-side' }, h('section', { class: 'dk-panel' }, h('p', { class: 'k' }, 'Opponent'), foes), go)));
+      body.append(h('p', { class: 'k dk-sec' }, 'Starter decks'), boxes, h('p', { class: 'k dk-sec' }, 'My decks'), mine,
+        h('div', { class: 'dk-lower' }, roster, h('aside', { class: 'dk-side' }, h('section', { class: 'dk-panel' }, h('p', { class: 'k' }, 'Opponent'), foes), go)));
       U.music('menu');
     },
   });
@@ -15979,7 +16936,7 @@ try {
         filt.innerHTML = '';
         const g1 = h('div', { class: 'co-fg', role: 'group', 'aria-label': 'Branch' });
         g1.append(mkChip('All', fb === 'ALL', () => { fb = 'ALL'; draw(); }));
-        [...BR, 'TAC'].forEach((k) => g1.append(mkChip(D.FACTIONS[k].name, fb === k, () => { fb = k; draw(); }, k, D.FACTIONS[k].light)));
+        [...BR, 'XP', 'TAC'].forEach((k) => g1.append(mkChip(D.FACTIONS[k].name, fb === k, () => { fb = k; draw(); }, k, D.FACTIONS[k].light)));
         const g2 = h('div', { class: 'co-fg', role: 'group', 'aria-label': 'Rarity' });
         g2.append(mkChip('Any rarity', fr === 'ALL', () => { fr = 'ALL'; draw(); }));
         ['C', 'U', 'R', 'E', 'L'].forEach((k) => g2.append(mkChip(D.RARITY[k].name, fr === k, () => { fr = k; draw(); }, null, RCOL[k])));
@@ -16152,7 +17109,7 @@ try {
       <section class="mn-goal mn-panel"><div><p class="k">Objective</p><h2>Take 5 Objectives</h2><p>Destroy enemy units to capture Objectives. Each unit is worth <b>1</b>; <b class="mn-elite">Elite and Legendary units count 2</b>. First to 5 wins, or win outright when your foe has no units left.</p></div>
         <div class="mn-flags" aria-hidden="true">${Array.from({ length: (window.Engine && Engine.OBJ_TO_WIN) || 5 }, () => `<span class="on">${U.icon('OBJECTIVE')}</span>`).join('')}</div></section>
       <section class="mn-turn mn-panel"><p class="k">Anatomy of a turn</p><ol class="mn-steps">
-        ${step(1, 'Draw', 'Draw one card from your 50-card deck. If you can’t draw, you lose.')}
+        ${step(1, 'Draw', 'Draw one card from your 50-card deck. If you can’t draw, you lose. Build your own deck from the cards you collect under <b>Decks</b> (max 4 copies of a card, any number of Supply).')}
         ${step(2, 'Supply', 'Attach <b>1 Supply card</b> from your hand to any of your units. Supply is typed by branch: an attack needs about half its cost in its own branch’s Supply, the rest any type.')}
         ${step(3, 'Deploy', 'Play <b>Basic</b> units for free to the Active slot or Reserve (max 3 in Reserve).')}
         ${step(4, 'Advance', 'Play an <b>Advanced</b> card on top of its Basic unit in play to power it up. It keeps its damage, Supply and Gear. Not on either player’s first turn, and not on a unit deployed this turn.')}
@@ -16161,7 +17118,8 @@ try {
         ${step(7, 'Attack', 'Your Active unit strikes if it has the Supply attached. Supply stays attached. <b>Attacking ends your turn.</b>')}</ol></section>
       <section class="mn-wheelp mn-panel"><p class="k">The weakness wheel</p><h2>Know what beats what</h2>${wheelSVG()}
         <ul class="mn-beats">${beats.map(([a, b]) => `<li>${U.factionChip(a)}<i>beats</i>${U.factionChip(b)}</li>`).join('')}</ul>
-        <p class="mn-note">Hitting a unit that is weak to your branch deals <b>+20</b> damage.</p></section>
+        <p class="mn-note">Hitting a unit that is weak to your branch deals <b>+20</b> damage.</p>
+        <p class="mn-note">${U.factionChip('XP')} <b>Apex</b> is the rare type: the most advanced weapons, each a hybrid of two branches (like Air + Space). They use both kinds of Supply — an attack that needs 2 or more branch Supply needs at least 1 of each. Apex units sit outside the wheel: they are weak only to other Apex units. They are about 3× harder to pull from packs than other cards of the same rarity.</p></section>
       <section class="mn-cardp mn-panel"><p class="k">Reading a card</p><h2>Anatomy</h2><div class="mn-cardwrap"><div class="mn-cardslot"></div>
         <ul class="mn-legend"><li><i>1</i><b>Name &amp; class</b><span>Who they are</span></li><li><i>2</i><b>HP</b><span>Damage before destruction</span></li><li><i>3</i><b>Branch</b><span>Its place on the wheel</span></li><li><i>4</i><b>Attacks</b><span>Supply cost, damage, effects</span></li><li><i>5</i><b>Weakness &amp; retreat</b><span>+20 taken; Supply to retreat</span></li><li><i>6</i><b>Rarity</b><span>Chevrons to stars. Stars (Elite) = 2 Objectives</span></li></ul></div></section>`;
       body.append(wrap);
@@ -16451,7 +17409,7 @@ try {
     return active;
   }
   window.CSNet = {
-    connect, parseLog, getRoom,
+    connect, parseLog, getRoom, getUser, nameOf, Link, newCode,
     adopt(lk) { if (active && active !== lk) active.leave(); active = lk; },
     loadMatch: () => store.load(),
     saveLog(MP, log) { store.save({ ...MP, log: log.slice() }); },
@@ -16465,13 +17423,14 @@ try {
       el.append(U.topbar({ back: { label: 'HQ', to: 'hq' }, title: 'Multiplayer' }));
       const wrap = h('div', { class: 'ol-wrap' });
       el.append(wrap);
-      let deck = U.save.lastDeck || 'steel', hosting = null, lobbyUnsub = null, alive = true, mainRoom = null;
+      let deck = U.decks.byId(U.save.lastDeck) && !U.decks.problems(U.decks.byId(U.save.lastDeck).list).length || D.DECKS.some((d) => d.id === U.save.lastDeck) ? U.save.lastDeck : 'steel', hosting = null, lobbyUnsub = null, alive = true, mainRoom = null;
       const deckRow = h('div', { class: 'ol-decks', role: 'radiogroup', 'aria-label': 'Your deck' });
       const drawDecks = () => {
         deckRow.innerHTML = '';
-        for (const d of D.DECKS) {
+        const mineOk = (U.save.decks || []).map((m) => U.decks.byId(m.id)).filter((d) => d && !U.decks.problems(d.list).length);
+        for (const d of [...D.DECKS, ...mineOk]) {
           const b = h('button', { class: `ol-deck ${d.id === deck ? 'on' : ''}`, type: 'button', role: 'radio', 'aria-checked': String(d.id === deck) });
-          b.innerHTML = `<i class="ol-deck-art" style="background-image:url('${window.ART ? ART.uri(d.cover, 'window') : ''}')"></i><b>${esc(d.name)}</b><span>${d.factions.map((f) => U.factionChip(f)).join('')}</span>`;
+          b.innerHTML = `<i class="ol-deck-art" style="background-image:url('${window.ART ? ART.uri(d.cover, 'window') : ''}')"></i><b>${esc(d.name)}</b><span>${[...new Set(d.factions)].map((f) => U.factionChip(f)).join('')}</span>`;
           b.addEventListener('click', () => { deck = d.id; U.save.lastDeck = d.id; U.persist(); U.sfx('select'); drawDecks(); });
           deckRow.append(b);
         }
@@ -16494,7 +17453,7 @@ try {
             h('li', {}, 'One of you presses Host; the other joins from the list or types the 4-letter code.'))));
       if (saved && saved.code) {
         const res = h('section', { class: 'ol-panel ol-resume' }, h('p', { class: 'ol-k' }, 'Match in progress'),
-          h('p', {}, `Match ${saved.code} · your ${(D.DECKS.find((d) => d.id === saved.deck) || {}).name || 'deck'} vs ${(D.DECKS.find((d) => d.id === saved.oppDeck) || {}).name || 'opponent'}`),
+          h('p', {}, `Match ${saved.code} · your ${(U.decks.byId(saved.deck) || {}).name || 'deck'} vs ${(U.decks.byId(saved.oppDeck) || {}).name || 'opponent'}`),
           h('div', { class: 'ol-row' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: () => (saved.via === 'manual' && !(active && active.code === saved.code) ? U.toast('To reconnect, swap invite codes again below: the host presses “Reconnect match ' + saved.code + '”.', 'info', 7000) : U.go('battle', { mp: saved })) }, 'Resume match'),
             h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { store.save(null); res.remove(); } }, 'Abandon')));
         wrap.insertBefore(res, status);
@@ -16523,15 +17482,15 @@ try {
       };
       async function startHost() {
         U.sfx('click');
-        const MP = { code: newCode(), role: 'h', deck, seed: Math.floor(Math.random() * 2147483647) };
+        const MP = { code: newCode(), role: 'h', deck: U.decks.shareId(deck), seed: Math.floor(Math.random() * 2147483647) };
         hosting = MP; drawHost();
-        mainRoom.presence({ lobby: { c: MP.code, d: deck } }).catch(() => {});
+        mainRoom.presence({ lobby: { c: MP.code, d: MP.deck } }).catch(() => {});
         const lk = await connect(MP);
         if (!lk || !alive) return;
         lk.on((opp) => {
           if (!alive || !hosting || !opp || !opp.presence || opp.presence.r !== 'g' || !opp.presence.d) return;
           const m = { ...hosting, oppDeck: String(opp.presence.d) };
-          if (!D.DECKS.some((d) => d.id === m.oppDeck)) return;
+          if (!U.decks.playable(m.oppDeck)) return;
           store.save({ ...m, log: [] });
           mainRoom.presence({ lobby: null }).catch(() => {});
           hosting = null; U.sfx('turn');
@@ -16553,7 +17512,7 @@ try {
         list.innerHTML = '';
         if (!open.length) { list.append(h('li', { class: 'ol-dim' }, 'No open matches yet.')); return; }
         for (const p of open) {
-          const lb = p.presence.lobby, dk = D.DECKS.find((d) => d.id === lb.d);
+          const lb = p.presence.lobby, dk = U.decks.byId(lb.d);
           if (p.by && !names.has(p.by)) { names.set(p.by, ''); nameOf(p).then((n) => { names.set(p.by, n); if (alive) drawList(mainRoom.peers()); }); }
           const who = (p.by && names.get(p.by)) || 'A commander';
           list.append(h('li', {}, h('span', {}, h('b', {}, who), ` · ${dk ? dk.name : 'deck'} · ${String(lb.c).slice(0, 4)}`),
@@ -16564,7 +17523,7 @@ try {
       async function join(code) {
         U.sfx('click');
         status.className = 'ol-status'; status.textContent = `Joining match ${code}…`;
-        const MP = { code, role: 'g', deck };
+        const MP = { code, role: 'g', deck: U.decks.shareId(deck) };
         const lk = await connect(MP);
         if (!lk || !alive) return;
         let done = false;
@@ -16572,7 +17531,7 @@ try {
         lk.on((opp) => {
           if (done || !alive || !opp || !opp.presence || opp.presence.r !== 'h' || !opp.presence.d || typeof opp.presence.s !== 'number') return;
           const m = { ...MP, oppDeck: String(opp.presence.d), seed: opp.presence.s };
-          if (!D.DECKS.some((d) => d.id === m.oppDeck)) return;
+          if (!U.decks.playable(m.oppDeck)) return;
           done = true; store.save({ ...m, log: [] }); U.sfx('turn');
           U.go('battle', { mp: m });
         });
@@ -16617,7 +17576,7 @@ try {
         };
         async function startHost() {
           U.sfx('click');
-          const MP = { code: newCode(), role: 'h', deck, seed: Math.floor(Math.random() * 2147483647), via: 'peer' };
+          const MP = { code: newCode(), role: 'h', deck: U.decks.shareId(deck), seed: Math.floor(Math.random() * 2147483647), via: 'peer' };
           hosting = MP; drawHost();
           const lk = await connect(MP);
           if (!alive || hosting !== MP) return;
@@ -16625,7 +17584,7 @@ try {
           lk.on((opp) => {
             if (!alive || hosting !== MP || !opp || !opp.presence || opp.presence.r !== 'g' || !opp.presence.d) return;
             const m = { ...MP, oppDeck: String(opp.presence.d) };
-            if (D.DECKS.some((d) => d.id === m.oppDeck)) start(m);
+            if (U.decks.playable(m.oppDeck)) start(m);
           });
         }
         function stopHost() { hosting = null; if (active) { active.leave(); active = null; } drawHost(); }
@@ -16643,7 +17602,7 @@ try {
         async function join(code) {
           U.sfx('click');
           status.className = 'ol-status'; status.textContent = `Joining match ${code}…`;
-          const MP = { code, role: 'g', deck, via: 'peer' };
+          const MP = { code, role: 'g', deck: U.decks.shareId(deck), via: 'peer' };
           const lk = await connect(MP);
           if (!alive) return;
           if (!lk) { status.className = 'ol-status bad'; status.textContent = 'Couldn’t reach the matchmaking server. Use invite codes below.'; return; }
@@ -16652,7 +17611,7 @@ try {
           lk.on((opp) => {
             if (done || !alive || !opp || !opp.presence || opp.presence.r !== 'h' || !opp.presence.d || typeof opp.presence.s !== 'number') return;
             const m = { ...MP, oppDeck: String(opp.presence.d), seed: opp.presence.s };
-            if (!D.DECKS.some((d) => d.id === m.oppDeck)) return;
+            if (!U.decks.playable(m.oppDeck)) return;
             done = true; start(m);
           });
         }
@@ -16673,7 +17632,7 @@ try {
           const mkInvite = async (resume) => {
             U.sfx('click');
             if (pending) { pending.leave(); pending = null; }
-            const MP = resume ? { ...resume } : { code: newCode(), role: 'h', deck, seed: Math.floor(Math.random() * 2147483647), via: 'manual' };
+            const MP = resume ? { ...resume } : { code: newCode(), role: 'h', deck: U.decks.shareId(deck), seed: Math.floor(Math.random() * 2147483647), via: 'manual' };
             const lk = new CSP2P.P2PLink(MP.code, 'h', 'manual'); pending = lk;
             lk.publish({ r: 'h', d: MP.deck, s: MP.seed, v: 1 });
             hb.querySelectorAll('.ol-gen').forEach((x) => x.remove());
@@ -16693,7 +17652,7 @@ try {
               lk.on((opp) => {
                 if (!alive || pending !== lk || !opp || !opp.presence || opp.presence.r !== 'g' || !opp.presence.d) return;
                 const m = { ...MP, via: 'manual', oppDeck: String(opp.presence.d) };
-                if (D.DECKS.some((d) => d.id === m.oppDeck)) start(m, lk);
+                if (U.decks.playable(m.oppDeck)) start(m, lk);
               });
             } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'ol-dim' }, 'Couldn’t make an invite in this browser.')); }
           };
@@ -16706,9 +17665,10 @@ try {
             U.sfx('click');
             const m0 = await CSP2P.unpack(inIn.value);
             if (!m0 || m0.k !== 'o' || !/^[A-Z0-9]{4}$/.test(String(m0.c))) { U.toast('That isn’t an invite code. Copy the whole code and try again.', 'warn'); return; }
+            if (m0.tr) { U.toast('That’s a trade invite. Open Trade Cards from HQ to use it.', 'warn', 5000); return; }
             if (pending) { pending.leave(); pending = null; }
             const resume = resumeOf(m0.c, 'g');
-            const MP = resume ? { ...resume } : { code: m0.c, role: 'g', deck, via: 'manual' };
+            const MP = resume ? { ...resume } : { code: m0.c, role: 'g', deck: U.decks.shareId(deck), via: 'manual' };
             const lk = new CSP2P.P2PLink(MP.code, 'g', 'manual'); pending = lk;
             lk.publish({ r: 'g', d: MP.deck, v: 1 });
             gb.querySelectorAll('.ol-gen').forEach((x) => x.remove());
@@ -16723,7 +17683,7 @@ try {
               lk.on((opp) => {
                 if (!alive || pending !== lk || !opp || !opp.presence || opp.presence.r !== 'h' || !opp.presence.d || typeof opp.presence.s !== 'number') return;
                 const m = { ...MP, via: 'manual', oppDeck: String(opp.presence.d), seed: opp.presence.s };
-                if (D.DECKS.some((d) => d.id === m.oppDeck)) start(m, lk);
+                if (U.decks.playable(m.oppDeck)) start(m, lk);
               });
             } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'ol-dim' }, 'That invite didn’t work. Ask for a new one.')); }
           } }, 'Make reply')));
@@ -16737,6 +17697,290 @@ try {
   });
 })();
 
-} catch (e) { console.error('module failed: ui-net.js', e); }</script>
+} catch (e) { console.error('module failed: ui-net.js', e); }
+;
+/* ── ui-trade.js ── */
+try {
+/* CONQUEST — trade cards between two computers.
+   Uses the same connections as multiplayer: the Claude room (inside Claude), or direct WebRTC (4-letter code via
+   the PeerJS server, or copy-paste invite codes). Each side publishes a presence:
+     { r: 'h'|'g', k: 'trade', c: <my collection code>, o: <my offer code>, w: <cards I'm asking for>, ok: <deal I accept>, sq: <trades done> }
+   A deal is "<seq>|<host offer>|<guest offer>". When both sides publish the same ok for the current offers, both swap. */
+(function () {
+  'use strict';
+  const U = window.UI, D = window.CALLSIGN;
+  if (!U || !D || !window.CardView) return;
+  const { h, esc } = U;
+  const RCOL = { C: '#9fb0bf', U: '#6fe0a8', R: '#5fd3e6', E: '#c58bff', L: '#ffd36b' };
+  const click = () => U.sfx('click');
+  const MAX_ITEMS = 10;   // cards per side in one trade
+  const code = (list) => U.decks.code(list || {});
+  const parse = (s) => (typeof s === 'string' && s.startsWith('L:') ? U.decks.parse(s) || {} : {});
+  const count = (list) => Object.values(list || {}).reduce((a, n) => a + n, 0);
+  const ownedList = () => Object.fromEntries(Object.entries(U.save.collection || {}).filter(([id, n]) => n > 0 && D.byId[id] && !U.decks.isSupply(id)));
+  const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+
+  async function openLink(c, role, via) {
+    if (via === 'room') { const room = window.CSNet && await CSNet.getRoom(); return room ? new CSNet.Link(room, 'T' + c, role) : null; }
+    if (!window.CSP2P) return null;
+    const lk = new CSP2P.P2PLink('T' + c, role, via);
+    if (via === 'peer' && !(await lk.startPeer())) { lk.leave(); return null; }
+    return lk;
+  }
+
+  U.registerScreen('trade', {
+    async mount(el) {
+      el.classList.add('mt-screen', 'tr');
+      el.append(U.topbar({ back: { label: 'HQ', to: 'hq' }, title: 'Trade Cards' }));
+      const body = h('div', { class: 'mt-body tr-body' });
+      el.append(body);
+      let alive = true, link = null, role = null, unsub = null, via = null;
+      const status = h('div', { class: 'ol-status', role: 'status', 'aria-live': 'polite' });
+      const stage = h('div', { class: 'tr-stage' });
+      body.append(h('header', { class: 'ol-hero' }, h('p', { class: 'k' }, 'Two computers · swap cards'), h('h2', {}, 'Trade with a friend'),
+        h('p', { class: 'ol-lead' }, 'Connect to a friend, put cards on the table, and when you both press Accept the cards change hands. Trade duplicates to finish your collection — or hunt down an Apex card.')), status, stage);
+
+      const leave = () => { if (unsub) { unsub(); unsub = null; } if (link) { link.leave(); link = null; } };
+
+      // ════════ connect ════════
+      async function drawConnect() {
+        leave();
+        stage.innerHTML = '';
+        const hostBox = h('section', { class: 'ol-panel' }), joinBox = h('section', { class: 'ol-panel' });
+        stage.append(h('div', { class: 'ol-cols' }, hostBox, joinBox));
+        status.className = 'ol-status'; status.textContent = 'Connecting to the trade service…';
+        const room = window.CSNet ? await CSNet.getRoom() : null;
+        if (!alive) return;
+        if (room) via = 'room';
+        else if (window.CSP2P && CSP2P.supported()) {
+          status.textContent = 'Checking the online matchmaking server…';
+          via = (await CSP2P.peerAvailable()) ? 'peer' : 'manual';
+          if (!alive) return;
+        } else { status.className = 'ol-status bad'; status.textContent = 'This browser can’t make direct connections. Try a current Chrome, Edge, Firefox or Safari.'; return; }
+        status.className = 'ol-status ok';
+        status.textContent = via === 'manual' ? 'The online matchmaking server can’t be reached — use invite codes below. They connect you directly.' : 'Ready. One of you opens a trade, the other joins with the code.';
+        if (via !== 'manual') {
+          hostBox.append(h('p', { class: 'ol-k' }, 'Open a trade'), h('p', {}, 'Get a code and tell it to your friend.'),
+            h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+              click();
+              const c = newCode();
+              hostBox.innerHTML = '';
+              hostBox.append(h('p', { class: 'ol-k' }, 'Trade code'), h('div', { class: 'ol-code' }, c), h('p', { class: 'ol-dim' }, 'Waiting for your friend to join…'),
+                h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { click(); drawConnect(); } }, 'Cancel'));
+              const lk = await openLink(c, 'h', via);
+              if (!alive) { lk && lk.leave(); return; }
+              if (!lk) { status.className = 'ol-status bad'; status.textContent = 'Couldn’t open the trade. Try again, or use invite codes.'; return; }
+              begin(lk, 'h');
+            } }, 'Open trade'));
+          const codeIn = h('input', { class: 'ol-input', maxlength: '4', placeholder: 'CODE', autocomplete: 'off', 'aria-label': 'Trade code' });
+          joinBox.append(h('p', { class: 'ol-k' }, 'Join a trade'), h('p', {}, 'Type your friend’s 4-letter trade code.'),
+            h('form', { class: 'ol-row', onsubmit: async (e) => {
+              e.preventDefault(); const c = codeIn.value.trim().toUpperCase();
+              if (!/^[A-Z0-9]{4}$/.test(c)) { U.toast('Trade codes are 4 letters or numbers.', 'warn'); return; }
+              click(); status.className = 'ol-status'; status.textContent = `Joining trade ${c}…`;
+              const lk = await openLink(c, 'g', via);
+              if (!alive) { lk && lk.leave(); return; }
+              if (!lk) { status.className = 'ol-status bad'; status.textContent = 'Couldn’t reach the trade service. Try invite codes.'; return; }
+              setTimeout(() => { if (alive && link === lk && !lk.opp) { status.className = 'ol-status bad'; status.textContent = `Still looking for trade ${c}… check the code, and that your friend is waiting.`; } }, 15000);
+              begin(lk, 'g');
+            } }, codeIn, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Join')));
+        } else { hostBox.remove(); joinBox.remove(); }
+        if (via !== 'room' && window.CSP2P) stage.append(inviteBox());
+      }
+
+      // invite codes (no server): host makes an invite, guest makes a reply
+      function inviteBox() {
+        const inv = h('section', { class: 'ol-panel ol-invite' });
+        const area = (ro, ph) => h('textarea', { class: 'ol-input ol-codebox', rows: '3', spellcheck: 'false', autocomplete: 'off', placeholder: ph, ...(ro ? { readonly: '' } : {}) });
+        const copyBtn = (ta) => h('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => { ta.select(); try { await navigator.clipboard.writeText(ta.value); U.toast('Copied.', 'ok'); } catch (e) { document.execCommand && document.execCommand('copy'); U.toast('Copied (if not, select the text and copy it).', 'info'); } } }, 'Copy');
+        inv.append(h('p', { class: 'ol-k' }, 'Invite codes · direct connection, no server'),
+          h('p', { class: 'ol-dim' }, 'One player creates an invite and sends it (chat, text, email). The other pastes it and sends back a reply. Paste the reply and you’re connected.'));
+        const hb = h('div', { class: 'ol-sub' }, h('p', {}, h('b', {}, 'I’m inviting')));
+        const gb = h('div', { class: 'ol-sub' }, h('p', {}, h('b', {}, 'I got an invite')));
+        hb.append(h('div', { class: 'ol-row' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+          click(); leave();
+          const c = newCode(), lk = new CSP2P.P2PLink('T' + c, 'h', 'manual');
+          hb.querySelectorAll('.ol-gen').forEach((x) => x.remove());
+          const box = h('div', { class: 'ol-gen' }, h('p', { class: 'ol-dim' }, 'Making your invite…')); hb.append(box);
+          try {
+            const inviteCode = await lk.createInvite({ c, tr: 1 });
+            if (!alive) { lk.leave(); return; }
+            const out = area(true); out.value = inviteCode;
+            const back = area(false, 'Paste your friend’s reply code here');
+            box.innerHTML = '';
+            box.append(h('p', {}, '1 · Send this invite to your friend'), out, h('div', { class: 'ol-row' }, copyBtn(out)), h('p', {}, '2 · Paste their reply'), back,
+              h('div', { class: 'ol-row' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+                try { await lk.acceptReply(back.value); box.append(h('p', { class: 'ol-dim' }, 'Connecting…')); } catch (e) { U.toast(e.message || 'That reply code didn’t work.', 'warn'); }
+              } }, 'Connect')));
+            begin(lk, 'h', true);
+          } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'ol-dim' }, 'Couldn’t make an invite in this browser.')); }
+        } }, 'Create invite')));
+        const inIn = area(false, 'Paste the invite code here');
+        gb.append(inIn, h('div', { class: 'ol-row' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+          click();
+          const m0 = await CSP2P.unpack(inIn.value);
+          if (!m0 || m0.k !== 'o') { U.toast('That isn’t an invite code. Copy the whole code and try again.', 'warn'); return; }
+          if (!m0.tr) { U.toast('That’s a battle invite. Open Multiplayer from HQ to use it.', 'warn', 5000); return; }
+          leave();
+          const lk = new CSP2P.P2PLink('T' + m0.c, 'g', 'manual');
+          gb.querySelectorAll('.ol-gen').forEach((x) => x.remove());
+          const box = h('div', { class: 'ol-gen' }, h('p', { class: 'ol-dim' }, 'Making your reply…')); gb.append(box);
+          try {
+            const reply = await lk.answerInvite(m0, {});
+            if (!alive) { lk.leave(); return; }
+            const out = area(true); out.value = reply;
+            box.innerHTML = '';
+            box.append(h('p', {}, 'Send this reply back to your friend'), out, h('div', { class: 'ol-row' }, copyBtn(out)), h('p', { class: 'ol-dim' }, 'You’re connected as soon as they paste it.'));
+            begin(lk, 'g', true);
+          } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'ol-dim' }, 'That invite didn’t work. Ask for a new one.')); }
+        } }, 'Make reply')));
+        inv.append(h('div', { class: 'ol-cols' }, hb, gb));
+        return inv;
+      }
+
+      // ════════ trading table ════════
+      let offer = {}, theirs = null, seq = 0, myOk = null, wants = {}, tableOn = false, doneSigs = new Set(), lastDone = null;
+      const myPresence = () => ({ r: role, k: 'trade', v: 1, c: code(ownedList()), o: code(offer), w: code(wants), ok: myOk, sq: seq, dn: lastDone });
+      const publish = () => { if (link) link.publish(myPresence()); };
+      const sig = () => {
+        if (!theirs) return null;
+        const mine = code(offer), oth = typeof theirs.o === 'string' ? theirs.o : 'L:';
+        return role === 'h' ? `${seq}|${mine}|${oth}` : `${seq}|${oth}|${mine}`;
+      };
+
+      function begin(lk, r, quiet) {
+        leave();
+        link = lk; role = r; offer = {}; wants = {}; myOk = null; theirs = null; seq = 0; tableOn = false; lastDone = null;
+        publish();
+        unsub = lk.on((opp) => {
+          if (!alive || link !== lk) return;
+          const p = opp && opp.presence;
+          if (!p || p.k !== 'trade' || p.r === role) {
+            if (tableOn) { theirs = null; status.className = 'ol-status bad'; status.textContent = 'Your friend disconnected. The trade is on hold until they come back.'; drawTable(); }
+            return;
+          }
+          const first = !theirs;
+          theirs = { ...p, name: opp.name && opp.name !== 'Opponent' ? opp.name : 'Your friend' };
+          if (first) { U.sfx('turn'); status.className = 'ol-status ok'; status.textContent = `Connected to ${theirs.name}. Put cards on the table.`; }
+          tryComplete();
+          if (myOk && !doneSigs.has(myOk) && sig() !== myOk && theirs.dn !== myOk) { myOk = null; publish(); }   // their offer changed: my acceptance no longer stands
+          if (typeof p.sq === 'number' && p.sq > seq) { seq = p.sq; if (myOk && !doneSigs.has(myOk)) myOk = null; }   // they finished a deal we didn't accept: start fresh
+          if (alive) drawTable();
+        });
+        if (!quiet) { status.className = 'ol-status'; status.textContent = 'Waiting for your friend…'; }
+      }
+
+      /** Swap when both accepted the current deal — or when they report having completed the deal we accepted
+          (their "accepted" and "done" updates can arrive merged into one). The deal string itself says who gives what. */
+      function tryComplete() {
+        if (!theirs || !myOk || doneSigs.has(myOk)) return;
+        if (!((theirs.ok === myOk && sig() === myOk) || theirs.dn === myOk)) return;
+        const s = myOk, parts = s.split('|');
+        const give = parse(role === 'h' ? parts[1] : parts[2]), get = parse(role === 'h' ? parts[2] : parts[1]);
+        if (!count(give) && !count(get)) return;
+        for (const [id, n] of Object.entries(give)) if ((U.save.collection[id] || 0) < n) { U.toast('You no longer have every card in your offer.', 'warn'); myOk = null; publish(); return; }
+        doneSigs.add(s); lastDone = s;
+        for (const [id, n] of Object.entries(give)) { U.save.collection[id] = (U.save.collection[id] || 0) - n; if (U.save.collection[id] <= 0) delete U.save.collection[id]; }
+        const fresh = [];
+        for (const [id, n] of Object.entries(get)) { if (!D.byId[id] || U.decks.isSupply(id)) continue; if (!U.save.collection[id]) fresh.push(id); U.save.collection[id] = (U.save.collection[id] || 0) + n; }
+        U.save.trades = (U.save.trades || []).concat([{ at: Date.now(), gave: code(give), got: code(get) }]).slice(-50);
+        U.persist();
+        seq = Math.max(seq, +parts[0] + 1); offer = {}; wants = {}; myOk = null;
+        publish();
+        U.sfx('win');
+        const broken = (U.save.decks || []).filter((d) => U.decks.problems(d.list).some((p) => p.startsWith('You own')));
+        celebrate(get, give, fresh, broken);
+      }
+
+      function celebrate(get, give, fresh, broken) {
+        const ids = Object.keys(get);
+        const sz = Math.min(170, Math.floor((innerWidth - 80) / Math.max(1, Math.min(ids.length, 3))));
+        const panel = h('div', { class: 'tr-done' }, h('p', { class: 'k' }, 'Trade complete'), h('h2', {}, ids.length ? 'New cards received' : 'Cards sent'),
+          h('div', { class: 'tr-done-row' }, ...ids.map((id) => h('div', { class: 'tr-done-c' }, CardView.render(D.byId[id], { size: sz, interactive: true, count: get[id] > 1 ? get[id] : undefined }), fresh.includes(id) ? h('span', { class: 'pk-new' }, 'New') : null))),
+          h('p', { class: 'ol-dim' }, `You gave ${count(give)} card${count(give) === 1 ? '' : 's'} and got ${count(get)}.`),
+          broken.length ? h('p', { class: 'tr-warn' }, `Heads up: ${broken.map((d) => d.name).join(', ')} now uses cards you traded away. Edit ${broken.length > 1 ? 'those decks' : 'that deck'} before battle.`) : null,
+          h('div', { class: 'ol-row' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: () => close() }, 'Keep trading')));
+        const close = U.modal(panel, { cls: 'modal-trade' });
+      }
+
+      const cardRow = (c, n, actions) => {
+        const F = D.FACTIONS[c.faction];
+        const li = h('li', { class: 'tr-row' }, h('button', { type: 'button', class: 'dk-row r-' + c.rarity, style: { '--f': F.color, '--fl': F.light }, onclick: () => U.inspect(c), title: 'Inspect ' + c.name }), ...actions);
+        li.firstChild.innerHTML = `<span class="dk-n">${n}×</span><span class="dk-ic">${U.icon(c.faction)}</span><span class="dk-nm"><b>${esc(c.name)}</b><em>${esc(D.RARITY[c.rarity].name)} · ${esc(c.cls)}</em></span>`;
+        return li;
+      };
+      const sorted = (list) => Object.entries(list).map(([id, n]) => ({ c: D.byId[id], n })).filter((x) => x.c && x.n > 0).sort((a, b) => a.c.no - b.c.no);
+      const changeOffer = (id, d) => {
+        const have = U.save.collection[id] || 0, cur = offer[id] || 0, nx = cur + d;
+        if (d > 0 && nx > have) { U.toast(`You have ${have} × ${D.byId[id].name}.`, 'warn'); return; }
+        if (d > 0 && count(offer) >= MAX_ITEMS) { U.toast(`Up to ${MAX_ITEMS} cards per trade.`, 'warn'); return; }
+        if (nx > 0) offer[id] = nx; else delete offer[id];
+        myOk = null; click(); publish(); drawTable();
+      };
+      const toggleWant = (id) => { if (wants[id]) delete wants[id]; else wants[id] = 1; click(); publish(); drawTable(); };
+
+      let pickTab = 'mine';
+      function drawTable() {
+        if (!alive) return;
+        tableOn = true;
+        stage.innerHTML = '';
+        if (!theirs) {
+          stage.append(h('section', { class: 'ol-panel tr-wait' }, h('p', {}, link && link.via === 'manual' ? 'Waiting for the connection…' : 'Waiting for your friend…'),
+            h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { click(); tableOn = false; drawConnect(); } }, 'Cancel')));
+          return;
+        }
+        const get = parse(theirs.o), theirWants = parse(theirs.w), theirColl = parse(theirs.c);
+        const s = sig(), iAccepted = myOk === s, theyAccepted = theirs.ok === s, empty = !count(offer) && !count(get);
+        // ── table: You give | You get
+        const giveList = h('ul', { class: 'dk-list tr-list' });
+        sorted(offer).forEach(({ c, n }) => giveList.append(cardRow(c, n, [h('button', { class: 'db-step', type: 'button', 'aria-label': 'Remove one', onclick: () => changeOffer(c.id, -1) }, '−')])));
+        if (!count(offer)) giveList.append(h('li', { class: 'db-empty' }, 'Nothing yet — add cards from your collection below.'));
+        const getList = h('ul', { class: 'dk-list tr-list' });
+        sorted(get).forEach(({ c, n }) => getList.append(cardRow(c, n, [U.save.collection[c.id] ? h('span', { class: 'tr-have' }, `own ${U.save.collection[c.id]}`) : h('span', { class: 'tr-newtag' }, 'NEW')])));
+        if (!count(get)) getList.append(h('li', { class: 'db-empty' }, `${esc(theirs.name)} hasn’t offered anything yet.`));
+        const acceptBtn = h('button', { class: 'btn btn-primary tr-accept', type: 'button', disabled: empty || iAccepted }, iAccepted ? 'Accepted ✓' : theyAccepted ? 'Accept & trade' : 'Accept');
+        acceptBtn.addEventListener('click', () => { if (empty) return; myOk = s; U.sfx('select'); publish(); tryComplete(); drawTable(); });
+        const undo = iAccepted ? h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { myOk = null; click(); publish(); drawTable(); } }, 'Change my mind') : null;
+        const msg = empty ? 'Add at least one card to the table.' : iAccepted && theyAccepted ? 'Swapping…' : iAccepted ? `Waiting for ${theirs.name} to accept…` : theyAccepted ? `${theirs.name} accepted this deal. Accept to complete it.` : 'When the deal looks right, both of you press Accept. Changing either offer cancels any acceptance.';
+        stage.append(h('div', { class: 'tr-table' },
+          h('section', { class: 'dk-panel tr-side' }, h('div', { class: 'dk-rh' }, h('p', { class: 'k' }, 'You give'), h('span', { class: 'dk-total' }, `${count(offer)} / ${MAX_ITEMS}`)), giveList, iAccepted ? h('p', { class: 'tr-ok' }, 'You accepted') : null),
+          h('div', { class: 'tr-mid' }, h('i', { class: 'tr-swap', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l-4 4 4 4V9h11V7H7zm10 8v3H6v2h11v3l4-4z"/></svg>' }), acceptBtn, undo, h('p', { class: 'tr-msg' }, msg)),
+          h('section', { class: 'dk-panel tr-side' }, h('div', { class: 'dk-rh' }, h('p', { class: 'k' }, `You get · from ${esc(theirs.name)}`), h('span', { class: 'dk-total' }, `${count(get)} cards`)), getList, theyAccepted ? h('p', { class: 'tr-ok' }, `${esc(theirs.name)} accepted`) : null)));
+        // requests from them
+        const asked = sorted(theirWants).filter(({ c }) => (U.save.collection[c.id] || 0) > (offer[c.id] || 0));
+        if (asked.length) {
+          stage.append(h('section', { class: 'dk-panel tr-asks' }, h('p', { class: 'k' }, `${esc(theirs.name)} is asking for`),
+            h('div', { class: 'tr-askrow' }, ...asked.map(({ c }) => h('button', { class: 'btn btn-ghost tr-ask', type: 'button', onclick: () => changeOffer(c.id, 1) }, `+ ${c.name}`)))));
+        }
+        // ── pickers: my collection (add to offer) | their collection (ask for)
+        const tabs = h('div', { class: 'co-fg tr-tabs', role: 'tablist' });
+        const tab = (k, label) => { const b = h('button', { class: 'co-chip' + (pickTab === k ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': String(pickTab === k) }, label); b.addEventListener('click', () => { pickTab = k; click(); drawTable(); }); return b; };
+        tabs.append(tab('mine', 'My cards · add to offer'), tab('theirs', `${theirs.name}’s cards · ask for`));
+        const narrow = innerWidth < 640, size = narrow ? Math.floor((innerWidth - 32 - 24 - 10) / 3) : 120;
+        const grid = h('div', { class: 'db-grid tr-grid', style: { '--cs': size + 'px' } });
+        const src = pickTab === 'mine' ? ownedList() : theirColl;
+        const items = sorted(src);
+        if (!items.length) grid.append(h('p', { class: 'co-empty' }, pickTab === 'mine' ? 'You have no cards to trade yet. Open Supply Crates first.' : `${theirs.name} has no cards yet.`));
+        for (const { c, n } of items) {
+          const inOffer = pickTab === 'mine' ? (offer[c.id] || 0) : 0, wanted = pickTab === 'theirs' && !!wants[c.id], askedMe = pickTab === 'mine' && !!theirWants[c.id];
+          const face = h('button', { class: 'db-face', type: 'button', 'aria-label': pickTab === 'mine' ? `Offer ${c.name}` : `${wanted ? 'Stop asking for' : 'Ask for'} ${c.name}` }, CardView.render(c, { size, interactive: false }));
+          face.addEventListener('click', () => (pickTab === 'mine' ? changeOffer(c.id, 1) : toggleWant(c.id)));
+          const info = h('button', { class: 'db-mini db-info', type: 'button', 'aria-label': `Inspect ${c.name}`, title: 'Inspect' }, 'i');
+          info.addEventListener('click', () => U.inspect(c));
+          const mine = U.save.collection[c.id] || 0;
+          const badge = h('span', { class: 'db-badge', html: pickTab === 'mine' ? `<b>${inOffer}</b> / ${n} <em>${askedMe ? 'ASKED FOR' : n > 1 ? 'SPARE ' + (n - 1) : 'LAST COPY'}</em>` : `<b>×${n}</b> <em>${wanted ? 'ASKED' : mine ? 'YOU OWN ' + mine : 'YOU NEED'}</em>` });
+          grid.append(h('div', { class: 'db-cell' + (inOffer || wanted ? ' in' : '') + (askedMe ? ' asked' : '') }, face, h('div', { class: 'db-bar' }, h('span'), badge, info)));
+        }
+        stage.append(h('section', { class: 'dk-panel tr-pick' }, tabs, grid),
+          h('div', { class: 'ol-row tr-end' }, h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { click(); tableOn = false; drawConnect(); } }, 'End trading')));
+      }
+
+      drawConnect();
+      return () => { alive = false; leave(); };
+    },
+  });
+})();
+
+} catch (e) { console.error('module failed: ui-trade.js', e); }</script>
 
 </body></html>
