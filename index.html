@@ -1412,12 +1412,12 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'Built to be shot at. Built to shoot back.',
       art: 'Main battle tank cresting a dune, turret angled; dust plumes from tracks; heat haze; blazing sunset desert with distant mesas.' },
-    { id: 'juggernaut', no: 8, name: 'Juggernaut', cls: 'Heavy Breakthrough Tank', faction: 'ARM', rarity: 'L', hp: 210, retreat: 4,
+    { id: 'juggernaut', no: 8, name: 'Juggernaut', cls: 'Heavy Breakthrough Tank', faction: 'ARM', rarity: 'L', hp: 260, retreat: 4, stage: 'advanced', from: 'ironside',
       spec: 'CREW 3 · WT 71 t · 152 mm AUTOLOADER',
-      ability: { name: 'Reactive Armor', k: 'armor', n: 20, text: 'This unit takes 20 less damage from attacks.' },
+      ability: { name: 'Reactive Armor', k: 'armor', n: 30, text: 'This unit takes 30 less damage from attacks.' },
       attacks: [
-        { name: 'Grinder Treads', cost: 2, dmg: 50 },
-        { name: '152 mm Main Gun', cost: 4, dmg: 180, text: 'Discard 2 Supply from this unit.', fx: [{ t: 'discardSelf', n: 2 }] },
+        { name: 'Grinder Treads', cost: 2, dmg: 70 },
+        { name: '152 mm Main Gun', cost: 4, dmg: 210, text: 'Discard 2 Supply from this unit.', fx: [{ t: 'discardSelf', n: 2 }] },
       ],
       flavor: 'Doctrine calls it a breakthrough vehicle. The other side calls it the end of the line.',
       art: 'FULL ART: massive heavy tank in low-angle frontal 3/4 view firing its main gun; gigantic muzzle flash; debris flying; burning city ruins behind; embers everywhere; fills the whole card.' },
@@ -1445,11 +1445,11 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'The radar screen stays clean right up until it doesn’t.',
       art: 'Angular faceted stealth fighter climbing with afterburners glowing; above a sea of clouds; vapor cone; deep blue upper atmosphere with faint stars.' },
-    { id: 'valkyrie', no: 12, name: 'Valkyrie', cls: 'Stealth Bomber', faction: 'AIR', rarity: 'L', hp: 180, retreat: 3,
+    { id: 'valkyrie', no: 12, name: 'Valkyrie', cls: 'Stealth Bomber', faction: 'AIR', rarity: 'L', hp: 220, retreat: 3, stage: 'advanced', from: 'spectre',
       spec: 'CREW 2 · WINGSPAN 52 m · RANGE 11,000 km',
       attacks: [
-        { name: 'Glide Bomb', cost: 2, dmg: 60, target: 'any', text: 'This attack does 60 damage to 1 of your opponent’s units.' },
-        { name: 'Carpet Strike', cost: 4, dmg: 120, text: 'This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'splash', n: 30 }] },
+        { name: 'Glide Bomb', cost: 2, dmg: 80, target: 'any', text: 'This attack does 80 damage to 1 of your opponent’s units.' },
+        { name: 'Carpet Strike', cost: 4, dmg: 170, text: 'This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'splash', n: 30 }] },
       ],
       flavor: 'Takes off on a Tuesday. Arrives on the other side of the planet before anyone knows it left.',
       art: 'FULL ART: flying-wing stealth bomber over a moonlit sea of clouds at night, bomb bay open; aurora on the horizon; city lights glowing through gaps far below; fills the whole card.' },
@@ -1543,12 +1543,12 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'Twenty-seven hours aloft. It has time. You don’t.',
       art: 'Long-winged surveillance drone with sensor ball and V-tail flying over desert at night; side view; infrared glow accents; moonlit dunes.' },
-    { id: 'nexus', no: 24, name: 'Nexus', cls: 'AI Battle Network', faction: 'CYB', rarity: 'L', hp: 160, retreat: 2,
+    { id: 'nexus', no: 24, name: 'Nexus', cls: 'AI Battle Network', faction: 'CYB', rarity: 'L', hp: 210, retreat: 2, stage: 'advanced', from: 'watchtower',
       spec: 'DISTRIBUTED CORE · 10⁶ NODES · NO CREW',
       ability: { name: 'Overclock', k: 'overclock', text: 'While this unit is your Active unit, its attacks cost 1 less Supply.' },
       attacks: [
-        { name: 'Data Siphon', cost: 2, dmg: 40, text: 'Heal 20 damage from this unit.', fx: [{ t: 'healSelf', n: 20 }] },
-        { name: 'System Breach', cost: 4, dmg: 130, text: 'Discard 1 Supply from the defending unit.', fx: [{ t: 'discardDef', n: 1 }] },
+        { name: 'Data Siphon', cost: 2, dmg: 60, text: 'Heal 30 damage from this unit.', fx: [{ t: 'healSelf', n: 30 }] },
+        { name: 'System Breach', cost: 4, dmg: 170, text: 'Discard 1 Supply from the defending unit.', fx: [{ t: 'discardDef', n: 1 }] },
       ],
       flavor: 'It doesn’t command the battle. It is the battle.',
       art: 'FULL ART: monumental AI command core in a dark bunker; towering server pillar with a holographic globe; data streams and tactical map projections; violet and cyan glow; fills the whole card.' },
@@ -1704,12 +1704,12 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'The beam is invisible. The result is not.',
       art: 'Huge orbital laser platform with a ring-shaped solar array firing a thin brilliant beam down through the atmosphere to a target on the night side of Earth; glow where it lands.' },
-    { id: 'tungsten', no: 48, name: 'Tungsten', cls: 'Kinetic Bombardment Platform', faction: 'SPC', rarity: 'L', hp: 180, retreat: 3,
+    { id: 'tungsten', no: 48, name: 'Tungsten', cls: 'Kinetic Bombardment Platform', faction: 'SPC', rarity: 'L', hp: 200, retreat: 3,
       spec: 'TUNGSTEN RODS · MACH 10 IMPACT · NO WARHEAD',
       ability: { name: 'Orbital Altitude', k: 'armor', n: 10, text: 'This unit takes 10 less damage from attacks.' },
       attacks: [
         { name: 'Rod Drop', cost: 2, dmg: 70, target: 'any', text: 'This attack does 70 damage to 1 of your opponent’s units.' },
-        { name: 'Strategic Strike', cost: 4, dmg: 180, text: 'Discard 3 Supply from this unit. This attack also does 20 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 20 }] },
+        { name: 'Strategic Strike', cost: 4, dmg: 200, text: 'Discard 3 Supply from this unit. This attack also does 20 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 20 }] },
       ],
       flavor: 'Six metres of tungsten, dropped from orbit. Physics does the rest.',
       art: 'FULL ART: massive dark orbital bombardment platform in space above Earth releasing glowing tungsten rods that streak down through the atmosphere as white-hot lines; the sun cresting the planet limb; stars; fills the whole card.' },
@@ -1901,12 +1901,12 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       art: 'A mesh of satellites linked by thin laser beams over the curve of the Earth, sunrise on the limb.' },
 
     // ───────────── ADVANCED LEGENDARY ─────────────
-    { id: 'uplink', no: 82, name: 'Uplink', cls: 'Particle Uplink Cannon', faction: 'SPC', rarity: 'L', hp: 220, retreat: 4, stage: 'advanced', from: 'halo',
+    { id: 'uplink', no: 82, name: 'Uplink', cls: 'Particle Uplink Cannon', faction: 'SPC', rarity: 'L', hp: 260, retreat: 4, stage: 'advanced', from: 'halo',
       spec: 'GIGAWATT ACCELERATOR · ARMORED REACTOR CORE',
       ability: { name: 'Capacitor Bank', k: 'capacitor', text: 'Once during your turn, you may attach 1 extra Space Supply card from your hand to this unit.' },
       attacks: [
-        { name: 'Uplink Pulse', cost: 2, dmg: 60, target: 'any', text: 'This attack does 60 damage to 1 of your opponent’s units.' },
-        { name: 'Particle Uplink', cost: 5, dmg: 240, text: 'Discard all Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 99 }, { t: 'splash', n: 30 }] },
+        { name: 'Uplink Pulse', cost: 2, dmg: 80, target: 'any', text: 'This attack does 80 damage to 1 of your opponent’s units.' },
+        { name: 'Particle Uplink', cost: 5, dmg: 270, text: 'Discard all Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 99 }, { t: 'splash', n: 30 }] },
       ],
       flavor: 'Halo was the prototype. This is the weapon.',
       art: 'FULL ART: the Halo orbital laser platform rebuilt as a far heavier, armored particle cannon above Earth: thick armor plating, a longer accelerator barrel, glowing capacitor rings, firing a blinding blue-white beam down through the atmosphere; the sun on the limb; fills the whole card.' },
@@ -1961,12 +1961,12 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
       ],
       flavor: 'The magazine is the power plant. It never runs dry.',
       art: 'Heavy tracked vehicle with a turret-mounted laser director firing a searing beam into the night sky, cyan circuitry glow.' },
-    { id: 'ragnarok', no: 89, name: 'Armageddon', cls: 'Orbital Arsenal Ship', faction: 'XP', mix: ['NAV', 'SPC', 'CYB'], rarity: 'L', hp: 240, retreat: 4,
+    { id: 'ragnarok', no: 89, name: 'Armageddon', cls: 'Orbital Arsenal Ship', faction: 'XP', mix: ['NAV', 'SPC', 'CYB'], rarity: 'L', hp: 290, retreat: 4, stage: 'advanced', from: 'thunderclap',
       spec: '500 VLS CELLS · SATELLITE-GUIDED · NUCLEAR',
       ability: { name: 'Area Defense', k: 'guardReserve', text: 'Prevent all damage done to your Reserve units by your opponent’s attacks.' },
       attacks: [
-        { name: 'Orbital Targeting', cost: 2, dmg: 60, mix: ['SPC'], target: 'any', text: 'This attack does 60 damage to 1 of your opponent’s units.' },
-        { name: 'Full Arsenal', cost: 5, dmg: 240, mix: ['NAV', 'SPC', 'CYB'], text: 'Discard 3 Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 30 }] },
+        { name: 'Orbital Targeting', cost: 2, dmg: 80, mix: ['SPC'], target: 'any', text: 'This attack does 80 damage to 1 of your opponent’s units.' },
+        { name: 'Full Arsenal', cost: 5, dmg: 280, mix: ['NAV', 'SPC', 'CYB'], text: 'Discard 3 Supply from this unit. This attack also does 30 damage to each of your opponent’s Reserve units.', fx: [{ t: 'discardSelf', n: 3 }, { t: 'splash', n: 30 }] },
       ],
       flavor: 'The sea launches. The sky guides. The world ends.',
       art: 'FULL ART: huge stealth arsenal ship ripple-firing dozens of missiles skyward at night, satellite targeting beams from orbit above.' },
@@ -1984,11 +1984,11 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
   const DECKS = [
     { id: 'steel', name: 'Steel Thunder', blurb: 'Armor and infantry. Slow, brutal, hard to kill.', factions: ['ARM', 'INF'], cover: 'juggernaut',
       list: { rook: 3, vanguard: 2, thumper: 2, rainmaker: 1, breacher: 1, sawtooth: 1, longshot: 1, warden: 1,
-        bulldog: 3, mastiff: 2, badger: 2, rhino: 1, hammer: 1, wolverine: 1, ironside: 1, juggernaut: 1,
+        bulldog: 3, mastiff: 2, badger: 2, rhino: 1, hammer: 1, ironside: 2, juggernaut: 1,
         fieldmedic: 2, supplydrop: 2, reinforce: 2, orders: 1, mobility: 1, desertstorm: 1, armorkit: 1, 'sup-ARM': 8, 'sup-INF': 8 } },
     { id: 'sky', name: 'Sky Dominion', blurb: 'Air power and drones. Precision strikes from anywhere.', factions: ['AIR', 'CYB'], cover: 'valkyrie',
-      list: { hornet: 3, talon: 2, osprey: 2, gunslinger: 1, banshee: 1, spectre: 1, warthog: 1, strikeeagle: 1, valkyrie: 1,
-        gnat: 3, locust: 2, cipher: 2, basilisk: 1, watchtower: 1, overseer: 1, hive: 1, nexus: 1,
+      list: { hornet: 3, talon: 2, osprey: 2, gunslinger: 1, spectre: 2, warthog: 1, strikeeagle: 1, valkyrie: 1,
+        gnat: 3, locust: 2, cipher: 2, basilisk: 1, watchtower: 2, hive: 1, nexus: 1,
         supplydrop: 2, intel: 1, airstrike: 1, targetpod: 1, cyberatk: 1, reinforce: 1, fieldmedic: 1, emp: 1, 'sup-AIR': 8, 'sup-CYB': 8 } },
     { id: 'deep', name: 'Deep Strike', blurb: 'Naval firepower and night raiders. Strike unseen.', factions: ['NAV', 'SOF'], cover: 'colossus',
       list: { riptide: 3, barracuda: 2, corsair: 2, marauder: 1, leviathan: 1, aegis: 1, trident: 1, colossus: 1,
@@ -14240,7 +14240,7 @@ try {
   const isTacticCard = (id) => kindOf(id) === 'tactic';
   const supplyType = (id) => card(id).faction;
   const isElite = (id) => { const c = card(id); return c && (c.rarity === 'E' || c.rarity === 'L'); };
-  const prizeOf = (id) => (isElite(id) ? 2 : 1);
+  const prizeOf = (id) => { const c = card(id); return c && c.rarity === 'L' ? 3 : c && c.rarity === 'E' ? 2 : 1; };
   const typedOf = (cost) => Math.ceil(cost / 2);
 
   // ── deterministic RNG stored in state (mulberry32) ───────────────
@@ -15058,7 +15058,16 @@ try {
       ? `<span class="cs-emblem cs-emblem--tac">${ico('TAC')}</span>`
       : card.kind === 'supply' ? `<span class="cs-emblem">${ico(card.faction)}</span>`
       : `<span class="cs-hp"><small>HP</small><b>${card.hp}</b></span><span class="cs-emblem">${ico(card.faction)}</span>`;
-    return `<header class="cs-head"><span class="cs-rank${card.stage === 'advanced' ? ' cs-rank--adv' : ''}"><span>${rank}</span></span><span class="cs-nameblock"><span class="cs-name">${esc(card.name)}</span>${logo}</span>${right}</header>`;
+    // Shrink long names (plus the ELITE/LEGEND logo) so they never run into the HP. Widths are in card ems, calibrated on the header font.
+    let fit = '';
+    if (card.kind !== 'tactic' && card.kind !== 'supply') {
+      const glyph = (ch) => (/[mwMW]/.test(ch) ? 1.5 : /[iljtfrI1 .'’\-]/.test(ch) ? 0.55 : /[A-Z]/.test(ch) ? 1.1 : 1);
+      const nameW = [...String(card.name || '')].reduce((t, ch) => t + glyph(ch), 0) * 3.34;
+      const need = nameW + (logo ? (tier === 'LEGEND' ? 17.7 : 12.4) + 1.6 : 0);
+      const room = 56.8 - (String(card.hp).length > 2 ? 2.4 : 0) - (rank === 'BASIC' || rank === 'ELITE' ? 0 : 3.2) - 4;
+      if (need > room) fit = ` style="font-size:${Math.max(0.7, room / need).toFixed(3)}em"`;
+    }
+    return `<header class="cs-head"><span class="cs-rank${card.stage === 'advanced' ? ' cs-rank--adv' : ''}"><span>${rank}</span></span><span class="cs-nameblock"${fit}><span class="cs-name">${esc(card.name)}</span>${logo}</span>${right}</header>`;
   }
   function abilityHtml(ab) {
     return `<section class="cs-ability"><div class="cs-ability-top"><span class="cs-ability-tag">ABILITY</span><span class="cs-ability-name">${esc(ab.name)}</span></div><p class="cs-txt">${richText(ab.text)}</p></section>`;
@@ -15073,10 +15082,11 @@ try {
     const ret = card.retreat > 0 ? `<span class="cs-ret">${pips(card.retreat, ' cs-pip--sm')}</span>` : '<b class="cs-free">FREE</b>';
     return `<div class="cs-pills"><div class="cs-pill"><span class="cs-pill-l">Weakness</span><span class="cs-pill-v">${weak}</span></div><div class="cs-pill"><span class="cs-pill-l">Retreat</span><span class="cs-pill-v">${ret}</span></div></div>`;
   }
-  const ruleHtml = () => '<div class="cs-rule"><span class="cs-rule-tag"><i>ELITE</i> RULE</span><span class="cs-rule-txt">When this unit is <b>destroyed</b>, your opponent takes <b>2 Objectives</b>.</span></div>';
+  const prizeN = (card) => (card.rarity === 'L' ? 3 : 2);
+  const ruleHtml = (card) => `<div class="cs-rule${card.rarity === 'L' ? ' cs-rule--leg' : ''}"><span class="cs-rule-tag"><i>${card.rarity === 'L' ? 'LEGEND' : 'ELITE'}</i> RULE</span><span class="cs-rule-txt">When this unit is <b>destroyed</b>, your opponent takes <b>${prizeN(card)} Objectives</b>.</span></div>`;
   const baseName = (card) => { const b = window.CALLSIGN && window.CALLSIGN.byId[card.from]; return b ? b.name : card.from; };
   const advRuleHtml = (card) => `<div class="cs-rule cs-rule--adv"><span class="cs-rule-tag"><i>ADVANCE</i></span><span class="cs-rule-txt">Play on your <b>${esc(baseName(card))}</b> in play. It keeps its damage, Supply and Gear.</span></div>`;
-  const advEliteRuleHtml = (card) => `<div class="cs-rule"><span class="cs-rule-tag"><i>ADVANCE</i></span><span class="cs-rule-txt">Play on your <b>${esc(baseName(card))}</b> in play. If destroyed, your opponent takes <b>2 Objectives</b>.</span></div>`;
+  const advEliteRuleHtml = (card) => `<div class="cs-rule"><span class="cs-rule-tag"><i>ADVANCE</i></span><span class="cs-rule-txt">Play on your <b>${esc(baseName(card))}</b> in play. If destroyed, your opponent takes <b>${prizeN(card)} Objectives</b>.</span></div>`;
   const fromHtml = (card) => `<span class="cs-from"><span class="cs-from-pic"><img alt="" draggable="false" src="${artUri(card.from, 'window')}"></span><span class="cs-from-t"><small>ADVANCES FROM</small><b>${esc(baseName(card))}</b></span></span>`;
   function footHtml(card, withFlavor = true) {
     return `<footer class="cs-foot"><div class="cs-foot-l"><span class="cs-illus">Illus. Firstlight Studio</span><span class="cs-setline"><span class="cs-set">${esc(SET.code || 'OP1')}</span><span class="cs-no">${pad3(card.no)}/${pad3(SET.total || 30)}</span>${insignia(card.rarity)}</span></div>${withFlavor && card.flavor ? `<p class="cs-flavor">${esc(card.flavor)}</p>` : ''}</footer>`;
@@ -15091,12 +15101,12 @@ try {
     if (R.fullArt) {
       return `<div class="cs-fa-art"><img alt="" draggable="false" src="${artUri(card.id, 'full')}"></div><div class="cs-fa-shade"></div>` +
         `<div class="cs-layout">${headerHtml(card, F)}<div class="cs-fa-sub"><span>${caption(card)}</span></div>${card.stage === 'advanced' ? `<div class="cs-fa-from">${fromHtml(card)}</div>` : ''}<div class="cs-fa-gap"></div>` +
-        `<div class="cs-glass cs-main">${main}</div>${pillsHtml(card)}${card.stage === 'advanced' ? advEliteRuleHtml(card) : ruleHtml()}${footHtml(card, true)}</div>`;
+        `<div class="cs-glass cs-main">${main}</div>${pillsHtml(card)}${card.stage === 'advanced' ? advEliteRuleHtml(card) : ruleHtml(card)}${footHtml(card, true)}</div>`;
     }
     return `<div class="cs-layout">${headerHtml(card, F)}` +
       `<figure class="cs-art"><div class="cs-art-in"><img alt="" draggable="false" src="${artUri(card.id, 'window')}"><i class="cs-art-holo"></i><i class="cs-art-glint"></i></div><b class="cs-screw s1"></b><b class="cs-screw s2"></b><b class="cs-screw s3"></b><b class="cs-screw s4"></b>${card.stage === 'advanced' ? fromHtml(card) : ''}</figure>` +
       `<div class="cs-caption"><span>${caption(card)}</span></div>` +
-      `<div class="cs-main">${main}</div>${pillsHtml(card)}${R.elite ? ruleHtml() : card.stage === 'advanced' ? advRuleHtml(card) : ''}${footHtml(card, true)}</div>`;
+      `<div class="cs-main">${main}</div>${pillsHtml(card)}${R.elite ? ruleHtml(card) : card.stage === 'advanced' ? advRuleHtml(card) : ''}${footHtml(card, true)}</div>`;
   }
   function tacticBody(card) {
     return `<div class="cs-hazard cs-hazard--top"></div><div class="cs-layout">${headerHtml(card, FACTIONS.TAC)}` +
@@ -15510,7 +15520,7 @@ try {
       : `<p class="insp-k">${esc(F.name)} · ${esc(D.RARITY[c.rarity].name)}</p>
          ${c.mix ? `<p><b>${esc(F.name)} type</b> (rare): it fights with <b>${c.mix.map((t) => esc(D.FACTIONS[t].name)).join('</b> and <b>')}</b> Supply. Each attack shows the branches it needs — at least 1 Supply of each. Attacks that need more branches hit harder. Apex units are weak only to other Apex units (+20).</p>` : c.kind !== 'supply' ? `<p>Weak to <b>${esc(D.FACTIONS[F.weakTo].name)}</b> (+20). Strong against <b>${esc(D.FACTIONS[F.beats].name)}</b>.</p>` : ''}
          ${c.stage === 'advanced' && D.byId[c.from] ? `<p><b>Advanced:</b> play it on your <b>${esc(D.byId[c.from].name)}</b> in play. It keeps its damage, Supply and Gear.</p>` : c.kind !== 'supply' ? '<p><b>Basic unit:</b> deploy it from your hand.</p>' : ''}
-         ${c.rarity === 'E' || c.rarity === 'L' ? '<p><b>Elite rule:</b> worth 2 Objectives when destroyed.</p>' : ''}`;
+         ${c.rarity === 'L' ? '<p><b>Legend rule:</b> worth 3 Objectives when destroyed.</p>' : c.rarity === 'E' ? '<p><b>Elite rule:</b> worth 2 Objectives when destroyed.</p>' : ''}`;
     const panel = h('div', { class: 'insp' }, h('div', { class: 'insp-card' }, cardEl), h('div', { class: 'insp-info', html: `<h2 class="insp-name">${esc(c.name)}</h2><p class="insp-cls">${esc(c.cls)}</p>${facts}<p class="insp-flavor">${esc(c.flavor || '')}</p><button class="btn btn-ghost insp-close" type="button">Close</button>` }));
     const close = modal(panel, { cls: 'modal-inspect' });
     panel.querySelector('.insp-close').addEventListener('click', close);
@@ -17110,13 +17120,13 @@ try {
       const beats = [['INF', 'CYB'], ['ARM', 'INF'], ['AIR', 'ARM'], ['NAV', 'AIR'], ['SOF', 'NAV'], ['CYB', 'SOF']];
       const wrap = h('div', { class: 'mn-wrap' });
       wrap.innerHTML = `
-      <section class="mn-goal mn-panel"><div><p class="k">Objective</p><h2>Take 5 Objectives</h2><p>Destroy enemy units to capture Objectives. Each unit is worth <b>1</b>; <b class="mn-elite">Elite and Legendary units count 2</b>. First to 5 wins, or win outright when your foe has no units left.</p></div>
+      <section class="mn-goal mn-panel"><div><p class="k">Objective</p><h2>Take 5 Objectives</h2><p>Destroy enemy units to capture Objectives. Each unit is worth <b>1</b>; <b class="mn-elite">Elite units count 2, Legends count 3</b>. First to 5 wins, or win outright when your foe has no units left.</p></div>
         <div class="mn-flags" aria-hidden="true">${Array.from({ length: (window.Engine && Engine.OBJ_TO_WIN) || 5 }, () => `<span class="on">${U.icon('OBJECTIVE')}</span>`).join('')}</div></section>
       <section class="mn-turn mn-panel"><p class="k">Anatomy of a turn</p><ol class="mn-steps">
         ${step(1, 'Draw', 'Draw one card from your 50-card deck. If you can’t draw, you lose. Build your own deck from the cards you collect under <b>Decks</b> (max 4 copies of a card, any number of Supply).')}
         ${step(2, 'Supply', 'Attach <b>1 Supply card</b> from your hand to any of your units. Supply is typed by branch: an attack needs about half its cost in its own branch’s Supply, the rest any type.')}
         ${step(3, 'Deploy', 'Play <b>Basic</b> units for free to the Active slot or Reserve (max 3 in Reserve).')}
-        ${step(4, 'Advance', 'Play an <b>Advanced</b> card on top of its Basic unit in play to power it up. It keeps its damage, Supply and Gear. Not on either player’s first turn, and not on a unit deployed this turn.')}
+        ${step(4, 'Advance', 'Play an <b>Advanced</b> card on top of its Basic unit in play to power it up. Most Legends are Advanced units. It keeps its damage, Supply and Gear. Not on either player’s first turn, and not on a unit deployed this turn.')}
         ${step(5, 'Tactics', '<b>Equipment</b>: play any number. <b>Command</b>: only one per turn. <b>Gear</b>: attach to a unit, one each. <b>Battlefield</b>: stays in play for both players until replaced.')}
         ${step(6, 'Retreat', 'Once per turn, discard Supply cards equal to the retreat cost to swap your Active unit.')}
         ${step(7, 'Attack', 'Your Active unit strikes if it has the Supply attached. Supply stays attached. <b>Attacking ends your turn.</b>')}</ol></section>
