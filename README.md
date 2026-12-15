@@ -1,6 +1,6 @@
 # Conquest — Modern Warfare Trading Card Game
 
-**Play:** https://bogeyboogerbarfbag.github.io/conquest
+**Play:** https://bogeyboogerbarfbag.github.io/Conquest/
 
 A free modern-warfare trading card game that runs entirely in your browser — no sign-in, no install.
 
