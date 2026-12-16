@@ -445,6 +445,7 @@ body { background: var(--night); color: var(--ink); font-family: var(--font-body
 .cs-chip.c-jam { background: #b892ff; }
 .cs-chip.c-smk { background: #d6dde3; }
 .cs-chip.c-mrk { background: #ff4a3d; color: #fff; }
+.cs-chip.c-rad { background: #d8ff3a; color: #2a0404; }
 .cs-tk-plate { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 0 5em 4.4em; display: flex; flex-direction: column; gap: 2.6em; }
 .cs-tk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 2em; }
 .cs-tk-name { font: 800 12em/1 var(--font-head); letter-spacing: .005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 .06em .2em rgba(0, 0, 0, .7); min-width: 0; }
@@ -509,6 +510,43 @@ body { background: var(--night); color: var(--ink); font-family: var(--font-body
 /* ── Apex (hybrid) type ─────────────────────────────────────────── */
 .cs-pip--either { background: linear-gradient(135deg, var(--pl) 0%, var(--pc) 48%, var(--pc2) 52%, var(--pl2) 100%); box-shadow: inset 0 0 0 .35em rgba(255, 216, 102, .85); }
 .cs-card[data-f="XP"] { --apex-glow: 0 0 0 .4em rgba(255, 216, 102, .25); }
+
+/* ── tactic subtype colour coding (like trainer-card families): Battlefield green · Command red · Equipment blue · Gear purple ── */
+.cs-tactic.sub-battlefield { --sub: #7fe08a; --sc: #2e9e4a; --sd: #0c3a1a; --sl: #e6f7e6; }
+.cs-tactic.sub-command     { --sub: #ff8a7a; --sc: #d23a2c; --sd: #4a0c08; --sl: #fbe9e6; }
+.cs-tactic.sub-equipment   { --sub: #8cc8ff; --sc: #2a78d2; --sd: #0a2a54; --sl: #e6f0fb; }
+.cs-tactic.sub-gear        { --sub: #d2a8ff; --sc: #8a46d8; --sd: #2a0c52; --sl: #f0e8fb; }
+.cs-tactic .cs-body {
+  background:
+    radial-gradient(120% 46% at 50% 2%, rgba(255, 255, 255, .28), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .045) 0 .25em, transparent .25em .9em),
+    linear-gradient(180deg, color-mix(in srgb, var(--sc) 82%, #fff) 0%, var(--sc) 30%, color-mix(in srgb, var(--sc) 55%, var(--sd)) 70%, var(--sd) 100%);
+}
+.cs-tactic .cs-hazard { background: repeating-linear-gradient(-45deg, var(--sub) 0 1.5em, var(--sd) 1.5em 3em); }
+.cs-tactic .cs-rank { background: linear-gradient(180deg, #fff, var(--sl) 40%, var(--sub)); color: var(--sd); box-shadow: inset 0 0 0 .14em var(--sd); }
+.cs-tactic .cs-art { box-shadow: 0 0 0 .45em var(--sd), 0 0 0 .75em var(--sub), 0 .8em 1.6em rgba(0, 0, 0, .45); }
+.cs-tactic .cs-order { background: linear-gradient(180deg, #fff 0%, var(--sl) 100%); box-shadow: 0 0 0 .35em var(--sd), 0 0 0 .6em var(--sub), 0 .6em 1.2em rgba(0, 0, 0, .35); }
+.cs-tactic .cs-order::before { background: repeating-linear-gradient(-45deg, var(--sc) 0 1em, var(--sd) 1em 2em); }
+.cs-tactic .cs-order-tag { background: var(--sd); color: var(--sub); }
+.cs-tactic .cs-tacrule { background: linear-gradient(180deg, var(--sd), color-mix(in srgb, var(--sd) 60%, #000)); box-shadow: inset 0 0 0 .16em var(--sub), 0 .25em .5em rgba(0, 0, 0, .35); }
+.cs-tactic .cs-tacrule span { color: #fff; }
+.cs-tactic .cs-set { background: var(--sub); color: var(--sd); }
+.cs-tactic .cs-emblem--tac { color: var(--sub); }
+.cs-tactic .cs-caption span { color: var(--sd); }
+
+/* Three pills (Weakness · Resistance · Retreat) */
+.cs-pills--3 { gap: 1.3em; padding: 0 2.6em; }
+.cs-pills--3 .cs-pill { padding: 0 1.5em 0 1.9em; }
+.cs-pills--3 .cs-pill-l { font-size: 2.05em; letter-spacing: .07em; }
+.cs-pills--3 .cs-pill-v { gap: .6em; }
+.cs-pills--3 .cs-pill-v b { font-size: 4em; }
+.cs-pills--3 .cs-wk { width: 4.1em; height: 4.1em; }
+.cs-pills--3 .cs-wk .cs-i { width: 2.7em; height: 2.7em; }
+.cs-pills--3 .cs-pip--sm { width: 3.6em; height: 3.6em; }
+.cs-pills--3 .cs-pip--sm .cs-i { width: 2.6em; height: 2.6em; }
+.cs-pills--3 .cs-ret { gap: .35em; }
+.cs-pills--3 .cs-pill-v b.cs-free { font-size: 3em; letter-spacing: .08em; }
+.cs-card[data-f="DEV"] { --apex-glow: 0 0 0 .4em rgba(255, 70, 40, .28); }
 
 /* ── ui.css ── */
 /* CALLSIGN UI core — backdrop, screens, buttons, panels, modal, inspect, toasts. Tokens in tokens.css. */
@@ -1178,6 +1216,15 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
   .pk-flip, .pk-new, .pk-cap { transition-duration: .01s !important; transition-delay: 0s !important; }
   .pk-card { animation: none !important; }
 }
+/* bonus Supply strip after a pack is revealed */
+.pk-sup { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; margin: 46px auto 0; max-width: 680px; animation: pkSupIn .5s cubic-bezier(.2,.8,.2,1) both; }
+.pk-sup-l { font: 800 .78rem/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; color: #ffcf6b; }
+.pk-sup-c { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 5px; border-radius: 999px; background: linear-gradient(180deg, color-mix(in srgb, var(--fc) 40%, #0b1016), #0b1016); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fl) 55%, transparent); }
+.pk-sup-c i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--fc); color: #fff; }
+.pk-sup-c i svg { width: 15px; height: 15px; }
+.pk-sup-c b { font: 800 .9rem/1 var(--font-head); letter-spacing: .05em; text-transform: uppercase; color: #eef3f6; white-space: nowrap; }
+@keyframes pkSupIn { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pk-sup { animation: none; } }
 
 /* ── ui-decks.css ── */
 /* Deck selection additions + deck builder (prefix db-). */
@@ -1300,20 +1347,21 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
 .ol-input.ol-codebox { width: 100%; min-height: 4.6em; resize: vertical; font: 500 .72rem/1.35 var(--font-mono); letter-spacing: 0; text-transform: none; word-break: break-all; box-sizing: border-box; }
 </style>
 <div id="app"></div>
-<script>window.ART_RASTER = {"abyss":["window"],"activeprot":["window"],"archangel":["window"],"aurora":["window"],"backup":["window"],"bastion":["window"],"beacon":["window"],"behemoth":["window"],"bison":["window"],"bulldog":["window"],"bulwark":["window"],"camo":["window"],"ceramic":["window"],"citadel":["window"],"cobra":["window"],"dart":["window"],"deadzone":["window"],"depot":["window"],"designator":["window"],"eclipse":["window"],"falcon":["window"],"firemission":["window"],"firewall":["window"],"flares":["window"],"golem":["window"],"griffin":["window"],"hailstorm":["window"],"halberd":["window"],"halo":["window"],"hammer":["window"],"harbinger":["window"],"helios":["window"],"hydra":["window"],"ironclad":["window"],"ironside":["window"],"jetstream":["window"],"kestrel":["window"],"kingfisher":["window"],"lancer":["window"],"lynx":["window"],"maelstrom":["window"],"mako":["window"],"mastiff":["window"],"medevac":["window"],"mirage":["window"],"mirror":["window"],"moray":["window"],"mountainpass":["window"],"mule":["window"],"munitions":["window"],"myriad":["window"],"nautilus":["window"],"newplan":["window"],"nightjar":["window"],"nightops":["window"],"nightstalker":["window"],"nomad":["window"],"nova":["window"],"orca":["window"],"outrider":["window"],"paladin":["window"],"peregrine":["window"],"phoenix":["window"],"precision":["window"],"prism":["window"],"rampart":["window"],"ramrod":["window"],"razorback":["window"],"reconflight":["window"],"relay":["window"],"remora":["window"],"sabertooth":["window"],"sabotage":["window"],"sapper":["window"],"scorpion":["window"],"sentinel":["window"],"sentry":["window"],"seraph":["window"],"shadowhawk":["window"],"shield":["window"],"shroud":["window"],"skyfall":["window"],"skyhook":["window"],"spark":["window"],"spearhead":["window"],"starfall":["window"],"starhammer":["window"],"stormcrow":["window"],"strikeeagle":["window"],"surfrider":["window"],"tempest":["window"],"titan":["window"],"tortuga":["window"],"typhoon":["window"],"uplink":["full","window"],"vanquisher":["full","window"],"wolverine":["window"],"wyvern":["window"],"aegis":["window"],"airstrike":["window"],"argus":["window"],"armorkit":["window"],"atlas":["window"],"badger":["window"],"banshee":["window"],"barracuda":["window"],"basilisk":["window"],"breacher":["window"],"cipher":["window"],"colossus":["window"],"comet":["window"],"corsair":["window"],"cyberatk":["window"],"desertstorm":["window"],"emp":["window"],"fieldmedic":["window"],"ghost":["window"],"gnat":["window"],"gunslinger":["window"],"hellion":["window"],"hellstorm":["window"],"highground":["window"],"hive":["window"],"hornet":["window"],"hunter":["window"],"intel":["window"],"juggernaut":["full","window"],"kraken":["window"],"lattice":["window"],"leviathan":["window"],"locust":["window"],"longshot":["window"],"marauder":["window"],"mobility":["window"],"nexus":["full","window"],"openocean":["window"],"orbital":["window"],"orders":["window"],"osprey":["window"],"overseer":["window"],"phantom":["window"],"ragnarok":["full","window"],"rainmaker":["window"],"reaper":["window"],"reinforce":["window"],"revenant":["window"],"rhino":["window"],"riptide":["window"],"rook":["window"],"salvage":["window"],"sawtooth":["window"],"shade":["window"],"smoke":["window"],"spectre":["window"],"sup-AIR":["window"],"sup-ARM":["window"],"sup-CYB":["window"],"sup-INF":["window"],"sup-NAV":["window"],"sup-SOF":["window"],"sup-SPC":["window"],"supply":["window"],"supplydrop":["window"],"talon":["window"],"targetpod":["window"],"thumper":["window"],"thunderclap":["window"],"trident":["window"],"tungsten":["full","window"],"urbanruins":["window"],"valkyrie":["full","window"],"vanguard":["window"],"viper":["window"],"warden":["window"],"warthog":["window"],"watcher":["window"],"watchtower":["window"],"wraith":["window"],"zenith":["window"]}; window.ART_EXT = 'jpg'; window.ART_VER = '25141a96';
+<script>window.ART_RASTER = {"abyss":["window"],"activeprot":["window"],"archangel":["window"],"aurora":["window"],"backup":["window"],"bastion":["window"],"beacon":["window"],"behemoth":["window"],"bison":["window"],"blackbird":["window"],"blackout":["window"],"bulldog":["window"],"bulwark":["window"],"camo":["window"],"cataclysm":["window"],"ceramic":["window"],"citadel":["window"],"cobra":["window"],"dart":["window"],"deadzone":["window"],"demolisher":["window"],"depot":["window"],"designator":["window"],"doomsday":["full","window"],"eclipse":["window"],"falcon":["window"],"fallout":["window"],"firemission":["window"],"firewall":["window"],"flares":["window"],"golem":["window"],"griffin":["window"],"hailstorm":["window"],"halberd":["window"],"halo":["window"],"hammer":["window"],"harbinger":["window"],"helios":["window"],"heliosup":["window"],"hydra":["window"],"hyperion":["window"],"ironclad":["window"],"ironside":["window"],"jetstream":["window"],"juggernaut":["full","window"],"kestrel":["window"],"kingfisher":["window"],"lancer":["window"],"lynx":["window"],"maelstrom":["window"],"mako":["window"],"mastiff":["window"],"medevac":["window"],"meltdown":["window"],"mirage":["window"],"mirror":["window"],"moray":["window"],"mountainpass":["window"],"mule":["window"],"munitions":["window"],"myriad":["window"],"nautilus":["window"],"newplan":["window"],"nightjar":["window"],"nightops":["window"],"nightstalker":["window"],"nomad":["window"],"nova":["window"],"orca":["window"],"outrider":["window"],"paladin":["window"],"peregrine":["window"],"phoenix":["window"],"poltergeist":["window"],"precision":["window"],"prism":["window"],"rampart":["window"],"ramrod":["window"],"razorback":["window"],"reconflight":["window"],"relay":["window"],"remora":["window"],"sabertooth":["window"],"sabotage":["window"],"sapper":["window"],"scorcher":["window"],"scorpion":["window"],"sentinel":["window"],"sentry":["window"],"seraph":["window"],"shadowhawk":["window"],"shield":["window"],"shockwave":["window"],"shroud":["window"],"skybreaker":["window"],"skyfall":["window"],"skyhook":["window"],"spark":["window"],"spearhead":["window"],"starfall":["window"],"starhammer":["window"],"stormcrow":["window"],"strikeeagle":["window"],"sup-DEV":["window"],"surfrider":["window"],"tempest":["window"],"titan":["window"],"tortuga":["window"],"tsunami":["window"],"typhoon":["window"],"uplink":["full","window"],"vanquisher":["full","window"],"warhead":["window"],"wolverine":["window"],"wyvern":["window"],"aegis":["window"],"airstrike":["window"],"argus":["window"],"armorkit":["window"],"atlas":["window"],"badger":["window"],"banshee":["window"],"barracuda":["window"],"basilisk":["window"],"breacher":["window"],"cipher":["window"],"colossus":["window"],"comet":["window"],"corsair":["window"],"cyberatk":["window"],"desertstorm":["window"],"emp":["window"],"fieldmedic":["window"],"ghost":["window"],"gnat":["window"],"gunslinger":["window"],"hellion":["window"],"hellstorm":["window"],"highground":["window"],"hive":["window"],"hornet":["window"],"hunter":["window"],"intel":["window"],"kraken":["window"],"lattice":["window"],"leviathan":["window"],"locust":["window"],"longshot":["window"],"marauder":["window"],"mobility":["window"],"nexus":["full","window"],"openocean":["window"],"orbital":["window"],"orders":["window"],"osprey":["window"],"overseer":["window"],"phantom":["window"],"ragnarok":["full","window"],"rainmaker":["window"],"reaper":["window"],"reinforce":["window"],"revenant":["window"],"rhino":["window"],"riptide":["window"],"rook":["window"],"salvage":["window"],"sawtooth":["window"],"shade":["window"],"smoke":["window"],"spectre":["window"],"sup-AIR":["window"],"sup-ARM":["window"],"sup-CYB":["window"],"sup-INF":["window"],"sup-NAV":["window"],"sup-SOF":["window"],"sup-SPC":["window"],"supply":["window"],"supplydrop":["window"],"talon":["window"],"targetpod":["window"],"thumper":["window"],"thunderclap":["window"],"trident":["window"],"tungsten":["full","window"],"urbanruins":["window"],"valkyrie":["full","window"],"vanguard":["window"],"viper":["window"],"warden":["window"],"warthog":["window"],"watcher":["window"],"watchtower":["window"],"wraith":["window"],"zenith":["window"]}; window.ART_EXT = 'jpg'; window.ART_VER = 'b9467a81';
 /* ── data.js ── */
 /* CALLSIGN — card data. Single source of truth for factions, cards, decks.
    Loaded first; everything else reads window.CALLSIGN. */
 (function () {
   const FACTIONS = {
-    INF: { key: 'INF', name: 'Infantry', color: '#5d7a2e', light: '#b5d06a', dark: '#24330f', ink: '#f2f7df', weakTo: 'ARM', beats: 'CYB' },
-    ARM: { key: 'ARM', name: 'Armor',    color: '#c2601f', light: '#ffab63', dark: '#4d1f06', ink: '#fff1e4', weakTo: 'AIR', beats: 'INF' },
-    AIR: { key: 'AIR', name: 'Air',      color: '#2a82d4', light: '#93d2ff', dark: '#0b3363', ink: '#eaf6ff', weakTo: 'NAV', beats: 'ARM' },
-    NAV: { key: 'NAV', name: 'Naval',    color: '#11808a', light: '#62e0dc', dark: '#04353b', ink: '#e4fbfa', weakTo: 'SOF', beats: 'AIR' },
-    SOF: { key: 'SOF', name: 'Spec Ops', color: '#a81e30', light: '#ff6b74', dark: '#190509', ink: '#ffe9eb', weakTo: 'SPC', beats: 'NAV' },
-    CYB: { key: 'CYB', name: 'Cyber',    color: '#7337d6', light: '#cfa8ff', dark: '#220b4a', ink: '#f3eaff', weakTo: 'INF', beats: 'SPC' },
-    SPC: { key: 'SPC', name: 'Space',    color: '#34406e', light: '#c3ceff', dark: '#0a0e1f', ink: '#eef1ff', weakTo: 'CYB', beats: 'SOF' },
+    INF: { key: 'INF', name: 'Infantry', color: '#5d7a2e', light: '#b5d06a', dark: '#24330f', ink: '#f2f7df', weakTo: 'ARM', beats: 'CYB', resist: 'SPC' },
+    ARM: { key: 'ARM', name: 'Armor',    color: '#c2601f', light: '#ffab63', dark: '#4d1f06', ink: '#fff1e4', weakTo: 'AIR', beats: 'INF', resist: 'INF' },
+    AIR: { key: 'AIR', name: 'Air',      color: '#2a82d4', light: '#93d2ff', dark: '#0b3363', ink: '#eaf6ff', weakTo: 'NAV', beats: 'ARM', resist: 'INF' },
+    NAV: { key: 'NAV', name: 'Naval',    color: '#11808a', light: '#62e0dc', dark: '#04353b', ink: '#e4fbfa', weakTo: 'SOF', beats: 'AIR', resist: 'ARM' },
+    SOF: { key: 'SOF', name: 'Spec Ops', color: '#a81e30', light: '#ff6b74', dark: '#190509', ink: '#ffe9eb', weakTo: 'SPC', beats: 'NAV', resist: 'INF' },
+    CYB: { key: 'CYB', name: 'Cyber',    color: '#7337d6', light: '#cfa8ff', dark: '#220b4a', ink: '#f3eaff', weakTo: 'INF', beats: 'SPC', resist: 'SPC' },
+    SPC: { key: 'SPC', name: 'Space',    color: '#34406e', light: '#c3ceff', dark: '#0a0e1f', ink: '#eef1ff', weakTo: 'CYB', beats: 'SOF', resist: 'ARM' },
     XP:  { key: 'XP',  name: 'Apex',     color: '#a07a16', light: '#ffd866', dark: '#2a1e04', ink: '#fff8e1', weakTo: 'XP', beats: 'XP', rare: true, noSupply: true },
+    DEV: { key: 'DEV', name: 'Devastation', color: '#c8161d', light: '#ff6b4f', dark: '#2a0303', ink: '#fff0ea', weakTo: null, beats: null, rare: true, pure: true },
     TAC: { key: 'TAC', name: 'Tactic',   color: '#8a8f98', light: '#e3e6ea', dark: '#2a2d33', ink: '#ffffff', weakTo: null, beats: null },
   };
 
@@ -1326,6 +1374,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
     SOF: 'M15.9 2.2l1.9 1.9-6.6 9.5-1.6-1.6zM8.8 12.6l2.6 2.6-1.3 1.3 1 1-1.5 1.5-1-1-3.4 3.4c-.5.5-1.4.5-1.9 0s-.5-1.4 0-1.9l3.4-3.4-1-1L7.2 13l1 1zM18.3 4.6l1.1 1.1-1.5 6.2-3.1-3.1z',
     CYB: 'M8.4 4.4V2.2h1.8v2.2h3.6V2.2h1.8v2.2h1.2c1.3 0 2.4 1.1 2.4 2.4v1.2h2.2v1.8h-2.2v3.6h2.2v1.8h-2.2v1.2c0 1.3-1.1 2.4-2.4 2.4h-1.2v2.2h-1.8v-2.2h-3.6v2.2H8.4v-2.2H7.2c-1.3 0-2.4-1.1-2.4-2.4v-1.2H2.6v-1.8h2.2v-3.6H2.6V8h2.2V6.8c0-1.3 1.1-2.4 2.4-2.4zm.6 4.6v6h6V9zm1.8 1.8h2.4v2.4h-2.4z',
     SPC: 'M12 1.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm-.7 3.6h1.4v2.6h-1.4zM9 7.8h6v8.4H9zm-7.4 1.4h5.6v5.6H1.6zm1.2 1.1v3.4h3.2v-3.4zm14 -1.1h5.6v5.6h-5.6zm1.2 1.1v3.4h3.2v-3.4zM7.2 11.4H9v1.2H7.2zm7.8 0h1.8v1.2H15zM10 17.2h4l1 3.4H9z',
+    DEV: 'M8.60 12.00L2.00 12.00A10 10 0 0 1 7.00 3.34L10.30 9.06A3.4 3.4 0 0 0 8.60 12.00zM13.70 9.06L17.00 3.34A10 10 0 0 1 22.00 12.00L15.40 12.00A3.4 3.4 0 0 0 13.70 9.06zM13.70 14.94L17.00 20.66A10 10 0 0 1 7.00 20.66L10.30 14.94A3.4 3.4 0 0 0 13.70 14.94zM12 9.6a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z',
     TAC: 'M12 2.4l2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8z',
     SUPPLY: 'M9.6 3.2h4.8l.9 2.4v14c0 .7-.5 1.2-1.2 1.2H9.9c-.7 0-1.2-.5-1.2-1.2v-14zm.7 4.2v1.2h3.4V7.4zm0 9.4v1.2h3.4v-1.2zM9.9 1.6h4.2l-.4 1.1h-3.4z',
     OBJECTIVE: 'M5.4 2.2h1.8v1.1l11.2 3.6c.6.2.6 1 0 1.2L7.2 11.7v10.1H5.4z',
@@ -1784,6 +1833,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
     { id: 'sup-SPC', no: 67, name: 'Launch Window', cls: 'Supply', faction: 'SPC', rarity: 'C', kind: 'supply',
       text: 'Rockets, satellites, fuel.', flavor: 'Basic SPC Supply. Attach one Supply card from your hand to one of your units each turn.',
       art: 'A rocket on the launch pad at night venting vapour, floodlit, stars above.' },
+    {"id":"sup-DEV","no":180,"name":"Fissile Core","cls":"Supply","faction":"DEV","rarity":"U","kind":"supply","text":"Enriched cores, warheads, reactor fuel.","flavor":"Devastation Supply. Devastation units need only this Supply — and only this Supply works for them.","art":"Glowing reactor fuel core in a shielded hazard container under red warning lights."},
 
     // ───────────── ADVANCED UNITS (play on top of the named Basic unit in play) ─────────────
     { id: 'vanguard', no: 68, name: 'Vanguard', cls: 'Veteran Assault Platoon', faction: 'INF', rarity: 'U', hp: 110, retreat: 1, stage: 'advanced', from: 'rook',
@@ -2061,6 +2111,22 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
     {"id":"mountainpass","no":176,"name":"Mountain Pass","cls":"Tactic","faction":"TAC","rarity":"U","kind":"tactic","sub":"battlefield","field":{"k":"guardFaction","f":["ARM","INF"],"n":10},"text":"Armor and Infantry units take 10 less damage from attacks (both players).","flavor":"Narrow roads, high ground, slow going.","art":"Snowy mountain pass with a winding road, a convoy of vehicles crawling up switchbacks, clouds below the peaks."},
     {"id":"jetstream","no":177,"name":"Jet Stream","cls":"Tactic","faction":"TAC","rarity":"U","kind":"tactic","sub":"battlefield","field":{"k":"boostFaction","f":["AIR"],"n":20},"text":"Air units’ attacks do 20 more damage to the opponent’s Active unit (both players).","flavor":"A tailwind at forty thousand feet.","art":"Formation of jets high above a sea of clouds with long contrails curving in the jet stream at sunrise."},
     {"id":"deadzone","no":178,"name":"Dead Zone","cls":"Tactic","faction":"TAC","rarity":"U","kind":"tactic","sub":"battlefield","field":{"k":"boostFaction","f":["CYB"],"n":20},"text":"Cyber units’ attacks do 20 more damage to the opponent’s Active unit (both players).","flavor":"No signal. Not for them, anyway.","art":"Dark city skyline at night with every light out except a glowing cyber command node, digital interference in the air."},
+    // ───── DEVASTATION + SKYBREAKER ─────
+    {"id":"skybreaker","no":179,"name":"Skybreaker","cls":"Mobile SAM Launcher","faction":"XP","rarity":"R","hp":80,"retreat":4,"mix":["SOF","CYB"],"spec":"4 MISSILE CANISTERS · PHASED-ARRAY RADAR · 150 km","ability":{"name":"Air Defense Umbrella","k":"airShield","f":"AIR","n":20,"text":"Your units take 20 less damage from attacks by Air units."},"attacks":[{"name":"Radar Lock","cost":1,"dmg":20,"mix":["CYB"],"target":"any","fx":[{"t":"bonusVsFaction","f":"AIR","n":40}],"text":"This attack does 20 damage to 1 of your opponent’s units. Against an Air unit, it does 40 more damage."},{"name":"SAM Salvo","cost":3,"dmg":70,"mix":["SOF","CYB"],"fx":[{"t":"bonusVsFaction","f":"AIR","n":80}],"text":"Against an Air unit, this attack does 80 more damage."}],"flavor":"Nothing flies over this valley today.","art":"Eight-wheeled surface-to-air missile launcher truck with four raised missile canisters and a phased-array radar truck beside it, one missile launching in a column of smoke at dusk."},
+    {"id":"meltdown","no":181,"name":"Meltdown","cls":"Nuclear-Powered Tank","faction":"DEV","rarity":"R","hp":130,"retreat":3,"spec":"CREW 3 · COMPACT REACTOR · 140 mm GUN","attacks":[{"name":"Hot Shell","cost":2,"dmg":50,"fx":[{"t":"irradiate","n":20}],"text":"At the start of your opponent’s next turn, the defending unit takes 20 radiation damage."},{"name":"Reactor Surge","cost":3,"dmg":120,"fx":[{"t":"recoil","n":20}],"text":"This unit also does 20 damage to itself."}],"flavor":"It never stops for fuel. It never stops.","art":"Massive nuclear-powered tank with glowing reactor vents rolling through a burning wasteland."},
+    {"id":"fallout","no":182,"name":"Fallout","cls":"Atomic Siege Tank","faction":"DEV","rarity":"E","hp":210,"retreat":4,"stage":"advanced","from":"meltdown","spec":"CREW 4 · TWIN REACTORS · 180 mm SIEGE GUN","ability":{"name":"Lead-Lined Hull","k":"armor","n":20,"text":"This unit takes 20 less damage from attacks."},"attacks":[{"name":"Hot Shell Barrage","cost":2,"dmg":70,"fx":[{"t":"irradiate","n":30}],"text":"At the start of your opponent’s next turn, the defending unit takes 30 radiation damage."},{"name":"Critical Mass","cost":4,"dmg":210,"fx":[{"t":"discardSelf","n":2}],"text":"Discard 2 Supply from this unit."}],"flavor":"Where it has been, nothing grows for a hundred years.","art":"Enormous atomic siege tank firing a huge gun through red-lit radioactive haze."},
+    {"id":"scorcher","no":183,"name":"Scorcher","cls":"Microwave Cannon","faction":"DEV","rarity":"R","hp":110,"retreat":2,"spec":"GYROTRON · 2 MW BEAM · TRUCK-MOUNTED","attacks":[{"name":"Fry Circuits","cost":1,"dmg":20,"fx":[{"t":"jam"}],"text":"During your opponent’s next turn, the defending unit’s attacks cost 1 more Supply."},{"name":"Maser Sweep","cost":3,"dmg":80,"fx":[{"t":"splash","n":20}],"text":"This attack also does 20 damage to each of your opponent’s Reserve units."}],"flavor":"You can’t see the beam. You feel it.","art":"Truck-mounted microwave cannon with a large dish antenna sweeping an invisible beam, heat shimmer and sparking vehicles."},
+    {"id":"warhead","no":184,"name":"Warhead","cls":"Tactical Nuclear Launcher","faction":"DEV","rarity":"R","hp":100,"retreat":2,"spec":"TRANSPORTER-ERECTOR · 1 MISSILE · 500 km","attacks":[{"name":"Arm the Warhead","cost":1,"dmg":10,"fx":[{"t":"draw","n":1}],"text":"Draw a card."},{"name":"Tactical Strike","cost":3,"dmg":90,"fx":[{"t":"irradiate","n":20}],"text":"At the start of your opponent’s next turn, the defending unit takes 20 radiation damage."}],"flavor":"One missile. One decision.","art":"Wheeled missile launcher raising a single large missile at night under red floodlights."},
+    {"id":"doomsday","no":185,"name":"Doomsday","cls":"Strategic Nuclear Missile","faction":"DEV","rarity":"L","hp":240,"retreat":4,"stage":"advanced","from":"warhead","spec":"ICBM · 12,000 km · MULTIPLE WARHEADS","attacks":[{"name":"Launch Warning","cost":2,"dmg":60,"fx":[{"t":"suppress"}],"text":"During your opponent’s next turn, the defending unit can’t attack or retreat."},{"name":"Doomsday Strike","cost":5,"dmg":250,"fx":[{"t":"splash","n":40},{"t":"discardSelf","n":5}],"text":"This attack also does 40 damage to each of your opponent’s Reserve units. Discard 5 Supply from this unit."}],"flavor":"The war ends today. One way or another.","art":"Huge intercontinental missile launching from a silo in a pillar of fire, mushroom cloud on the far horizon."},
+    {"id":"heliosup","no":186,"name":"HELIOS Uplink","cls":"Orbital Laser Uplink","faction":"DEV","rarity":"E","hp":170,"retreat":3,"spec":"GROUND UPLINK · ORBITAL MIRROR · 5 MW LASER","attacks":[{"name":"Target Paint","cost":2,"dmg":40,"target":"any","fx":[{"t":"mark","n":30}],"text":"This attack does 40 damage to 1 of your opponent’s units. During your next turn, your attacks do 30 more damage to that unit."},{"name":"Sunfire Beam","cost":4,"dmg":170,"fx":[{"t":"discardSelf","n":2}],"text":"Discard 2 Supply from this unit."}],"flavor":"Ground station sends the light up. Orbit sends it back down.","art":"Ground laser station firing a red beam into the night sky to an orbital relay that strikes the battlefield."},
+    {"id":"blackbird","no":187,"name":"Blackbird","cls":"Supersonic Fighter","faction":"DEV","rarity":"R","hp":100,"retreat":0,"spec":"MACH 3.3 · 85,000 ft · TITANIUM SKIN","attacks":[{"name":"Supersonic Pass","cost":1,"dmg":30,"target":"any","text":"This attack does 30 damage to 1 of your opponent’s units."},{"name":"Afterburner Strike","cost":3,"dmg":100}],"flavor":"If they fire a missile at it, it simply flies faster.","art":"Long black supersonic jet with twin engines blazing, at the edge of space."},
+    {"id":"hyperion","no":188,"name":"Hyperion","cls":"Hypersonic Strike Fighter","faction":"DEV","rarity":"E","hp":170,"retreat":1,"stage":"advanced","from":"blackbird","spec":"MACH 7 · SCRAMJET · GLIDE MISSILES","attacks":[{"name":"Scramjet Pass","cost":2,"dmg":70,"target":"any","text":"This attack does 70 damage to 1 of your opponent’s units."},{"name":"Mach 7 Strike","cost":4,"dmg":190,"fx":[{"t":"discardSelf","n":1}],"text":"Discard 1 Supply from this unit."}],"flavor":"By the time you hear it, it has already left.","art":"Black hypersonic jet with glowing heated edges streaking over the clouds."},
+    {"id":"poltergeist","no":189,"name":"Poltergeist","cls":"Ghost Submarine","faction":"DEV","rarity":"R","hp":130,"retreat":2,"spec":"NUCLEAR · ANECHOIC HULL · 16 TUBES","ability":{"name":"Silent Running","k":"stealthReserve","text":"While this unit is in your Reserve, it can’t be damaged."},"attacks":[{"name":"Silent Torpedo","cost":2,"dmg":60},{"name":"Ballistic Launch","cost":4,"dmg":150,"fx":[{"t":"splash","n":20},{"t":"discardSelf","n":1}],"text":"This attack also does 20 damage to each of your opponent’s Reserve units. Discard 1 Supply from this unit."}],"flavor":"Somewhere out there. Always.","art":"Huge black nuclear submarine gliding through dark water, barely visible."},
+    {"id":"tsunami","no":190,"name":"Tsunami","cls":"Nuclear Torpedo Submarine","faction":"DEV","rarity":"E","hp":220,"retreat":3,"stage":"advanced","from":"poltergeist","spec":"NUCLEAR · DOOMSDAY TORPEDO · 1,000 m DEPTH","attacks":[{"name":"Deep Strike","cost":2,"dmg":70,"fx":[{"t":"bonusIfDamaged","n":20}],"text":"If the defending unit already has damage on it, this attack does 20 more damage."},{"name":"Tidal Warhead","cost":4,"dmg":200,"fx":[{"t":"splash","n":30},{"t":"discardSelf","n":2}],"text":"This attack also does 30 damage to each of your opponent’s Reserve units. Discard 2 Supply from this unit."}],"flavor":"It doesn’t sink ships. It moves the sea.","art":"Giant submarine releasing a glowing nuclear torpedo, a massive wave rising on the surface above."},
+    {"id":"blackout","no":191,"name":"Blackout","cls":"Radar Jammer","faction":"DEV","rarity":"R","hp":90,"retreat":1,"spec":"WIDEBAND JAMMER · 400 km · TRUCK-MOUNTED","ability":{"name":"Jamming Field","k":"jamField","text":"Your opponent’s Active unit’s attacks cost 1 more Supply."},"attacks":[{"name":"White Noise","cost":2,"dmg":30,"fx":[{"t":"discardDef","n":1}],"text":"Discard 1 Supply from the defending unit."}],"flavor":"Their screens go white. Then they go dark.","art":"Jamming truck with tall antenna masts in a dark field, red interference distorting the air."},
+    {"id":"demolisher","no":192,"name":"Demolisher","cls":"Heavy Assault Squad","faction":"DEV","rarity":"R","hp":120,"retreat":2,"spec":"SQUAD 6 · BLAST ARMOR · THERMOBARIC LAUNCHERS","ability":{"name":"Blast Plate","k":"armor","n":10,"text":"This unit takes 10 less damage from attacks."},"attacks":[{"name":"Breaching Charge","cost":2,"dmg":50,"fx":[{"t":"bonusIfDamaged","n":20}],"text":"If the defending unit already has damage on it, this attack does 20 more damage."},{"name":"Thermobaric Assault","cost":3,"dmg":100}],"flavor":"They don’t knock. They remove the wall.","art":"Heavily armored assault squad advancing through fire and smoke in a ruined street."},
+    {"id":"shockwave","no":193,"name":"Shockwave","cls":"EMP Warhead Launcher","faction":"DEV","rarity":"R","hp":110,"retreat":2,"spec":"HIGH-ALTITUDE BURST · 300 km RADIUS","attacks":[{"name":"High-Altitude Burst","cost":2,"dmg":30,"fx":[{"t":"discardDef","n":1},{"t":"splash","n":10}],"text":"Discard 1 Supply from the defending unit. This attack also does 10 damage to each of your opponent’s Reserve units."},{"name":"Pulse Storm","cost":4,"dmg":120,"fx":[{"t":"jam"}],"text":"During your opponent’s next turn, the defending unit’s attacks cost 1 more Supply."}],"flavor":"One flash in the sky. Every light goes out.","art":"Missile launcher under a sky lit by a high-altitude EMP flash with aurora-like ripples."},
+    {"id":"cataclysm","no":194,"name":"Cataclysm","cls":"Strategic Nuclear Bomber","faction":"DEV","rarity":"E","hp":180,"retreat":3,"spec":"FLYING WING · INTERCONTINENTAL · STAND-OFF MISSILES","attacks":[{"name":"Stand-Off Missile","cost":2,"dmg":60,"target":"any","text":"This attack does 60 damage to 1 of your opponent’s units."},{"name":"Firestorm","cost":4,"dmg":160,"fx":[{"t":"splash","n":20},{"t":"irradiate","n":20}],"text":"This attack also does 20 damage to each of your opponent’s Reserve units. At the start of your opponent’s next turn, the defending unit takes 20 radiation damage."}],"flavor":"It takes off on one continent and ends the war on another.","art":"Huge dark flying-wing bomber over a red sunset, bomb bay open."},
   ];
 
   /* Physical Supply card (print-and-play): take one from your Supply pile each turn and tuck it under a unit. */
@@ -2103,7 +2169,7 @@ h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
         precision: 1, depot: 1, designator: 1, activeprot: 1, firemission: 1, newplan: 1, reconflight: 1, ceramic: 1, camo: 1, medevac: 1, 'sup-SPC': 9, 'sup-ARM': 7 } },
   ];
 
-  window.CALLSIGN = { FACTIONS, ICONS, RARITY, CARDS, byId, DECKS, SUPPLY_CARD, SET: { code: 'OP1', name: 'Operation Firstlight', total: CARDS.length } };
+  window.CALLSIGN = { RESIST: 20, FACTIONS, ICONS, RARITY, CARDS, byId, DECKS, SUPPLY_CARD, SET: { code: 'OP1', name: 'Operation Firstlight', total: CARDS.length } };
 })();
 
 ;
@@ -14345,6 +14411,8 @@ try {
   const isElite = (id) => { const c = card(id); return c && (c.rarity === 'E' || c.rarity === 'L'); };
   const prizeOf = (id) => { const c = card(id); return c && c.rarity === 'L' ? 3 : c && c.rarity === 'E' ? 2 : 1; };
   const typedOf = (cost) => Math.ceil(cost / 2);
+  /** Own-branch Supply an attack of this cost needs for this card (Devastation is pure: every Supply must be Devastation). */
+  const typedFor = (id, cost) => (D.FACTIONS[card(id).faction].pure ? cost : typedOf(cost));
 
   // ── deterministic RNG stored in state (mulberry32) ───────────────
   function rand(S) { S.rs = (S.rs + 0x6d2b79f5) | 0; let t = S.rs; t = Math.imul(t ^ (t >>> 15), 1 | t); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
@@ -14402,8 +14470,11 @@ try {
   function attackCost(S, u, idx) {
     const a = card(u.id).attacks[idx];
     const mix = a.mix || card(u.id).mix || null;
-    let total = a.cost, typed = mix ? Math.min(a.cost, Math.max(typedOf(a.cost), mix.length)) : typedOf(a.cost);
+    let total = a.cost, typed = mix ? Math.min(a.cost, Math.max(typedOf(a.cost), mix.length)) : typedFor(u.id, a.cost);
     if (now(u.status.jam, S)) total += 1;
+    const sdo = S.sides[u.owner === 'p' ? 'e' : 'p'];
+    if (S.sides[u.owner].active && S.sides[u.owner].active.uid === u.uid && unitsOf(sdo).some((x) => hasAbility(x, 'jamField'))) total += 1;
+    if (D.FACTIONS[card(u.id).faction].pure) typed = total;
     const sd = S.sides[u.owner];
     if (hasAbility(u, 'overclock') && sd.active && sd.active.uid === u.uid && total > 0) { if (total > typed) total -= 1; else { total -= 1; typed -= 1; } }
     return { total: Math.max(0, total), typed: Math.max(0, Math.min(typed, total)), type: card(u.id).faction, mix, own: typesOf(u) };
@@ -14511,7 +14582,7 @@ try {
     if (!isActive && unitsOf(op).some((x) => hasAbility(x, 'guardReserve'))) return { n: 0, blocked: 'Area Defense' };
     let n = a.dmg, weak = false;
     for (const fx of a.fx || []) {
-      if (fx.t === 'bonusVsFaction' && tc.faction === fx.f) n += fx.n;
+      if (fx.t === 'bonusVsFaction' && (tc.faction === fx.f || typesOfId(target.id).includes(fx.f))) n += fx.n;
       if (fx.t === 'bonusIfDamaged' && target.hp < target.maxHp) n += fx.n;
     }
     if (now(target.status.marked, S)) n += target.status.marked.n;
@@ -14519,11 +14590,14 @@ try {
     if (isActive && hasGear(u, 'boost')) n += gearOf(u).n;
     if (isActive && F && F.k === 'boostFaction' && F.f.some((f) => typesOfId(u.id).includes(f) || ac.faction === f)) n += F.n;
     if (isActive && D.FACTIONS[tc.faction].weakTo === ac.faction) { n += 20; weak = true; }
+    let resist = false;
+    if (isActive && D.FACTIONS[tc.faction].resist && D.FACTIONS[tc.faction].resist === ac.faction) { n -= (D.RESIST ?? 20); resist = true; }
+    { const sh = unitsOf(op).map((x) => ability(x)).filter((ab) => ab && ab.k === 'airShield' && typesOfId(u.id).includes(ab.f)); if (sh.length) n -= Math.max(...sh.map((ab) => ab.n)); }
     if (hasAbility(target, 'armor')) n -= ability(target).n;
     if (hasGear(target, 'armor')) n -= gearOf(target).n;
     if (F && F.k === 'guardFaction' && F.f.some((f) => typesOfId(target.id).includes(f) || tc.faction === f)) n -= F.n;
     if (isActive && now(target.status.smoke, S)) n -= target.status.smoke.n;
-    return { n: Math.max(0, n), weak };
+    return { n: Math.max(0, n), weak, resist };
   }
   function splashCalc(S, side, target, base) {
     const op = S.sides[other(side)], F = field(S);
@@ -14538,7 +14612,7 @@ try {
   function hit(S, ev, side, target, res, kind) {
     const n = res.n; target.hp -= n;
     S.sides[side].stats.dealt += n; S.sides[side].stats.biggest = Math.max(S.sides[side].stats.biggest, n);
-    ev.push({ t: 'damage', uid: target.uid, n, weak: !!res.weak, blocked: res.blocked || null, kind, hp: Math.max(0, target.hp) });
+    ev.push({ t: 'damage', uid: target.uid, n, weak: !!res.weak, resist: !!res.resist, blocked: res.blocked || null, kind, hp: Math.max(0, target.hp) });
   }
   /** Remove n Supply cards from a unit into its owner's discard pile. mode 'spare' keeps own-branch Supply as long as possible,
       'hurt' removes own-branch Supply first (what an opponent would pick). */
@@ -14589,6 +14663,14 @@ try {
     drawCard(S, side, ev, true); if (S.winner) return ev;
     if (S.turn === 2) drawCard(S, side, ev); // going-second compensation
     const foe = S.sides[other(side)];
+    for (const u of unitsOf(sd)) {
+      if (!now(u.status.rad, S) || S.winner) continue;
+      const n = u.status.rad.n; delete u.status.rad;
+      ev.push({ t: 'ability', side: other(side), uid: u.uid, name: 'Radiation', target: u.uid });
+      hit(S, ev, other(side), u, { n }, 'radiation');
+      resolveKOs(S, ev, other(side));
+    }
+    if (S.winner) return ev;
     for (const r of sd.reserve) {
       if (!hasAbility(r, 'reserveBarrage') || !foe.active || S.winner) continue;
       ev.push({ t: 'ability', side, uid: r.uid, name: ability(r).name, target: foe.active.uid });
@@ -14696,7 +14778,7 @@ try {
   function neededTypes(S, side) {
     const out = [];
     for (const u of unitsOf(S.sides[side])) {
-      const c = card(u.id), maxCost = Math.max(...c.attacks.map((a) => a.cost)), need = Math.max(0, typedOf(maxCost) - ownCount(u));
+      const c = card(u.id), maxCost = Math.max(...c.attacks.map((a) => a.cost)), need = Math.max(0, typedFor(u.id, maxCost) - ownCount(u));
       for (let k = 0; k < need; k++) out.push(wantType(u));
     }
     for (const h of S.sides[side].hand) if (isUnitCard(h.id)) out.push(typesOfId(h.id)[0]);
@@ -14728,6 +14810,7 @@ try {
       case 'recoil': u.hp -= fx.n; ev.push({ t: 'damage', uid: u.uid, n: fx.n, kind: 'recoil', hp: Math.max(0, u.hp) }); break;
       case 'selfDestruct': ev.push({ t: 'damage', uid: u.uid, n: u.hp, kind: 'self', hp: 0 }); u.hp = 0; break;
       case 'mark': if (target.hp > 0) { target.status.marked = { turn: S.turn + 2, n: fx.n }; ev.push({ t: 'status', uid: target.uid, k: 'marked', n: fx.n }); } break;
+      case 'irradiate': if (target.hp > 0) { target.status.rad = { turn: S.turn + 1, n: fx.n }; ev.push({ t: 'status', uid: target.uid, k: 'irradiated', n: fx.n }); } break;
       case 'jam': if (target.hp > 0) { target.status.jam = { turn: S.turn + 1 }; ev.push({ t: 'status', uid: target.uid, k: 'jammed' }); } break;
       case 'healSelf': { const n = Math.min(fx.n, u.maxHp - u.hp); u.hp += n; ev.push({ t: 'heal', uid: u.uid, n, hp: u.hp }); break; }
     }
@@ -14798,7 +14881,7 @@ try {
     const b0 = bestAttackNow(S, side, u), b1 = bestAttackNow(S, side, u, t);
     let v = 0;
     if (b1 && (!b0 || b1.n > b0.n)) v += 40 + (b1.n - (b0 ? b0.n : 0)) * 0.6 + (isAct ? 25 : 0);
-    const maxCost = Math.max(...c.attacks.map((a) => a.cost)), need = typedOf(maxCost) - ownCount(u);
+    const maxCost = Math.max(...c.attacks.map((a) => a.cost)), need = typedFor(u.id, maxCost) - ownCount(u);
     if (typesOf(u).includes(t) && need > 0) v += (t === wantType(u) ? 20 : 14); else if (u.sup.length < maxCost) v += 8; else v -= 10;
     if (isAct) v += 6; if (isElite(u.id)) v += 6;
     return v;
@@ -15141,7 +15224,7 @@ try {
       const t = Math.min(cost, Math.max(Math.ceil(cost / 2), f.need.length));
       return Array.from({ length: t }, (_, k) => (k < f.need.length ? typedPip(f.need[k], cls) : eitherPip(f.own, cls))).join('') + pips(cost - t, cls);
     }
-    const t = Math.ceil(cost / 2);
+    const t = FACTIONS[f] && FACTIONS[f].pure ? cost : Math.ceil(cost / 2);
     return Array.from({ length: t }, () => typedPip(f, cls)).join('') + pips(cost - t, cls);
   }
   function richText(t) {
@@ -15183,7 +15266,9 @@ try {
     const W = wk ? FACTIONS[wk] : null;
     const weak = W ? `<span class="cs-wk" style="--wc:${W.color};--wl:${W.light};--wd:${W.dark}">${ico(W.key)}</span><b>+20</b>` : '<b class="cs-none">—</b>';
     const ret = card.retreat > 0 ? `<span class="cs-ret">${pips(card.retreat, ' cs-pip--sm')}</span>` : '<b class="cs-free">FREE</b>';
-    return `<div class="cs-pills"><div class="cs-pill"><span class="cs-pill-l">Weakness</span><span class="cs-pill-v">${weak}</span></div><div class="cs-pill"><span class="cs-pill-l">Retreat</span><span class="cs-pill-v">${ret}</span></div></div>`;
+    const rs = FACTIONS[card.faction] && FACTIONS[card.faction].resist, RS = rs ? FACTIONS[rs] : null;
+    const res = RS ? `<span class="cs-wk" style="--wc:${RS.color};--wl:${RS.light};--wd:${RS.dark}">${ico(RS.key)}</span><b>−20</b>` : '<b class="cs-none">—</b>';
+    return `<div class="cs-pills cs-pills--3"><div class="cs-pill"><span class="cs-pill-l">Weakness</span><span class="cs-pill-v">${weak}</span></div><div class="cs-pill"><span class="cs-pill-l">Resistance</span><span class="cs-pill-v">${res}</span></div><div class="cs-pill"><span class="cs-pill-l">Retreat</span><span class="cs-pill-v">${ret}</span></div></div>`;
   }
   const prizeN = (card) => (card.rarity === 'L' ? 3 : 2);
   const ruleHtml = (card) => `<div class="cs-rule${card.rarity === 'L' ? ' cs-rule--leg' : ''}"><span class="cs-rule-tag"><i>${card.rarity === 'L' ? 'LEGEND' : 'ELITE'}</i> RULE</span><span class="cs-rule-txt">When this unit is <b>destroyed</b>, your opponent takes <b>${prizeN(card)} Objectives</b>.</span></div>`;
@@ -15388,10 +15473,12 @@ try {
   function statusChips(s) {
     if (!s) return '';
     const out = [];
+    const v = (x) => (x && typeof x === 'object' ? x.n : x);
     if (s.suppressed) out.push('<span class="cs-chip c-sup">SUPPRESSED</span>');
-    if (s.jammed) out.push('<span class="cs-chip c-jam">JAMMED</span>');
-    if (s.smoke) out.push(`<span class="cs-chip c-smk">SMOKE −${s.smoke}</span>`);
-    if (s.marked) out.push(`<span class="cs-chip c-mrk">MARKED +${s.marked}</span>`);
+    if (s.jammed || s.jam) out.push('<span class="cs-chip c-jam">JAMMED</span>');
+    if (s.smoke) out.push(`<span class="cs-chip c-smk">SMOKE −${v(s.smoke)}</span>`);
+    if (s.marked) out.push(`<span class="cs-chip c-mrk">MARKED +${v(s.marked)}</span>`);
+    if (s.rad) out.push(`<span class="cs-chip c-rad">☢ ${v(s.rad)}</span>`);
     return out.join('');
   }
   function supplyHtml(u) {
@@ -15528,11 +15615,17 @@ try {
     cards.push(pick(x < 0.10 ? pool('L') : x < 0.32 ? pool('E') : pool('R')).id);
     return cards;
   }
+  /** Every pack also holds SUPPLY_PER_PACK Supply cards (random branch; Devastation Supply is as rare as a Devastation card). */
+  const SUPPLY_PER_PACK = 3;
+  const supplyPool = () => D.CARDS.filter((c) => c.kind === 'supply');
+  const rollSupply = () => Array.from({ length: SUPPLY_PER_PACK }, () => pick(supplyPool()).id);
   function openPack() {
     if (save.packs <= 0) return null;
-    const cards = rollPack();
+    const cards = rollPack(), sup = rollSupply();
     save.packs -= 1; save.opened += 1;
     const result = cards.map((id) => { const isNew = !save.collection[id]; save.collection[id] = (save.collection[id] || 0) + 1; return { id, isNew }; });
+    for (const id of sup) save.collection[id] = (save.collection[id] || 0) + 1;
+    result.supply = sup;
     persist();
     return result;
   }
@@ -15714,7 +15807,7 @@ try {
     for (const [id, k] of Object.entries(list)) {
       const c = D.byId[id]; if (!c) { out.push('Unknown card in deck.'); continue; }
       if (!isSupplyId(id) && k > MAX_COPIES) out.push(`Max ${MAX_COPIES} copies of ${c.name}.`);
-      if (owned && !isSupplyId(id) && k > (save.collection[id] || 0)) out.push(`You own ${save.collection[id] || 0} × ${c.name} (deck uses ${k}).`);
+      if (owned && k > (save.collection[id] || 0)) out.push(`You own ${save.collection[id] || 0} × ${c.name}${isSupplyId(id) ? ' Supply' : ''} (deck uses ${k}). ${isSupplyId(id) ? 'Supply cards come in packs.' : ''}`.trim());
     }
     return out;
   }
@@ -15723,7 +15816,7 @@ try {
   const decks = { SIZE: DECK_SIZE, MAX_COPIES, code: deckCode, parse: parseDeckCode, meta: deckMeta, byId: deckById, shareId: deckShareId, problems: deckProblems, playable: deckPlayable, count: deckCount, isSupply: isSupplyId };
 
   window.UI = { app, screens, registerScreen, go, h, html, icon, esc, wait, toast, modal, confirm, inspect, sfx, music, unlockAudio, brackets, factionChip, topbar,
-    get current() { return current; }, get save() { return save; }, persist, openPack, rollPack, reducedMotion, topoMap, decks };
+    get current() { return current; }, get save() { return save; }, persist, openPack, rollPack, rollSupply, SUPPLY_PER_PACK, reducedMotion, topoMap, decks };
 
   // ── boot ──────────────────────────────────────────────────────────
   function boot() {
@@ -16319,16 +16412,16 @@ try {
           log(e.side, `${who(e.side)}: <b>${esc(nameOf(e.uid))}</b> — ${esc(e.name)}.`);
           if (a) callout(a, e.name, e.side);
           await wait(300);
-          if (a && t) await shoot(a, t, 'ARM', e.side, true);
+          if (a && t && e.uid !== e.target) await shoot(a, t, 'ARM', e.side, true);
         },
         async damage(e) {
           const el = tokenFor(e.uid);
           const u = lastUnit.get(e.uid);
           if (el && u) { updateToken(el, { ...u, hp: e.hp }); if (e.n > 0) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); } }
-          if (el) popNumber(el, e.blocked ? 'BLOCKED' : (e.kind === 'recoil' || e.kind === 'self' ? `-${e.n}` : `-${e.n}`), e.blocked ? 'pop-block' : e.n >= 100 ? 'pop-big' : '', e.weak ? 'WEAK +20' : (e.blocked || ''));
+          if (el) popNumber(el, e.blocked ? 'BLOCKED' : (e.kind === 'recoil' || e.kind === 'self' ? `-${e.n}` : `-${e.n}`), e.blocked ? 'pop-block' : e.n >= 100 ? 'pop-big' : '', e.weak ? 'WEAK +20' : e.resist ? 'RESIST −20' : (e.blocked || ''));
           if (e.n >= 90) shake(e.n >= 150 ? 14 : 8);
           if (e.n > 0) U.sfx(e.n >= 100 ? 'hitBig' : 'hit');
-          if (e.n > 0 && e.kind !== 'self') log(null, `<b>${esc(nameOf(e.uid))}</b> took ${e.n} damage${e.weak ? ' (weakness)' : ''}.`);
+          if (e.n > 0 && e.kind !== 'self') log(null, `<b>${esc(nameOf(e.uid))}</b> took ${e.n} damage${e.weak ? ' (weakness)' : e.resist ? ' (resistance)' : e.kind === 'radiation' ? ' from radiation' : ''}.`);
           if (e.blocked) log(null, `${esc(e.blocked)} blocked damage to <b>${esc(nameOf(e.uid))}</b>.`);
           await wait(e.kind === 'splash' ? 180 : 420);
         },
@@ -16347,7 +16440,7 @@ try {
         async status(e) {
           const el = tokenFor(e.uid), u = E.findUnit(S, e.uid);
           if (el && u) updateToken(el, u);
-          const lab = { suppressed: 'SUPPRESSED', jammed: 'JAMMED', smoke: `SMOKE −${e.n}`, marked: `MARKED +${e.n}` }[e.k] || e.k;
+          const lab = { suppressed: 'SUPPRESSED', jammed: 'JAMMED', smoke: `SMOKE −${e.n}`, marked: `MARKED +${e.n}`, irradiated: `IRRADIATED ${e.n}` }[e.k] || e.k;
           if (el) popNumber(el, lab, 'pop-status');
           U.sfx('status'); log(null, `<b>${esc(nameOf(e.uid))}</b> is ${lab.toLowerCase()}.`);
           await wait(480);
@@ -16615,7 +16708,7 @@ try {
 ;
 /* ── ui-decks.js ── */
 try {
-/* CONQUEST — deck builder: make your own 50-card deck from the cards you own (+ any number of Supply cards).
+/* CONQUEST — deck builder: make your own 50-card deck from the cards you own (Supply cards too: they come only from packs).
    Decks live in save.decks [{ id: 'my-…', name, list: { cardId: n } }] and are saved on every change. */
 (function () {
   'use strict';
@@ -16623,7 +16716,7 @@ try {
   if (!U || !D || !window.CardView) return;
   const { h, esc } = U;
   const RCOL = { C: '#9fb0bf', U: '#6fe0a8', R: '#5fd3e6', E: '#c58bff', L: '#ffd36b' };
-  const BR = ['INF', 'ARM', 'AIR', 'NAV', 'SOF', 'CYB', 'SPC', 'XP'];
+  const BR = ['INF', 'ARM', 'AIR', 'NAV', 'SOF', 'CYB', 'SPC', 'XP', 'DEV'];
   const click = () => U.sfx('click');
 
   U.registerScreen('deckedit', {
@@ -16631,8 +16724,8 @@ try {
       const S = U.save, DK = U.decks;
       S.decks = S.decks || [];
       let deck = params.id ? S.decks.find((d) => d.id === params.id) : null;
-      const owned = (id) => (DK.isSupply(id) ? Infinity : (S.collection[id] || 0));
-      const cap = (id) => (DK.isSupply(id) ? 99 : Math.min(DK.MAX_COPIES, owned(id)));
+      const owned = (id) => (S.collection[id] || 0);   // Supply too: Supply cards come only from packs
+      const cap = (id) => (DK.isSupply(id) ? owned(id) : Math.min(DK.MAX_COPIES, owned(id)));
       let list = deck ? { ...deck.list } : {};
       let name = deck ? deck.name : `My deck ${S.decks.length + 1}`;
       if (!deck && params.from) {
@@ -16727,9 +16820,9 @@ try {
       const updateCells = () => {
         for (const [id, { cell, badge }] of cells) {
           const n = list[id] || 0, o = owned(id);
-          badge.innerHTML = DK.isSupply(id) ? `<b>${n}</b> in deck` : `<b>${n}</b> / ${Math.min(o, DK.MAX_COPIES)}${o > DK.MAX_COPIES ? '' : ''} <em>own ${o}</em>`;
+          badge.innerHTML = DK.isSupply(id) ? `<b>${n}</b> / ${o} <em>own ${o}</em>` : `<b>${n}</b> / ${Math.min(o, DK.MAX_COPIES)}${o > DK.MAX_COPIES ? '' : ''} <em>own ${o}</em>`;
           cell.classList.toggle('in', n > 0);
-          cell.classList.toggle('maxed', !DK.isSupply(id) && n >= cap(id));
+          cell.classList.toggle('maxed', n >= cap(id));
           cell.classList.toggle('none', o === 0);
         }
       };
@@ -16772,9 +16865,16 @@ try {
         const share = keys.map((k) => ({ k, x: (want[k] / tot) * left })).map((o) => ({ ...o, n: Math.floor(o.x), r: o.x - Math.floor(o.x) }));
         let rest = left - share.reduce((a, o) => a + o.n, 0);
         share.sort((a, b) => b.r - a.r).forEach((o) => { if (rest > 0) { o.n++; rest--; } });
-        share.forEach((o) => { if (o.n) list['sup-' + o.k] = (list['sup-' + o.k] || 0) + o.n; });
+        // only Supply you own: clamp each branch, then top up with whatever other owned Supply is left
+        let added = 0;
+        const room = (id) => Math.max(0, owned(id) - (list[id] || 0));
+        share.forEach((o) => { const id = 'sup-' + o.k, k = Math.min(o.n, room(id)); if (k) { list[id] = (list[id] || 0) + k; added += k; } });
+        for (const c of D.CARDS.filter((x) => x.kind === 'supply').sort((x, y) => (want[y.faction] || 0) - (want[x.faction] || 0))) {
+          const k = Math.min(left - added, room(c.id)); if (k > 0) { list[c.id] = (list[c.id] || 0) + k; added += k; }
+        }
         click(); persistDeck(); drawDeck(); updateCells();
-        U.toast(`Added ${left} Supply.`, 'ok');
+        if (!added) U.toast('You have no spare Supply cards. Open packs to get more.', 'info');
+        else U.toast(added < left ? `Added ${added} Supply — that’s all you own. Open packs for more.` : `Added ${added} Supply.`, added < left ? 'info' : 'ok');
       });
       clearBtn.addEventListener('click', async () => {
         if (!DK.count(list)) return;
@@ -16854,7 +16954,7 @@ try {
       el.append(radar, h('div', { class: 'tt-stage' }, fan,
         h('div', { class: 'tt-brand' }, word, h('p', { class: 'tt-tag' }, 'Modern Warfare Trading Card Game'),
           h('p', { class: 'tt-set' }, h('i'), h('span', {}, 'Set 1 · Operation Firstlight'), h('i'))), btn, hint),
-        h('p', { class: 'tt-foot' }, `OP1 · ${D.CARDS.length} CARDS · ${Object.keys(D.FACTIONS).filter((k) => k !== 'TAC' && k !== 'SUP' && k !== 'XP').length} BRANCHES · 1 APEX`));
+        h('p', { class: 'tt-foot' }, `OP1 · ${D.CARDS.length} CARDS · ${Object.keys(D.FACTIONS).filter((k) => k !== 'TAC' && k !== 'SUP' && k !== 'XP' && k !== 'DEV').length} BRANCHES · APEX · DEVASTATION`));
       let gone = false;
       const deploy = (e) => { if (gone || (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift'))) return; gone = true; U.unlockAudio(); U.sfx('click'); U.go('hq'); };
       btn.addEventListener('click', (e) => { e.stopPropagation(); deploy(); });
@@ -17057,7 +17157,7 @@ try {
         filt.innerHTML = '';
         const g1 = h('div', { class: 'co-fg', role: 'group', 'aria-label': 'Branch' });
         g1.append(mkChip('All', fb === 'ALL', () => { fb = 'ALL'; draw(); }));
-        [...BR, 'XP', 'TAC'].forEach((k) => g1.append(mkChip(D.FACTIONS[k].name, fb === k, () => { fb = k; draw(); }, k, D.FACTIONS[k].light)));
+        [...BR, 'XP', 'DEV', 'TAC'].forEach((k) => g1.append(mkChip(D.FACTIONS[k].name, fb === k, () => { fb = k; draw(); }, k, D.FACTIONS[k].light)));
         const g2 = h('div', { class: 'co-fg', role: 'group', 'aria-label': 'Rarity' });
         g2.append(mkChip('Any rarity', fr === 'ALL', () => { fr = 'ALL'; draw(); }));
         ['C', 'U', 'R', 'E', 'L'].forEach((k) => g2.append(mkChip(D.RARITY[k].name, fr === k, () => { fr = k; draw(); }, null, RCOL[k])));
@@ -17184,8 +17284,16 @@ try {
         revealAll.addEventListener('click', async () => { revealAll.remove(); for (const w of all) if (!w.classList.contains('flipped')) { w._reveal(); await U.wait(w.classList.contains('r-L') ? 100 : 160); } });
         stage.insertBefore(h('p', { class: 'pk-hint pk-dealhint' }, 'Tap each card to reveal'), acts);
         acts.before(revealAll);
+        let finished = false;
         const finish = () => {
+          if (finished) return; finished = true;
           revealAll.remove(); const dh = stage.querySelector('.pk-dealhint'); if (dh) dh.remove();
+          if (res.supply && res.supply.length) {
+            const n = {}; res.supply.forEach((id) => { n[id] = (n[id] || 0) + 1; });
+            const strip = h('div', { class: 'pk-sup', role: 'status' }, h('span', { class: 'pk-sup-l' }, `+${res.supply.length} Supply`),
+              ...Object.entries(n).map(([id, k]) => { const c = D.byId[id], F = D.FACTIONS[c.faction]; return h('span', { class: 'pk-sup-c', style: { '--fc': F.color, '--fl': F.light }, html: `<i>${U.icon(c.faction)}</i><b>${k}× ${esc(c.name)}</b>` }); }));
+            acts.before(strip); U.sfx('status');
+          }
           if (S.packs > 0) acts.append(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => U.go('pack') }, `Open another (${S.packs})`));
           acts.append(h('button', { class: S.packs > 0 ? 'btn btn-ghost' : 'btn btn-primary', type: 'button', onclick: () => U.go('collection') }, 'Collection'), h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => U.go('hq') }, 'HQ'));
           acts.classList.add('on');
@@ -17226,7 +17334,7 @@ try {
       <section class="mn-goal mn-panel"><div><p class="k">Objective</p><h2>Take 5 Objectives</h2><p>Destroy enemy units to capture Objectives. Each unit is worth <b>1</b>; <b class="mn-elite">Elite units count 2, Legends count 3</b>. First to 5 wins, or win outright when your foe has no units left.</p></div>
         <div class="mn-flags" aria-hidden="true">${Array.from({ length: (window.Engine && Engine.OBJ_TO_WIN) || 5 }, () => `<span class="on">${U.icon('OBJECTIVE')}</span>`).join('')}</div></section>
       <section class="mn-turn mn-panel"><p class="k">Anatomy of a turn</p><ol class="mn-steps">
-        ${step(1, 'Draw', 'Draw one card from your 50-card deck. If you can’t draw, you lose. Build your own deck from the cards you collect under <b>Decks</b> (max 4 copies of a card, any number of Supply).')}
+        ${step(1, 'Draw', 'Draw one card from your 50-card deck. If you can’t draw, you lose. Build your own deck from the cards you collect under <b>Decks</b> (max 4 copies of a card; Supply cards also come from packs, and you can use as many as you own).')}
         ${step(2, 'Supply', 'Attach <b>1 Supply card</b> from your hand to any of your units. Supply is typed by branch: an attack needs about half its cost in its own branch’s Supply, the rest any type.')}
         ${step(3, 'Deploy', 'Play <b>Basic</b> units for free to the Active slot or Reserve (max 3 in Reserve).')}
         ${step(4, 'Advance', 'Play an <b>Advanced</b> card on top of its Basic unit in play to power it up. Most Legends are Advanced units. It keeps its damage, Supply and Gear. Not on either player’s first turn, and not on a unit deployed this turn.')}
@@ -17235,10 +17343,11 @@ try {
         ${step(7, 'Attack', 'Your Active unit strikes if it has the Supply attached. Supply stays attached. <b>Attacking ends your turn.</b>')}</ol></section>
       <section class="mn-wheelp mn-panel"><p class="k">The weakness wheel</p><h2>Know what beats what</h2>${wheelSVG()}
         <ul class="mn-beats">${beats.map(([a, b]) => `<li>${U.factionChip(a)}<i>beats</i>${U.factionChip(b)}</li>`).join('')}</ul>
-        <p class="mn-note">Hitting a unit that is weak to your branch deals <b>+20</b> damage.</p>
+        <p class="mn-note">Hitting a unit that is weak to your branch deals <b>+20</b> damage. Every branch also has a <b>Resistance</b>: when it’s the Active unit, attacks from the branch it resists do <b>20 less</b> (Armor, Air and Spec Ops shrug off Infantry fire; Naval and Space are out of Armor’s reach; Infantry and Cyber blunt Space strikes).</p>
+        <p class="mn-note">${U.factionChip('DEV')} <b>Devastation</b> is the second rare type — just as rare as Apex. It has its own Supply (<b>Fissile Core</b>), and every point of a Devastation attack must be paid with Devastation Supply — no other Supply works for it. In return Devastation has <b>no Weakness</b>, hits very hard, and many of its attacks leave <b>Radiation</b>: at the start of your opponent’s next turn the irradiated unit takes extra damage.</p>
         <p class="mn-note">${U.factionChip('XP')} <b>Apex</b> is the rare type: the most advanced weapons, each one fights with Supply from 1 to 3 branches (usually 2, like Air + Space). Every attack shows the branches its cost needs — at least 1 Supply of each — and attacks that need more branches hit harder. Apex units sit outside the wheel: they are weak only to other Apex units. They are about 3× harder to pull from packs than other cards of the same rarity.</p></section>
       <section class="mn-cardp mn-panel"><p class="k">Reading a card</p><h2>Anatomy</h2><div class="mn-cardwrap"><div class="mn-cardslot"></div>
-        <ul class="mn-legend"><li><i>1</i><b>Name &amp; class</b><span>Who they are</span></li><li><i>2</i><b>HP</b><span>Damage before destruction</span></li><li><i>3</i><b>Branch</b><span>Its place on the wheel</span></li><li><i>4</i><b>Attacks</b><span>Supply cost, damage, effects</span></li><li><i>5</i><b>Weakness &amp; retreat</b><span>+20 taken; Supply to retreat</span></li><li><i>6</i><b>Rarity</b><span>Chevrons to stars. Stars (Elite) = 2 Objectives</span></li></ul></div></section>`;
+        <ul class="mn-legend"><li><i>1</i><b>Name &amp; class</b><span>Who they are</span></li><li><i>2</i><b>HP</b><span>Damage before destruction</span></li><li><i>3</i><b>Branch</b><span>Its place on the wheel</span></li><li><i>4</i><b>Attacks</b><span>Supply cost, damage, effects</span></li><li><i>5</i><b>Weakness, resistance &amp; retreat</b><span>+20 taken; −20 taken; Supply to retreat</span></li><li><i>6</i><b>Rarity</b><span>Chevrons to stars. Stars (Elite) = 2 Objectives</span></li></ul></div></section>`;
       body.append(wrap);
       const slot = wrap.querySelector('.mn-cardslot');
       slot.style.setProperty('--cs', csz + 'px');
@@ -17834,7 +17943,7 @@ try {
   const code = (list) => U.decks.code(list || {});
   const parse = (s) => (typeof s === 'string' && s.startsWith('L:') ? U.decks.parse(s) || {} : {});
   const count = (list) => Object.values(list || {}).reduce((a, n) => a + n, 0);
-  const ownedList = () => Object.fromEntries(Object.entries(U.save.collection || {}).filter(([id, n]) => n > 0 && D.byId[id] && !U.decks.isSupply(id)));
+  const ownedList = () => Object.fromEntries(Object.entries(U.save.collection || {}).filter(([id, n]) => n > 0 && D.byId[id]));
   const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
 
   async function openLink(c, role, via) {
@@ -17999,7 +18108,7 @@ try {
         doneSigs.add(s); lastDone = s;
         for (const [id, n] of Object.entries(give)) { U.save.collection[id] = (U.save.collection[id] || 0) - n; if (U.save.collection[id] <= 0) delete U.save.collection[id]; }
         const fresh = [];
-        for (const [id, n] of Object.entries(get)) { if (!D.byId[id] || U.decks.isSupply(id)) continue; if (!U.save.collection[id]) fresh.push(id); U.save.collection[id] = (U.save.collection[id] || 0) + n; }
+        for (const [id, n] of Object.entries(get)) { if (!D.byId[id]) continue; if (!U.save.collection[id]) fresh.push(id); U.save.collection[id] = (U.save.collection[id] || 0) + n; }
         U.save.trades = (U.save.trades || []).concat([{ at: Date.now(), gave: code(give), got: code(get) }]).slice(-50);
         U.persist();
         seq = Math.max(seq, +parts[0] + 1); offer = {}; wants = {}; myOk = null;
